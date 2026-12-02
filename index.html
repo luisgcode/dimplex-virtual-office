@@ -7695,7 +7695,7 @@ function planeDraw(t){
    folder and miss both times, and it leaves on its own. Its path is a pure function of the clock. ?fly=1 runs one now
    (this screen only). */
 var FLY = { day:-1, at:0, done:false, cur:null }, FLY_LIVE = true, FLY_TEST = /[?&]fly=1/.test(location.search || ""), FLY_G, FLY_FOLDER;
-window.__fly = function(){ var C = FLY.cur; return { at:fmtH(FLY.at / 3600), done:FLY.done, v:C && C.v.id, n:C && C.n && C.n.id, u:C ? +(WT() - C.t0).toFixed(1) : null }; };
+window.__fly = function(){ var C = FLY.cur; return { at:fmtH(FLY.at / 3600), done:FLY.done, v:C && C.v.id, n:C && C.n && C.n.id, u:C ? +(WT() - C.t0).toFixed(1) : null, folder:!!(FLY_FOLDER && FLY_FOLDER.visible), fly:!!(FLY_G && FLY_G.visible) }; };
 function flySlot(dk){
   if (FLY.day === dk) return;
   FLY.day = dk; FLY.done = false;
@@ -7723,9 +7723,11 @@ function flyTick(t, dk){
     C.D2 = new V3(S.x + sd * 0.4, 0.785, S.z + 0.12);
     C.pos = new V3().copy(C.E); C.target = { root:{ position:C.pos } };
     V.typeOn = false; V.decideAt = Math.max(V.decideAt || 0, T0 + 23); V.busyUntil = T0 + 23; NAPS[V.idx] = 0;
-    var swat = function(s){ return [s - 0.75, function(){ startAct(V, "swat", s - 0.75, 1.6); }]; };
+    /* the world steps in whole seconds, so the swat is set up a second early with its exact start time; otherwise it
+       starts late and the slam is gone before anyone sees it */
+    var swat = function(s){ return [s - 1.75, function(){ startAct(V, "swat", s - 0.75, 1.5); }]; };
     var look = function(a, d){ return [a, function(){ startAct(V, "turn", a, d, C.target); }]; };
-    C.script = [look(T0 + 0.6, 5.5), swat(C.s1), look(C.s1 + 0.7, 3.6), swat(C.s2), look(C.s2 + 0.7, 7)];
+    C.script = [look(T0 + 0.6, 5.5), swat(C.s1), look(C.s1 + 0.8, 3.5), swat(C.s2), look(C.s2 + 0.8, 6.9)];
     sayLater(V, choose(["Ugh, a fly.", "Where did you come from?", "Shoo! Go away!"]), T0 + 1.6, 2.6);
     sayLater(V, choose(["Missed!", "Nooo, so close.", "How?!"]), C.s1 + 0.5, 2.2);
     if (N) sayLater(N, choose(["Get it!", "It went that way!", "Lol good luck"]), C.s1 + 2.4, 2.2);
