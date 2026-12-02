@@ -4536,6 +4536,7 @@ function renderCat(t, dt){
   flg.visible = false; fdg.visible = false; FLY_G = flg; FLY_FOLDER = fdg;
   /* two crumpled paper balls for the paper basketball */
   HOOP_B = [0, 1].map(function(){ var m = add(G.lowSph, M("#f4f2ec", { roughness:0.9, flatShading:true }), 0.05, 0.045, 0.048, 0, 0, 0, scene); m.userData.dyn = true; m.visible = false; return m; });
+  TOSS_B = [0, 1, 2, 3, 4, 5].map(function(){ var m = add(G.lowSph, M("#f4f2ec", { roughness:0.9, flatShading:true }), 0.07, 0.064, 0.068, 0, 0, 0, scene); m.material = m.material.clone(); m.userData.dyn = true; m.visible = false; return m; });
   /* a watering can */
   var can = new T.Group(); scene.add(can);
   var cm = M("#2a9d8f", { roughness:0.5 });
@@ -7510,7 +7511,7 @@ function selfieTick(t, dk){
   if (!C) {
     while (SELFIE.k < SELFIE.slots.length && t > SELFIE.slots[SELFIE.k] + 1500) SELFIE.k++;
     var at = SELFIE.slots[SELFIE.k];
-    if (at === undefined || t < at || DAY.closed || teamCallNow() || GAME.cur || DRILL.cur || RACE.cur || (CARRY.cur && CARRY.cur.ph !== "wait")) return;
+    if (at === undefined || t < at || DAY.closed || teamCallNow() || GAME.cur || DRILL.cur || RACE.cur || TOSS.cur || (CARRY.cur && CARRY.cur.ph !== "wait")) return;
     var free = shuffle(PEOPLE.filter(function(q){ return !q.remote && !q.guest && q.state === "sit" && !q.trip && !(q.busyUntil > t) && visAt(q, t) && !q.chatWith && !q.visitor && !q.answering && (SELFIE_TEST || !lunchNow(q)) && !(q.act && (q.act.plan || q.act.n === "vcall")); }));
     var askers = free.filter(function(q){ return q.id !== "luis" && q.id !== "allyson"; });
     if (free.length < 2 || !askers.length) return;
@@ -7594,7 +7595,7 @@ function raceTick(t, dk){
   var C = RACE.cur;
   if (!C) {
     if (RACE.done || t < RACE.at || t > RACE.at + 1800 || DAY.closed) return;
-    if (teamCallNow() || GAME.cur || DRILL.cur || SELFIE.cur || (CARRY.cur && CARRY.cur.ph !== "wait")) return;
+    if (teamCallNow() || GAME.cur || DRILL.cur || SELFIE.cur || TOSS.cur || (CARRY.cur && CARRY.cur.ph !== "wait")) return;
     var free = shuffle(PEOPLE.filter(function(q){ return !q.remote && !q.guest && q.state === "sit" && !q.trip && !(q.busyUntil > t) && visAt(q, t) && !q.chatWith && !q.visitor && !q.answering && !(rollAt(q, t) > 0) && !(q.act && (q.act.plan || q.act.n === "vcall")); }));
     var askers = free.filter(function(q){ return q.id !== "luis" && q.id !== "allyson"; });
     if (free.length < 2 || !askers.length) return;
@@ -7722,7 +7723,7 @@ function flyTick(t, dk){
     while (FLY.k < FLY.slots.length && t > FLY.slots[FLY.k] + 2400) FLY.k++;
     var at = FLY.slots[FLY.k];
     if (at === undefined || t < at || DAY.closed) return;
-    if (teamCallNow() || GAME.cur || DRILL.cur || RACE.cur || PLANE.cur || ITFIX.cur || HOOP.cur) return;
+    if (teamCallNow() || GAME.cur || DRILL.cur || RACE.cur || PLANE.cur || ITFIX.cur || HOOP.cur || TOSS.cur) return;
     var free = PEOPLE.filter(function(q){ return !q.remote && !q.guest && q.state === "sit" && !q.trip && !(q.busyUntil > t) && visAt(q, t) && !q.chatWith && !q.visitor && !q.answering && (FLY_TEST || !lunchNow(q)) && !(rollAt(q, t) > 0) && !(q.act && (q.act.plan || q.act.n === "vcall")); });
     if (!free.length) return;
     FLY.k++;
@@ -7818,7 +7819,7 @@ function hoopTick(t, dk){
     while (HOOP.k < HOOP.slots.length && t > HOOP.slots[HOOP.k] + 1800) HOOP.k++;
     var at = HOOP.slots[HOOP.k];
     if (at === undefined || t < at || DAY.closed) return;
-    if (teamCallNow() || GAME.cur || DRILL.cur || RACE.cur || PLANE.cur || ITFIX.cur || FLY.cur || SELFIE.cur) return;
+    if (teamCallNow() || GAME.cur || DRILL.cur || RACE.cur || PLANE.cur || ITFIX.cur || FLY.cur || SELFIE.cur || TOSS.cur) return;
     var free = PEOPLE.filter(function(q){ return !q.remote && !q.guest && q.state === "sit" && !q.trip && !(q.busyUntil > t) && visAt(q, t) && !q.chatWith && !q.visitor && !q.answering && (HOOP_TEST || !lunchNow(q)) && !(rollAt(q, t) > 0) && !(q.act && (q.act.plan || q.act.n === "vcall")); });
     var bin = BINS[0], shooters = free.filter(function(q){ var d = Math.hypot(q.seat.x - bin.pos.x, q.seat.z - bin.pos.z); return q.id !== "luis" && q.id !== "allyson" && d > 1.2 && d < 5; });
     if (!bin || !shooters.length) return;
@@ -7880,6 +7881,116 @@ function hoopDraw(t){
     } else {
       if (v < 3.1) hoopArc(C.S, C.P, s0 + 2.2, s0 + 3.1, 0.9, u, m.position);
       else { m.position.set(C.P.x, lerp(0.37, 0.08, clamp((v - 3.1) / 0.25, 0, 1)), C.P.z); m.rotation.set(3.1 * 7, 3.1 * 5, 0); }
+    }
+  });
+}
+/* ---------- paper toss tournament: every workday between 2 and 4 pm 2 or 3 people get up, stand on a line in the aisle about
+   three metres from the office bin and take turns throwing crumpled paper, two shots each. The winner celebrates, the
+   rest ask for a rematch, then they go back to their desks. ?toss=1 runs one now (this screen only). */
+var TOSS = { day:-1, slots:[], k:0, cur:null }, TOSS_LIVE = true, TOSS_TEST = /[?&]toss=1/.test(location.search || ""), TOSS_B, TOSS_GAP = 4.5;
+window.__toss = function(){ var C = TOSS.cur; return { slots:TOSS.slots.map(function(x){ return fmtH(x / 3600); }), k:TOSS.k, ph:C && C.ph, team:C ? C.team.map(function(q){ return q.id + ":" + q.state; }) : [], u:C && C.T ? +(WT() - C.T).toFixed(1) : null, shots:C && C.shots ? C.shots.map(function(s){ return s.q.id + (s.in ? "+" : "-"); }) : null, bin:[BINS[0].pos.x, 0.3, BINS[0].pos.z], balls:TOSS_B && TOSS_B.map(function(m){ return m.visible ? [m.position.x, m.position.y, m.position.z] : null; }) }; };
+function tossSlots(dk){
+  if (TOSS.day === dk) return;
+  TOSS.day = dk; TOSS.slots = []; TOSS.k = 0;
+  var r = wrng("toss", dk);
+  /* every workday, starting somewhere between 2:00 and 4:00 (a different time each day) */
+  if (TOSS_LIVE) TOSS.slots.push((14 + r() * 1.92) * 3600);
+  if (TOSS_TEST) { var tz = torontoAt(WORLD_NOW()); TOSS.slots.unshift(tz.h * 3600 + tz.mi * 60 + tz.s + 15); }
+}
+function tossEnd(C, t){
+  C.team.forEach(function(q, i){ if (q.trip && q.trip.kind === "spot") { if (q.state === "stay") setState(q, "stay", t, 0.4 + i * 1.1); else q.trip.stay = 0.1; } });
+  TOSS.cur = null;
+}
+function tossTick(t, dk){
+  tossSlots(dk);
+  var C = TOSS.cur;
+  if (!C) {
+    while (TOSS.k < TOSS.slots.length && t > TOSS.slots[TOSS.k] + 900) TOSS.k++;
+    var at = TOSS.slots[TOSS.k];
+    if (at === undefined || t < at || DAY.closed) return;
+    if (teamCallNow() || GAME.cur || DRILL.cur || RACE.cur || PLANE.cur || ITFIX.cur || FLY.cur || SELFIE.cur || HOOP.cur || (CARRY.cur && CARRY.cur.ph !== "wait")) return;
+    var free = shuffle(PEOPLE.filter(function(q){ return !q.remote && !q.guest && q.state === "sit" && !q.trip && !(q.busyUntil > t) && visAt(q, t) && !q.chatWith && !q.visitor && !q.answering && (TOSS_TEST || !lunchNow(q)) && !(rollAt(q, t) > 0) && !(q.act && (q.act.plan || q.act.n === "vcall")); }));
+    var askers = free.filter(function(q){ return q.id !== "luis" && q.id !== "allyson"; });
+    if (free.length < 2 || !askers.length) return;
+    TOSS.k++;
+    var A = askers[0], n = Math.min(free.length, R() < 0.5 ? 3 : 2);
+    var team = [A].concat(free.filter(function(q){ return q !== A; }).sort(function(x, y){ return Math.hypot(x.seat.x - A.seat.x, x.seat.z - A.seat.z) - Math.hypot(y.seat.x - A.seat.x, y.seat.z - A.seat.z); }).slice(0, n - 1));
+    /* the throwing line: across the aisle, about three metres in front of the bin */
+    var P = BINS[0].pos, lz = P.z + 2.9, xs = team.length === 3 ? [-0.75, 0, 0.75] : [-0.45, 0.45];
+    C = TOSS.cur = { ph:"gather", t0:t, team:team, bin:{ root:{ position:new V3(P.x, 0.3, P.z) } } };
+    team.forEach(function(q, i){
+      var sp = new V3(xs[i], 0, lz);
+      q.act = null; q.typeOn = false; q.decideAt = t + 300; q.tossSpot = sp;
+      goSpot(q, t + 0.5 + i * 1.1, sp, new V3(P.x, 0, P.z), 300, "Paper toss tournament", null, null, null);
+    });
+    sayLater(A, choose(["Paper toss, best of two. Who's in?", "Tournament time. Loser buys coffee.", "Okay, paper toss challenge. Now."]), t + 0.4, 3);
+    sayLater(team[1], choose(["Oh, you're going down.", "I'm in!", "Say no more."]), t + 3.4, 2.6);
+    if (team[2]) sayLater(team[2], choose(["Count me in.", "Wait for me!", "I never miss lol"]), t + 5.6, 2.4);
+    return;
+  }
+  if (C.ph === "gather") {
+    var there = C.team.every(function(q){ return q.state === "stay"; });
+    if (!there && t - C.t0 < 90) return;
+    if (!there) { tossEnd(C, t); return; }
+    /* who makes what: one winner sinks both, everyone else sinks at most one, so there is never a tie */
+    var n = C.team.length, w = Math.floor(R() * n), T = Math.ceil(t) + 2, P = BINS[0].pos;
+    C.ph = "play"; C.T = T; C.w = C.team[w]; C.shots = [];
+    var made = C.team.map(function(q, i){ return i === w ? [true, true] : R() < 0.5 ? [false, false] : (R() < 0.5 ? [true, false] : [false, true]); });
+    C.script = [];
+    [0, 1].forEach(function(r){ C.team.forEach(function(q, i){
+      var j = C.shots.length, s = T + j * TOSS_GAP, sp = q.tossSpot, dir = new V3(P.x - sp.x, 0, P.z - sp.z).normalize(), sd = new V3(-dir.z, 0, dir.x), side = j % 2 ? 1 : -1;
+      var S = { q:q, s:s, in:made[i][r] };
+      S.S = new V3(sp.x + dir.x * 0.3, 1.62, sp.z + dir.z * 0.3);
+      S.P = new V3(P.x, 0.37, P.z);
+      S.Rim = new V3(P.x - dir.x * 0.12, 0.4, P.z - dir.z * 0.12);
+      S.F = new V3(P.x - dir.x * 0.3 + sd.x * side * 0.32, 0.045, P.z - dir.z * 0.3 + sd.z * side * 0.32);
+      S.F2 = new V3(S.F.x - dir.x * 0.18 + sd.x * side * 0.14, 0.045, S.F.z - dir.z * 0.18 + sd.z * side * 0.14);
+      C.shots.push(S);
+      /* the world steps in whole seconds: each act is set up a second early with its exact start time */
+      C.script.push([s - 1, function(){ startAct(q, "hoop", s, 3.4, C.bin); }]);
+      sayLater(q, S.in ? choose(["Swish!", "Nothing but net.", "Too easy.", "Yes!"]) : choose(["Nooo.", "Off the rim!", "Ugh.", "That bin moved."]), s + 3.3, 1.9);
+    }); });
+    var E = T + C.shots.length * TOSS_GAP;
+    C.script.push([E - 0.5, function(){ startAct(C.w, "fist", E, 2); }]);
+    C.script.sort(function(a, b){ return a[0] - b[0]; });
+    var losers = C.team.filter(function(q){ return q !== C.w; });
+    sayLater(C.w, choose(["Champion! Coffee's on you.", "Undefeated. Write it down.", "And that's the tournament."]), E + 0.2, 2.8);
+    sayLater(losers[0], choose(["Rematch tomorrow.", "The light was in my eyes.", "Best of five?"]), E + 3.2, 2.6);
+    C.end = E + 6;
+    C.team.forEach(function(q){ q.smileUntil = E + 6; });
+    return;
+  }
+  if (C.ph === "play") {
+    while (C.script.length && C.script[0][0] <= t) C.script.shift()[1]();
+    if (t >= C.end) tossEnd(C, t);
+  }
+}
+function tossDue(T, next){
+  if (TOSS.day !== dayKey()) return next;
+  var C = TOSS.cur;
+  if (C) return C.ph === "play" ? Math.max(next, C.script.length ? C.script[0][0] : C.end + 0.001) : next;
+  var at = TOSS.slots[TOSS.k];
+  return at === undefined ? Infinity : T < at ? at : next;
+}
+var _tb = new V3();
+function tossDraw(t){
+  if (!TOSS_B) return;
+  var C = TOSS.cur;
+  TOSS_B.forEach(function(m, j){
+    var S = C && C.shots && C.shots[j], v = S ? t - S.s : -1, b = S && S.q.rig && S.q.rig.b;
+    if (!S || v < 0.4) { m.visible = false; return; }
+    /* each player's paper is the colour of their name dot, so you can tell whose ball is whose */
+    if (m.userData.who !== S.q.id) { m.userData.who = S.q.id; m.material.color.set(S.q.shirt || "#f4f2ec"); }
+    m.visible = true;
+    if (v < 2.2) { if (b) { b.RightHand.getWorldPosition(m.position); b.RightHandMiddle1.getWorldPosition(_tb); m.position.lerp(_tb, 0.5); } else m.visible = false; return; }
+    m.rotation.set(v * 7, v * 5, 0);
+    if (S.in) {
+      if (v < 3.1) hoopArc(S.S, S.P, S.s + 2.2, S.s + 3.1, 0.75, t, m.position);
+      else { m.position.set(S.P.x, lerp(0.37, 0.08, clamp((v - 3.1) / 0.25, 0, 1)), S.P.z); m.rotation.set(3.1 * 7, 3.1 * 5, 0); }
+    } else {
+      if (v < 3.1) hoopArc(S.S, S.Rim, S.s + 2.2, S.s + 3.1, 0.75, t, m.position);
+      else if (v < 3.6) hoopArc(S.Rim, S.F, S.s + 3.1, S.s + 3.6, 0.22, t, m.position);
+      else { hoopArc(S.F, S.F2, S.s + 3.6, S.s + 4.4, 0, t, m.position); if (v > 4.4) m.rotation.set(4.4 * 7, 4.4 * 5, 0); }
     }
   });
 }
@@ -8030,6 +8141,7 @@ function simLifeWorld(t, dt, dk){
   flyTick(t, dk);
   itfixTick(t, dk);
   hoopTick(t, dk);
+  tossTick(t, dk);
   var present = presentAt(t);
   LIFE.printers.forEach(function(pr){ if (pr.job && t - pr.job.t0 > 120) pr.job = null; });
   /* Friday team call: someone talks now and then, the purple frame follows whoever speaks */
@@ -8124,6 +8236,7 @@ function renderLife(t, dt){
   planeDraw(t);
   flyDraw(t);
   hoopDraw(t);
+  tossDraw(t);
   var dk = dayKey(), present = PEOPLE.filter(function(q){ return !q.guest && !q.remote && q.state === "sit" && q.root.visible; });
   /* the sun moves across the sky with the real hour */
   var sh = clamp((DAY.h - 7) / 11, 0, 1);
@@ -11937,6 +12050,7 @@ function resetWorld(){
     PLANE.day = -1; PLANE.slots = []; PLANE.k = 0; PLANE.cur = null;
     FLY.day = -1; FLY.slots = []; FLY.k = 0; FLY.cur = null;
     HOOP.day = -1; HOOP.slots = []; HOOP.k = 0; HOOP.cur = null;
+    TOSS.day = -1; TOSS.slots = []; TOSS.k = 0; TOSS.cur = null;
     ITFIX.day = -1; ITFIX.done = false; ITFIX.cur = null; PEOPLE.forEach(function(q){ q.race = null; });
     TEAMCALL.on = false; TEAMCALL.next = 0; TEAMCALL.speaker = null; TEAMCALL.said = {};
     ALONE.next = 0; ALONE.said = [];
@@ -12027,7 +12141,7 @@ function simDue(T){
   if (!BOXEV.done && !BOXEV.on && BOXEV.at < 99) { var ba = BOXEV.at * 3600; if (T < ba) x = Math.min(x, ba); else if (h < BOXEV.at + 0.5) x = next; }
   if (DAY.fri && RIT_DONE["water" + dk] === undefined && h < 11.5) x = Math.min(x, h > 10 ? next : 10 * 3600 + 1);
   if (!RIT_DONE["fire" + dk] && h < 10.5 && BY.stephanie && BY.stephanie.state === "sit") { var tw = simWx(T).temp; if (Q_COLD || (tw !== null && tw <= 0)) x = next; }
-  x = Math.min(x, dogsDue(T), carryDue(T, next), gameDue(T, next), drillDue(T, next), selfieDue(T, next), raceDue(T, next), planeDue(T, next), itfixDue(T, next), flyDue(T, next), hoopDue(T, next));
+  x = Math.min(x, dogsDue(T), carryDue(T, next), gameDue(T, next), drillDue(T, next), selfieDue(T, next), raceDue(T, next), planeDue(T, next), itfixDue(T, next), flyDue(T, next), hoopDue(T, next), tossDue(T, next));
   D.life = Math.min(x, run);
   D.cat = catDue(T);
   D.season = seasonDue(T);
