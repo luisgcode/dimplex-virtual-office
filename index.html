@@ -4525,7 +4525,7 @@ function renderCat(t, dt){
   var wl = new T.Mesh(wgeo, wmat), wr = new T.Mesh(wgeo, wmat); wl.position.set(0.004, 0.012, 0); wr.position.set(-0.004, 0.012, 0); wr.scale.x = -1;
   flg.add(wl); flg.add(wr); flg.userData.wings = [wl, wr];
   /* the folder used to swat it */
-  var fdg = new T.Group(); add(G.box, M("#2f6fb5", { roughness:0.7 }), 0.24, 0.012, 0.31, 0, 0, 0.1, fdg, false);
+  var fdg = new T.Group(); add(G.box, M("#2f6fb5", { roughness:0.7 }), 0.34, 0.016, 0.44, 0, 0, 0.15, fdg, false);
   scene.add(flg); scene.add(fdg); flg.traverse(function(o){ o.userData.dyn = true; }); fdg.traverse(function(o){ o.userData.dyn = true; });
   flg.visible = false; fdg.visible = false; FLY_G = flg; FLY_FOLDER = fdg;
   /* a watering can */
@@ -5465,7 +5465,7 @@ function updateRig(p, t, dt){
         if (a.n === "rubeyes" && (n === "LeftForeArm" || n === "RightForeArm")) dd = v3a(SCR, dd[0] + 0.06 * Math.sin(t * 9), dd[1], dd[2]);
         if (a.n === "wave" && n === "RightForeArm") dd = v3a(SCR, dd[0] + 0.45 * Math.sin(t * 9), dd[1], dd[2]);
         if (a.n === "throw" && (n === "RightArm" || n === "RightForeArm")) { var thu = clamp((t - a.t0 - 0.35) / 0.35, 0, 1); dd = n === "RightArm" ? v3a(SCR, -0.3, lerp(0.75, 0.35, thu), lerp(-0.25, 0.95, thu)) : v3a(SCR, -0.1, lerp(0.9, 0.25, thu), lerp(-0.2, 1, thu)); }
-        if (a.n === "swat" && (n === "RightArm" || n === "RightForeArm")) { var swu = clamp((t - a.t0 - 0.62) / 0.13, 0, 1); dd = n === "RightArm" ? v3a(SCR, lerp(-0.35, -0.15, swu), lerp(0.7, -0.5, swu), lerp(0.35, 0.85, swu)) : v3a(SCR, lerp(-0.1, -0.05, swu), lerp(0.85, -0.45, swu), lerp(0.45, 1, swu)); }
+        if (a.n === "swat" && (n === "RightArm" || n === "RightForeArm")) { var swu = clamp((t - a.t0 - 1.37) / 0.13, 0, 1); dd = n === "RightArm" ? v3a(SCR, lerp(-0.35, -0.15, swu), lerp(0.7, -0.5, swu), lerp(0.35, 0.85, swu)) : v3a(SCR, lerp(-0.1, -0.05, swu), lerp(0.85, -0.45, swu), lerp(0.45, 1, swu)); }
         if (a.n === "sidebend" && (n === "Spine1" || n === "Spine2")) { var sb = 0.42 * Math.sin((t - a.t0) * 1.6); dd = v3a(SCR, sb * (n === "Spine1" ? 1 : 0.7), 1, 0); }
         if (a.n === "sidebend" && (n === "LeftArm" || n === "RightArm")) { var sb2 = 0.5 * Math.sin((t - a.t0) * 1.6); dd = v3a(SCR, dd[0] + sb2, dd[1], dd[2]); }
         if (a.n === "march" && (n === "LeftUpLeg" || n === "RightUpLeg" || n === "LeftLeg" || n === "RightLeg" || n === "LeftArm" || n === "RightArm")) {
@@ -7725,7 +7725,7 @@ function flyTick(t, dk){
     V.typeOn = false; V.decideAt = Math.max(V.decideAt || 0, T0 + 23); V.busyUntil = T0 + 23; NAPS[V.idx] = 0;
     /* the world steps in whole seconds, so the swat is set up a second early with its exact start time; otherwise it
        starts late and the slam is gone before anyone sees it */
-    var swat = function(s){ return [s - 1.75, function(){ startAct(V, "swat", s - 0.75, 1.5); }]; };
+    var swat = function(s){ return [s - 2.5, function(){ startAct(V, "swat", s - 1.5, 2.2); }]; };
     var look = function(a, d){ return [a, function(){ startAct(V, "turn", a, d, C.target); }]; };
     C.script = [look(T0 + 0.6, 5.5), swat(C.s1), look(C.s1 + 0.8, 3.5), swat(C.s2), look(C.s2 + 0.8, 6.9)];
     sayLater(V, choose(["Ugh, a fly.", "Where did you come from?", "Shoo! Go away!"]), T0 + 1.6, 2.6);
