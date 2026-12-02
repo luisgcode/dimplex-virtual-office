@@ -7691,27 +7691,30 @@ function planeDraw(t){
   PLANE_G.lookAt(_pb);
   PLANE_G.rotateZ(0.25 * Math.sin((t - f[0]) * 5));
 }
-/* ---------- the fly: once a workday a fly buzzes around someone's head, lands on the desk twice, they swat it with a
+/* ---------- the fly: three times a workday (morning, around noon, around 3 pm, the exact minute changes every day) a fly buzzes around someone's head, lands on the desk twice, they swat it with a
    folder and miss both times, and it leaves on its own. Its path is a pure function of the clock. ?fly=1 runs one now
    (this screen only). */
-var FLY = { day:-1, at:0, done:false, cur:null }, FLY_LIVE = true, FLY_TEST = /[?&]fly=1/.test(location.search || ""), FLY_G, FLY_FOLDER;
-window.__fly = function(){ var C = FLY.cur; return { at:fmtH(FLY.at / 3600), done:FLY.done, v:C && C.v.id, n:C && C.n && C.n.id, u:C ? +(WT() - C.t0).toFixed(1) : null, folder:!!(FLY_FOLDER && FLY_FOLDER.visible), fly:!!(FLY_G && FLY_G.visible) }; };
+var FLY = { day:-1, slots:[], k:0, cur:null }, FLY_LIVE = true, FLY_TEST = /[?&]fly=1/.test(location.search || ""), FLY_G, FLY_FOLDER;
+window.__fly = function(){ var C = FLY.cur; return { slots:FLY.slots.map(function(x){ return fmtH(x / 3600); }), k:FLY.k, v:C && C.v.id, n:C && C.n && C.n.id, u:C ? +(WT() - C.t0).toFixed(1) : null, folder:!!(FLY_FOLDER && FLY_FOLDER.visible), fly:!!(FLY_G && FLY_G.visible) }; };
 function flySlot(dk){
   if (FLY.day === dk) return;
-  FLY.day = dk; FLY.done = false;
+  FLY.day = dk; FLY.slots = []; FLY.k = 0;
   var r = wrng("fly", dk);
-  if (FLY_TEST) { var tz = torontoAt(WORLD_NOW()); FLY.at = tz.h * 3600 + tz.mi * 60 + tz.s + 15; }
-  else FLY.at = FLY_LIVE ? (r() < 0.5 ? 10 + r() * 1.5 : 13.5 + r() * 2) * 3600 : 99 * 3600;
+  /* morning 9:45 to 11:15, noon 12:00 to 13:15, afternoon 14:30 to 15:30 */
+  if (FLY_LIVE) [[9.75, 1.5], [12, 1.25], [14.5, 1]].forEach(function(w){ FLY.slots.push((w[0] + r() * w[1]) * 3600); });
+  if (FLY_TEST) { var tz = torontoAt(WORLD_NOW()); FLY.slots.unshift(tz.h * 3600 + tz.mi * 60 + tz.s + 15); }
 }
 function flyTick(t, dk){
   flySlot(dk);
   var C = FLY.cur;
   if (!C) {
-    if (FLY.done || t < FLY.at || t > FLY.at + 2400 || DAY.closed) return;
+    while (FLY.k < FLY.slots.length && t > FLY.slots[FLY.k] + 2400) FLY.k++;
+    var at = FLY.slots[FLY.k];
+    if (at === undefined || t < at || DAY.closed) return;
     if (teamCallNow() || GAME.cur || DRILL.cur || RACE.cur || PLANE.cur || ITFIX.cur) return;
     var free = PEOPLE.filter(function(q){ return !q.remote && !q.guest && q.state === "sit" && !q.trip && !(q.busyUntil > t) && visAt(q, t) && !q.chatWith && !q.visitor && !q.answering && (FLY_TEST || !lunchNow(q)) && !(rollAt(q, t) > 0) && !(q.act && (q.act.plan || q.act.n === "vcall")); });
     if (!free.length) return;
-    FLY.done = true;
+    FLY.k++;
     var V = free[Math.floor(R() * free.length)], N = null, nd = 4;
     free.forEach(function(q){ if (q === V) return; var d = Math.hypot(q.seat.x - V.seat.x, q.seat.z - V.seat.z); if (d < nd) { nd = d; N = q; } });
     var T0 = t + 1, sd = V.side, S = V.seat;
@@ -7742,7 +7745,8 @@ function flyDue(T, next){
   if (FLY.day !== dayKey()) return next;
   var C = FLY.cur;
   if (C) return Math.max(next, C.script.length ? C.script[0][0] : C.end + 0.001);
-  return FLY.done ? Infinity : T < FLY.at ? FLY.at : T <= FLY.at + 2400 ? next : Infinity;
+  var at = FLY.slots[FLY.k];
+  return at === undefined ? Infinity : T < at ? at : next;
 }
 /* where the fly is: buzzing loops around the head, landing on the desk, darting off when the folder comes down */
 var _fz = new V3(), _fp = new V3();
@@ -11833,7 +11837,7 @@ function resetWorld(){
     SELFIE.day = -1; SELFIE.slots = []; SELFIE.k = 0; SELFIE.cur = null;
     RACE.day = -1; RACE.done = false; RACE.cur = null;
     PLANE.day = -1; PLANE.slots = []; PLANE.k = 0; PLANE.cur = null;
-    FLY.day = -1; FLY.done = false; FLY.cur = null;
+    FLY.day = -1; FLY.slots = []; FLY.k = 0; FLY.cur = null;
     ITFIX.day = -1; ITFIX.done = false; ITFIX.cur = null; PEOPLE.forEach(function(q){ q.race = null; });
     TEAMCALL.on = false; TEAMCALL.next = 0; TEAMCALL.speaker = null; TEAMCALL.said = {};
     ALONE.next = 0; ALONE.said = [];
