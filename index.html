@@ -2319,6 +2319,7 @@ function chairBag(c){
   });
   add(G.box, dark, 0.27, 0.012, 0.09, 0, 0.43, -0.1, bag, false);
 }
+var BINS = [];
 function desk(p){
   var g = new T.Group(); g.position.set(p.side * 1.6, 0, p.z); g.rotation.y = -p.side * Math.PI / 2; scene.add(g);
   aoDecal(g, 0, -0.78, 1.9, 1.0);
@@ -2344,6 +2345,11 @@ function desk(p){
   if (p.id === "luis") chairBag(p.chairG);
   if (p.id) { mergeByMaterial(p.chairG); p.chairG.traverse(function(o){ o.userData.dyn = true; if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); p.chairBase = p.chairG.position.clone(); }
   p.deskGroup = g;
+  /* a small waste bin on the floor beside the chair (the paper basketball aims at the one across the aisle) */
+  var bin = new T.Group(); bin.position.set(p.side * 1.8, 0, p.z + 0.62); scene.add(bin);
+  add(G.cyl, M("#5d6168", { roughness:0.6 }), 0.12, 0.3, 0.12, 0, 0.15, 0, bin);
+  add(G.cyl, M("#1f2125", { roughness:0.9 }), 0.105, 0.004, 0.105, 0, 0.299, 0, bin, false);
+  BINS.push({ side:p.side, z:p.z, pos:new V3(p.side * 1.8, 0, p.z + 0.62), owner:p.id ? p : null });
   return g;
 }
 
@@ -4528,6 +4534,8 @@ function renderCat(t, dt){
   var fdg = new T.Group(); add(G.box, M("#2f6fb5", { roughness:0.7 }), 0.34, 0.016, 0.44, 0, 0, 0.15, fdg, false);
   scene.add(flg); scene.add(fdg); flg.traverse(function(o){ o.userData.dyn = true; }); fdg.traverse(function(o){ o.userData.dyn = true; });
   flg.visible = false; fdg.visible = false; FLY_G = flg; FLY_FOLDER = fdg;
+  /* two crumpled paper balls for the paper basketball */
+  HOOP_B = [0, 1].map(function(){ var m = add(G.lowSph, M("#f4f2ec", { roughness:0.9, flatShading:true }), 0.05, 0.045, 0.048, 0, 0, 0, scene); m.userData.dyn = true; m.visible = false; return m; });
   /* a watering can */
   var can = new T.Group(); scene.add(can);
   var cm = M("#2a9d8f", { roughness:0.5 });
@@ -4692,6 +4700,8 @@ var ACTS = {
   selfie:{ RightArm:[-0.55, 0.62, 0.55], RightForeArm:[-0.2, 0.62, 0.76], RightHand:[0.05, 0.75, 0.66], Head:[0.1, 1, 0.05] },
   peace:{ RightArm:[-0.3, -0.35, 0.6], RightForeArm:[-0.05, 1, 0.15], Head:[-0.14, 1, 0.12] },
   talk:{ RightArm:[-0.2, -0.8, 0.45], RightForeArm:[0.1, 0.25, 1] },
+  /* paper basketball: arm cocked by the head with the ball, then the shot (see the pose code) */
+  hoop:{ RightArm:[-0.3, 0.75, -0.25], RightForeArm:[-0.1, 0.9, -0.2], Head:[0, 1, 0.1] },
   /* swatting a fly with a folder: arm up (this pose), then slammed down on the desk (see the pose code) */
   swat:{ RightArm:[-0.35, 0.7, 0.35], RightForeArm:[-0.1, 0.85, 0.45], Head:[0, 1, 0.45], Spine1:[0, 1, 0.16] },
   /* writing in a notebook on the desk (the forearm is fitted to the desk, the hand scribbles) */
@@ -5465,6 +5475,7 @@ function updateRig(p, t, dt){
         if (a.n === "rubeyes" && (n === "LeftForeArm" || n === "RightForeArm")) dd = v3a(SCR, dd[0] + 0.06 * Math.sin(t * 9), dd[1], dd[2]);
         if (a.n === "wave" && n === "RightForeArm") dd = v3a(SCR, dd[0] + 0.45 * Math.sin(t * 9), dd[1], dd[2]);
         if (a.n === "throw" && (n === "RightArm" || n === "RightForeArm")) { var thu = clamp((t - a.t0 - 0.35) / 0.35, 0, 1); dd = n === "RightArm" ? v3a(SCR, -0.3, lerp(0.75, 0.35, thu), lerp(-0.25, 0.95, thu)) : v3a(SCR, -0.1, lerp(0.9, 0.25, thu), lerp(-0.2, 1, thu)); }
+        if (a.n === "hoop" && (n === "RightArm" || n === "RightForeArm")) { var hpu = clamp((t - a.t0 - 2) / 0.3, 0, 1); dd = n === "RightArm" ? v3a(SCR, -0.3, lerp(0.75, 0.5, hpu), lerp(-0.25, 0.9, hpu)) : v3a(SCR, -0.1, lerp(0.9, 0.45, hpu), lerp(-0.2, 1, hpu)); }
         if (a.n === "swat" && (n === "RightArm" || n === "RightForeArm")) { var swu = clamp((t - a.t0 - 1.37) / 0.13, 0, 1); dd = n === "RightArm" ? v3a(SCR, lerp(-0.35, -0.15, swu), lerp(0.7, -0.5, swu), lerp(0.35, 0.85, swu)) : v3a(SCR, lerp(-0.1, -0.05, swu), lerp(0.85, -0.45, swu), lerp(0.45, 1, swu)); }
         if (a.n === "sidebend" && (n === "Spine1" || n === "Spine2")) { var sb = 0.42 * Math.sin((t - a.t0) * 1.6); dd = v3a(SCR, sb * (n === "Spine1" ? 1 : 0.7), 1, 0); }
         if (a.n === "sidebend" && (n === "LeftArm" || n === "RightArm")) { var sb2 = 0.5 * Math.sin((t - a.t0) * 1.6); dd = v3a(SCR, dd[0] + sb2, dd[1], dd[2]); }
@@ -7711,7 +7722,7 @@ function flyTick(t, dk){
     while (FLY.k < FLY.slots.length && t > FLY.slots[FLY.k] + 2400) FLY.k++;
     var at = FLY.slots[FLY.k];
     if (at === undefined || t < at || DAY.closed) return;
-    if (teamCallNow() || GAME.cur || DRILL.cur || RACE.cur || PLANE.cur || ITFIX.cur) return;
+    if (teamCallNow() || GAME.cur || DRILL.cur || RACE.cur || PLANE.cur || ITFIX.cur || HOOP.cur) return;
     var free = PEOPLE.filter(function(q){ return !q.remote && !q.guest && q.state === "sit" && !q.trip && !(q.busyUntil > t) && visAt(q, t) && !q.chatWith && !q.visitor && !q.answering && (FLY_TEST || !lunchNow(q)) && !(rollAt(q, t) > 0) && !(q.act && (q.act.plan || q.act.n === "vcall")); });
     if (!free.length) return;
     FLY.k++;
@@ -7786,6 +7797,93 @@ function flyDraw(t){
     FLY_FOLDER.lookAt(_fb.sub(_fa).add(FLY_FOLDER.position));
     FLY_FOLDER.visible = V.root.visible;
   } else if (FLY_FOLDER) FLY_FOLDER.visible = false;
+}
+/* ---------- paper basketball: twice a workday someone spins the chair and shoots a crumpled paper ball at the bin
+   across the aisle. First shot hits the rim and bounces out, second one goes in, the bin's owner comments. The ball's
+   path is a pure function of the clock. ?hoop=1 runs one now (this screen only). */
+var HOOP = { day:-1, slots:[], k:0, cur:null }, HOOP_LIVE = true, HOOP_TEST = /[?&]hoop=1/.test(location.search || ""), HOOP_B;
+window.__hoop = function(){ var C = HOOP.cur; return { slots:HOOP.slots.map(function(x){ return fmtH(x / 3600); }), k:HOOP.k, a:C && C.a.id, b:C && C.b && C.b.id, u:C ? +(WT() - C.t0).toFixed(1) : null }; };
+function hoopSlots(dk){
+  if (HOOP.day === dk) return;
+  HOOP.day = dk; HOOP.slots = []; HOOP.k = 0;
+  var r = wrng("hoop", dk);
+  /* late morning 10:45 to 11:45, mid afternoon 15:45 to 16:30 */
+  if (HOOP_LIVE) [[10.75, 1], [15.75, 0.75]].forEach(function(w){ HOOP.slots.push((w[0] + r() * w[1]) * 3600); });
+  if (HOOP_TEST) { var tz = torontoAt(WORLD_NOW()); HOOP.slots.unshift(tz.h * 3600 + tz.mi * 60 + tz.s + 15); }
+}
+function hoopTick(t, dk){
+  hoopSlots(dk);
+  var C = HOOP.cur;
+  if (!C) {
+    while (HOOP.k < HOOP.slots.length && t > HOOP.slots[HOOP.k] + 1800) HOOP.k++;
+    var at = HOOP.slots[HOOP.k];
+    if (at === undefined || t < at || DAY.closed) return;
+    if (teamCallNow() || GAME.cur || DRILL.cur || RACE.cur || PLANE.cur || ITFIX.cur || FLY.cur || SELFIE.cur) return;
+    var free = PEOPLE.filter(function(q){ return !q.remote && !q.guest && q.state === "sit" && !q.trip && !(q.busyUntil > t) && visAt(q, t) && !q.chatWith && !q.visitor && !q.answering && (HOOP_TEST || !lunchNow(q)) && !(rollAt(q, t) > 0) && !(q.act && (q.act.plan || q.act.n === "vcall")); });
+    var shooters = free.filter(function(q){ return q.id !== "luis" && q.id !== "allyson"; });
+    if (!shooters.length) return;
+    var A = shooters[Math.floor(R() * shooters.length)], bin = null, bd = 9;
+    BINS.forEach(function(x){ if (x.side === -A.side) { var d = Math.abs(x.z - A.z); if (d < bd) { bd = d; bin = x; } } });
+    if (!bin) return;
+    /* who reacts: the bin's owner if they are at their desk, otherwise the closest person who is free */
+    var B = bin.owner && free.indexOf(bin.owner) >= 0 ? bin.owner : null, nd = 5;
+    if (!B) free.forEach(function(q){ if (q === A) return; var d = Math.hypot(q.seat.x - A.seat.x, q.seat.z - A.seat.z); if (d < nd) { nd = d; B = q; } });
+    HOOP.k++;
+    var T0 = Math.ceil(t) + 2, P = bin.pos, dir = new V3(P.x - A.seat.x, 0, P.z - A.seat.z).normalize(), sd = new V3(-dir.z, 0, dir.x);
+    C = HOOP.cur = { a:A, b:B, t0:T0, end:T0 + 25, bin:{ root:{ position:new V3(P.x, 0.3, P.z) } } };
+    C.S = new V3(A.seat.x + dir.x * 0.2, 1.45, A.seat.z + dir.z * 0.2);
+    C.P = new V3(P.x, 0.33, P.z);
+    C.Rim = new V3(P.x + dir.x * 0.1, 0.36, P.z + dir.z * 0.1);
+    C.F = new V3(P.x + dir.x * 0.45 + sd.x * 0.2, 0.045, P.z + dir.z * 0.45 + sd.z * 0.2);
+    C.F2 = new V3(C.F.x + dir.x * 0.25 + sd.x * 0.08, 0.045, C.F.z + dir.z * 0.25 + sd.z * 0.08);
+    [A].concat(B ? [B] : []).forEach(function(q){ q.typeOn = false; q.decideAt = Math.max(q.decideAt || 0, T0 + 14); q.busyUntil = T0 + 14; NAPS[q.idx] = 0; });
+    /* the world steps in whole seconds: each act is set up a second early with its exact start time */
+    var shot = function(s){ return [s - 1, function(){ startAct(A, "hoop", s, 3.4, C.bin); A.act.casual = true; }]; };
+    C.script = [shot(T0), shot(T0 + 6), [T0 + 9.5, function(){ startAct(A, "fist", T0 + 10, 2); }]];
+    if (B) C.script.splice(1, 0, [T0 + 1, function(){ startAct(B, "turn", T0 + 1.5, 11, A); B.act.casual = true; }]);
+    sayLater(A, choose(["Three-pointer. Watch this.", "And the crowd goes quiet...", "Nothing but net, here we go."]), T0 + 0.2, 2.4);
+    sayLater(A, choose(["Rim! Nooo.", "Ugh, so close.", "That bin moved."]), T0 + 3.7, 2.2);
+    if (B) sayLater(B, choose(B === bin.owner ? ["Brick! lol", "Did you just miss my bin?", "Hey, that's my bin!"] : ["Brick! lol", "So close!", "Off the rim lol"]), T0 + 4.6, 2.4);
+    sayLater(A, choose(["Swish!", "Nothing but net.", "And that's how it's done."]), T0 + 9.4, 2.4);
+    if (B) sayLater(B, choose(["Okay, that one counts.", "Lucky shot lol", "Now pick up the first one."]), T0 + 11.4, 2.6);
+    return;
+  }
+  while (C.script.length && C.script[0][0] <= t) C.script.shift()[1]();
+  if (t > C.end) HOOP.cur = null;
+}
+function hoopDue(T, next){
+  if (HOOP.day !== dayKey()) return next;
+  var C = HOOP.cur;
+  if (C) return Math.max(next, C.script.length ? C.script[0][0] : C.end + 0.001);
+  var at = HOOP.slots[HOOP.k];
+  return at === undefined ? Infinity : T < at ? at : next;
+}
+/* the ball: in the hand, in the air on an arc, off the rim, on the floor, or down in the bin */
+function hoopArc(a, b, t0, t1, h, t, out){
+  var u = clamp((t - t0) / (t1 - t0), 0, 1);
+  out.lerpVectors(a, b, u); out.y += Math.sin(Math.PI * u) * h;
+  return out;
+}
+var _hb = new V3();
+function hoopDraw(t){
+  if (!HOOP_B) return;
+  var C = HOOP.cur, u = C ? t - C.t0 : -1, A = C && C.a, b = A && A.rig && A.rig.b;
+  if (!C || u < 0) { HOOP_B[0].visible = HOOP_B[1].visible = false; return; }
+  [0, 1].forEach(function(i){
+    var m = HOOP_B[i], s0 = i ? 6 : 0, v = u - s0;
+    if (v < 0.4) { m.visible = false; return; }
+    m.visible = A.root.visible;
+    if (v < 2.2) { if (b) { b.RightHand.getWorldPosition(m.position); b.RightHandMiddle1.getWorldPosition(_hb); m.position.lerp(_hb, 0.5); } return; }
+    m.rotation.set(v * 7, v * 5, 0);
+    if (i === 0) {
+      if (v < 3.1) hoopArc(C.S, C.Rim, s0 + 2.2, s0 + 3.1, 0.9, u, m.position);
+      else if (v < 3.6) hoopArc(C.Rim, C.F, s0 + 3.1, s0 + 3.6, 0.22, u, m.position);
+      else { hoopArc(C.F, C.F2, s0 + 3.6, s0 + 4.4, 0, u, m.position); if (v > 4.4) m.rotation.set(4.4 * 7, 4.4 * 5, 0); }
+    } else {
+      if (v < 3.1) hoopArc(C.S, C.P, s0 + 2.2, s0 + 3.1, 0.9, u, m.position);
+      else { m.position.set(C.P.x, lerp(0.33, 0.08, clamp((v - 3.1) / 0.25, 0, 1)), C.P.z); m.rotation.set(3.1 * 7, 3.1 * 5, 0); }
+    }
+  });
 }
 /* ---------- a computer crashes: once a workday someone's screen goes blue, they call IT, Sam from IT walks over, asks the
    classic question, the screen comes back and he leaves. ?itfix=1 runs one now (this screen only). */
@@ -7933,6 +8031,7 @@ function simLifeWorld(t, dt, dk){
   planeTick(t, dk);
   flyTick(t, dk);
   itfixTick(t, dk);
+  hoopTick(t, dk);
   var present = presentAt(t);
   LIFE.printers.forEach(function(pr){ if (pr.job && t - pr.job.t0 > 120) pr.job = null; });
   /* Friday team call: someone talks now and then, the purple frame follows whoever speaks */
@@ -8026,6 +8125,7 @@ function renderLife(t, dt){
   goatPlace();
   planeDraw(t);
   flyDraw(t);
+  hoopDraw(t);
   var dk = dayKey(), present = PEOPLE.filter(function(q){ return !q.guest && !q.remote && q.state === "sit" && q.root.visible; });
   /* the sun moves across the sky with the real hour */
   var sh = clamp((DAY.h - 7) / 11, 0, 1);
@@ -8481,7 +8581,7 @@ function poseAgent(p, t, dt){
     p.typeAmp = lerp(p.typeAmp || 0, typing ? 1 : 0, 1 - Math.exp(-dt * 4));
     p.mouseAmp = lerp(p.mouseAmp || 0, mousing ? 1 : 0, 1 - Math.exp(-dt * 3));
     smoothTurn(p, p.sitHeading, dt);
-    if (p.act && (p.act.n === "turn" || p.act.n === "answer")) {
+    if (p.act && (p.act.n === "turn" || p.act.n === "answer" || p.act.n === "hoop")) {
       var yaw = p.act.n === "answer" ? camYaw(p) + p.swivel : (p.act.target ? yawTo(p, p.act.target) + p.swivel : 0);
       swivelTarget = (p.act.n === "answer" ? clamp(yaw * 0.5, -1.2, 1.2) : p.act.casual ? clamp(yaw * 0.9, -2.9, 2.9) : clamp(yaw * 0.35, -0.6, 0.6)) * bump(t - p.act.t0, 0, p.act.dur, p.act.casual ? 1.2 : 0.6);
     } else if (p.act && p.act.n === "screen" && p.act.pt) {
@@ -11838,6 +11938,7 @@ function resetWorld(){
     RACE.day = -1; RACE.done = false; RACE.cur = null;
     PLANE.day = -1; PLANE.slots = []; PLANE.k = 0; PLANE.cur = null;
     FLY.day = -1; FLY.slots = []; FLY.k = 0; FLY.cur = null;
+    HOOP.day = -1; HOOP.slots = []; HOOP.k = 0; HOOP.cur = null;
     ITFIX.day = -1; ITFIX.done = false; ITFIX.cur = null; PEOPLE.forEach(function(q){ q.race = null; });
     TEAMCALL.on = false; TEAMCALL.next = 0; TEAMCALL.speaker = null; TEAMCALL.said = {};
     ALONE.next = 0; ALONE.said = [];
@@ -11928,7 +12029,7 @@ function simDue(T){
   if (!BOXEV.done && !BOXEV.on && BOXEV.at < 99) { var ba = BOXEV.at * 3600; if (T < ba) x = Math.min(x, ba); else if (h < BOXEV.at + 0.5) x = next; }
   if (DAY.fri && RIT_DONE["water" + dk] === undefined && h < 11.5) x = Math.min(x, h > 10 ? next : 10 * 3600 + 1);
   if (!RIT_DONE["fire" + dk] && h < 10.5 && BY.stephanie && BY.stephanie.state === "sit") { var tw = simWx(T).temp; if (Q_COLD || (tw !== null && tw <= 0)) x = next; }
-  x = Math.min(x, dogsDue(T), carryDue(T, next), gameDue(T, next), drillDue(T, next), selfieDue(T, next), raceDue(T, next), planeDue(T, next), itfixDue(T, next), flyDue(T, next));
+  x = Math.min(x, dogsDue(T), carryDue(T, next), gameDue(T, next), drillDue(T, next), selfieDue(T, next), raceDue(T, next), planeDue(T, next), itfixDue(T, next), flyDue(T, next), hoopDue(T, next));
   D.life = Math.min(x, run);
   D.cat = catDue(T);
   D.season = seasonDue(T);
