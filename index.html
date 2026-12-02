@@ -4516,6 +4516,18 @@ function renderCat(t, dt){
   var pln = new T.Mesh(pgeo, new T.MeshStandardMaterial({ color:0xfbfaf6, roughness:0.85, side:T.DoubleSide }));
   pln.castShadow = true; pln.scale.setScalar(1.4);
   var plg = new T.Group(); plg.add(pln); scene.add(plg); plg.traverse(function(o){ o.userData.dyn = true; }); plg.visible = false; PLANE_G = plg;
+  /* a house fly: dark body, red-brown eyes, two see-through wings that beat fast. A bit bigger than life so it reads on screen */
+  var flg = new T.Group(), flm = M("#1d1b1a", { roughness:0.45 });
+  add(G.sph, flm, 0.018, 0.014, 0.03, 0, 0, -0.006, flg, false);
+  add(G.sph, M("#6e2a1c", { roughness:0.35 }), 0.017, 0.015, 0.014, 0, 0.003, 0.02, flg, false);
+  var wgeo = new T.PlaneGeometry(0.032, 0.05); wgeo.translate(0.016, 0, -0.012); wgeo.rotateX(-Math.PI / 2);
+  var wmat = new T.MeshStandardMaterial({ color:0xdfe8f0, transparent:true, opacity:0.45, roughness:0.2, side:T.DoubleSide, depthWrite:false });
+  var wl = new T.Mesh(wgeo, wmat), wr = new T.Mesh(wgeo, wmat); wl.position.set(0.004, 0.012, 0); wr.position.set(-0.004, 0.012, 0); wr.scale.x = -1;
+  flg.add(wl); flg.add(wr); flg.userData.wings = [wl, wr];
+  /* the folder used to swat it */
+  var fdg = new T.Group(); add(G.box, M("#2f6fb5", { roughness:0.7 }), 0.24, 0.012, 0.31, 0, 0, 0.1, fdg, false);
+  scene.add(flg); scene.add(fdg); flg.traverse(function(o){ o.userData.dyn = true; }); fdg.traverse(function(o){ o.userData.dyn = true; });
+  flg.visible = false; fdg.visible = false; FLY_G = flg; FLY_FOLDER = fdg;
   /* a watering can */
   var can = new T.Group(); scene.add(can);
   var cm = M("#2a9d8f", { roughness:0.5 });
@@ -4680,6 +4692,8 @@ var ACTS = {
   selfie:{ RightArm:[-0.55, 0.62, 0.55], RightForeArm:[-0.2, 0.62, 0.76], RightHand:[0.05, 0.75, 0.66], Head:[0.1, 1, 0.05] },
   peace:{ RightArm:[-0.3, -0.35, 0.6], RightForeArm:[-0.05, 1, 0.15], Head:[-0.14, 1, 0.12] },
   talk:{ RightArm:[-0.2, -0.8, 0.45], RightForeArm:[0.1, 0.25, 1] },
+  /* swatting a fly with a folder: arm up (this pose), then slammed down on the desk (see the pose code) */
+  swat:{ RightArm:[-0.35, 0.7, 0.35], RightForeArm:[-0.1, 0.85, 0.45], Head:[0, 1, 0.45], Spine1:[0, 1, 0.16] },
   /* writing in a notebook on the desk (the forearm is fitted to the desk, the hand scribbles) */
   write:{ RightArm:[-0.12, -0.62, 0.72], LeftArm:[0.2, -0.65, 0.7], Spine1:[0, 1, 0.2], Spine2:[0, 1, 0.14], Head:[0, 1, 0.55] },
   /* eating lunch at the desk: fork from the box to the mouth */
@@ -5451,6 +5465,7 @@ function updateRig(p, t, dt){
         if (a.n === "rubeyes" && (n === "LeftForeArm" || n === "RightForeArm")) dd = v3a(SCR, dd[0] + 0.06 * Math.sin(t * 9), dd[1], dd[2]);
         if (a.n === "wave" && n === "RightForeArm") dd = v3a(SCR, dd[0] + 0.45 * Math.sin(t * 9), dd[1], dd[2]);
         if (a.n === "throw" && (n === "RightArm" || n === "RightForeArm")) { var thu = clamp((t - a.t0 - 0.35) / 0.35, 0, 1); dd = n === "RightArm" ? v3a(SCR, -0.3, lerp(0.75, 0.35, thu), lerp(-0.25, 0.95, thu)) : v3a(SCR, -0.1, lerp(0.9, 0.25, thu), lerp(-0.2, 1, thu)); }
+        if (a.n === "swat" && (n === "RightArm" || n === "RightForeArm")) { var swu = clamp((t - a.t0 - 0.62) / 0.13, 0, 1); dd = n === "RightArm" ? v3a(SCR, lerp(-0.35, -0.15, swu), lerp(0.7, -0.5, swu), lerp(0.35, 0.85, swu)) : v3a(SCR, lerp(-0.1, -0.05, swu), lerp(0.85, -0.45, swu), lerp(0.45, 1, swu)); }
         if (a.n === "sidebend" && (n === "Spine1" || n === "Spine2")) { var sb = 0.42 * Math.sin((t - a.t0) * 1.6); dd = v3a(SCR, sb * (n === "Spine1" ? 1 : 0.7), 1, 0); }
         if (a.n === "sidebend" && (n === "LeftArm" || n === "RightArm")) { var sb2 = 0.5 * Math.sin((t - a.t0) * 1.6); dd = v3a(SCR, dd[0] + sb2, dd[1], dd[2]); }
         if (a.n === "march" && (n === "LeftUpLeg" || n === "RightUpLeg" || n === "LeftLeg" || n === "RightLeg" || n === "LeftArm" || n === "RightArm")) {
@@ -7676,6 +7691,96 @@ function planeDraw(t){
   PLANE_G.lookAt(_pb);
   PLANE_G.rotateZ(0.25 * Math.sin((t - f[0]) * 5));
 }
+/* ---------- the fly: once a workday a fly buzzes around someone's head, lands on the desk twice, they swat it with a
+   folder and miss both times, and it leaves on its own. Its path is a pure function of the clock. ?fly=1 runs one now
+   (this screen only). */
+var FLY = { day:-1, at:0, done:false, cur:null }, FLY_LIVE = true, FLY_TEST = /[?&]fly=1/.test(location.search || ""), FLY_G, FLY_FOLDER;
+window.__fly = function(){ var C = FLY.cur; return { at:fmtH(FLY.at / 3600), done:FLY.done, v:C && C.v.id, n:C && C.n && C.n.id, u:C ? +(WT() - C.t0).toFixed(1) : null }; };
+function flySlot(dk){
+  if (FLY.day === dk) return;
+  FLY.day = dk; FLY.done = false;
+  var r = wrng("fly", dk);
+  if (FLY_TEST) { var tz = torontoAt(WORLD_NOW()); FLY.at = tz.h * 3600 + tz.mi * 60 + tz.s + 15; }
+  else FLY.at = FLY_LIVE ? (r() < 0.5 ? 10 + r() * 1.5 : 13.5 + r() * 2) * 3600 : 99 * 3600;
+}
+function flyTick(t, dk){
+  flySlot(dk);
+  var C = FLY.cur;
+  if (!C) {
+    if (FLY.done || t < FLY.at || t > FLY.at + 2400 || DAY.closed) return;
+    if (teamCallNow() || GAME.cur || DRILL.cur || RACE.cur || PLANE.cur || ITFIX.cur) return;
+    var free = PEOPLE.filter(function(q){ return !q.remote && !q.guest && q.state === "sit" && !q.trip && !(q.busyUntil > t) && visAt(q, t) && !q.chatWith && !q.visitor && !q.answering && (FLY_TEST || !lunchNow(q)) && !(rollAt(q, t) > 0) && !(q.act && (q.act.plan || q.act.n === "vcall")); });
+    if (!free.length) return;
+    FLY.done = true;
+    var V = free[Math.floor(R() * free.length)], N = null, nd = 4;
+    free.forEach(function(q){ if (q === V) return; var d = Math.hypot(q.seat.x - V.seat.x, q.seat.z - V.seat.z); if (d < nd) { nd = d; N = q; } });
+    var T0 = t + 1, sd = V.side, S = V.seat;
+    C = FLY.cur = { v:V, n:N, t0:T0, end:T0 + 21, s1:T0 + 6.95, s2:T0 + 11.95, script:[] };
+    C.H = new V3(S.x + sd * 0.3, 1.32, S.z + 0.05);
+    C.E = new V3(S.x + sd * 2.6, 2.3, S.z - 2.2);
+    C.X = new V3(S.x + sd * 3.2, 2.6, S.z + 2.6);
+    C.D1 = new V3(S.x + sd * 0.42, 0.785, S.z - 0.08);
+    C.D2 = new V3(S.x + sd * 0.4, 0.785, S.z + 0.12);
+    C.pos = new V3().copy(C.E); C.target = { root:{ position:C.pos } };
+    V.typeOn = false; V.decideAt = Math.max(V.decideAt || 0, T0 + 23); V.busyUntil = T0 + 23; NAPS[V.idx] = 0;
+    var swat = function(s){ return [s - 0.75, function(){ startAct(V, "swat", s - 0.75, 1.6); }]; };
+    var look = function(a, d){ return [a, function(){ startAct(V, "turn", a, d, C.target); }]; };
+    C.script = [look(T0 + 0.6, 5.5), swat(C.s1), look(C.s1 + 0.7, 3.6), swat(C.s2), look(C.s2 + 0.7, 7)];
+    sayLater(V, choose(["Ugh, a fly.", "Where did you come from?", "Shoo! Go away!"]), T0 + 1.6, 2.6);
+    sayLater(V, choose(["Missed!", "Nooo, so close.", "How?!"]), C.s1 + 0.5, 2.2);
+    if (N) sayLater(N, choose(["Get it!", "It went that way!", "Lol good luck"]), C.s1 + 2.4, 2.2);
+    sayLater(V, choose(["It's mocking me.", "Okay, you win.", "Fine. Stay."]), C.s2 + 0.6, 2.4);
+    sayLater(V, choose(["And it's gone. Bye!", "Finally lol", "Back to work then."]), T0 + 18.2, 2.4);
+    return;
+  }
+  while (C.script.length && C.script[0][0] <= t) C.script.shift()[1]();
+  if (t > C.end) FLY.cur = null;
+}
+function flyDue(T, next){
+  if (FLY.day !== dayKey()) return next;
+  var C = FLY.cur;
+  if (C) return Math.max(next, C.script.length ? C.script[0][0] : C.end + 0.001);
+  return FLY.done ? Infinity : T < FLY.at ? FLY.at : T <= FLY.at + 2400 ? next : Infinity;
+}
+/* where the fly is: buzzing loops around the head, landing on the desk, darting off when the folder comes down */
+var _fz = new V3(), _fp = new V3();
+function flyBuzz(C, t, k, out){
+  return out.set(C.H.x + k * (0.22 * Math.sin(6.3 * t) + 0.07 * Math.sin(19 * t)), C.H.y + k * (0.1 * Math.sin(4.7 * t) + 0.04 * Math.sin(23 * t)), C.H.z + k * (0.22 * Math.cos(5.3 * t) + 0.07 * Math.cos(17 * t)));
+}
+function flyPos(C, t, out){
+  var u = t - C.t0, e;
+  if (u < 2) { flyBuzz(C, t, u / 2, _fz); return out.lerpVectors(C.E, _fz, ease(u / 2)); }
+  if (u < 5.2) return flyBuzz(C, t, 1, out);
+  if (u < 5.6) { flyBuzz(C, t, 1, _fz); return out.lerpVectors(_fz, C.D1, ease((u - 5.2) / 0.4)); }
+  if (u < 6.95) return out.copy(C.D1);
+  if (u < 7.6) { flyBuzz(C, t, 1, _fz); _fz.y += 0.3 * (1 - (u - 6.95) / 0.65); return out.lerpVectors(C.D1, _fz, ease((u - 6.95) / 0.65)); }
+  if (u < 10.2) return flyBuzz(C, t, 1, out);
+  if (u < 10.6) { flyBuzz(C, t, 1, _fz); return out.lerpVectors(_fz, C.D2, ease((u - 10.2) / 0.4)); }
+  if (u < 11.95) return out.copy(C.D2);
+  if (u < 12.6) { flyBuzz(C, t, 1, _fz); _fz.y += 0.3 * (1 - (u - 11.95) / 0.65); return out.lerpVectors(C.D2, _fz, ease((u - 11.95) / 0.65)); }
+  if (u < 16) return flyBuzz(C, t, 1.25, out);
+  e = clamp((u - 16) / 3, 0, 1); flyBuzz(C, t, 1.25 * (1 - e), _fz);
+  return out.lerpVectors(_fz, C.X, ease(e));
+}
+function flyDraw(t){
+  if (!FLY_G) return;
+  var C = FLY.cur, u = C ? t - C.t0 : -1;
+  if (!C || u < 0 || u > 19) { FLY_G.visible = false; if (FLY_FOLDER) FLY_FOLDER.visible = false; return; }
+  FLY_G.visible = C.v.root.visible;
+  flyPos(C, t, C.pos); flyPos(C, t + 0.04, _fp);
+  FLY_G.position.copy(C.pos);
+  var still = (u >= 5.6 && u < 6.95) || (u >= 10.6 && u < 11.95);
+  if (!still) { _fp.y = C.pos.y; if (_fp.distanceToSquared(C.pos) > 1e-8) FLY_G.lookAt(_fp); }
+  FLY_G.userData.wings.forEach(function(w, i){ w.rotation.z = still ? (i ? -0.25 : 0.25) : (i ? -1 : 1) * 0.7 * Math.sin(t * 95); });
+  /* the folder sits in the swatting hand */
+  var V = C.v, a = V.act, b = V.rig && V.rig.b;
+  if (FLY_FOLDER && b && a && a.n === "swat" && t - a.t0 > 0.15 && t - a.t0 < a.dur - 0.2) {
+    b.RightHand.getWorldPosition(_fa); b.RightHandMiddle1.getWorldPosition(_fb);
+    FLY_FOLDER.position.copy(_fa).lerp(_fb, 0.6);
+    FLY_FOLDER.lookAt(_fb.sub(_fa).add(FLY_FOLDER.position));
+    FLY_FOLDER.visible = V.root.visible;
+  } else if (FLY_FOLDER) FLY_FOLDER.visible = false;
+}
 /* ---------- a computer crashes: once a workday someone's screen goes blue, they call IT, Sam from IT walks over, asks the
    classic question, the screen comes back and he leaves. ?itfix=1 runs one now (this screen only). */
 var ITFIX = { day:-1, at:0, done:false, cur:null }, ITFIX_LIVE = true, ITFIX_TEST = /[?&]itfix=1/.test(location.search || "");
@@ -7820,6 +7925,7 @@ function simLifeWorld(t, dt, dk){
   selfieTick(t, dk);
   raceTick(t, dk);
   planeTick(t, dk);
+  flyTick(t, dk);
   itfixTick(t, dk);
   var present = presentAt(t);
   LIFE.printers.forEach(function(pr){ if (pr.job && t - pr.job.t0 > 120) pr.job = null; });
@@ -7913,6 +8019,7 @@ function renderLife(t, dt){
   drillDraw(t);
   goatPlace();
   planeDraw(t);
+  flyDraw(t);
   var dk = dayKey(), present = PEOPLE.filter(function(q){ return !q.guest && !q.remote && q.state === "sit" && q.root.visible; });
   /* the sun moves across the sky with the real hour */
   var sh = clamp((DAY.h - 7) / 11, 0, 1);
@@ -11724,6 +11831,7 @@ function resetWorld(){
     SELFIE.day = -1; SELFIE.slots = []; SELFIE.k = 0; SELFIE.cur = null;
     RACE.day = -1; RACE.done = false; RACE.cur = null;
     PLANE.day = -1; PLANE.slots = []; PLANE.k = 0; PLANE.cur = null;
+    FLY.day = -1; FLY.done = false; FLY.cur = null;
     ITFIX.day = -1; ITFIX.done = false; ITFIX.cur = null; PEOPLE.forEach(function(q){ q.race = null; });
     TEAMCALL.on = false; TEAMCALL.next = 0; TEAMCALL.speaker = null; TEAMCALL.said = {};
     ALONE.next = 0; ALONE.said = [];
@@ -11814,7 +11922,7 @@ function simDue(T){
   if (!BOXEV.done && !BOXEV.on && BOXEV.at < 99) { var ba = BOXEV.at * 3600; if (T < ba) x = Math.min(x, ba); else if (h < BOXEV.at + 0.5) x = next; }
   if (DAY.fri && RIT_DONE["water" + dk] === undefined && h < 11.5) x = Math.min(x, h > 10 ? next : 10 * 3600 + 1);
   if (!RIT_DONE["fire" + dk] && h < 10.5 && BY.stephanie && BY.stephanie.state === "sit") { var tw = simWx(T).temp; if (Q_COLD || (tw !== null && tw <= 0)) x = next; }
-  x = Math.min(x, dogsDue(T), carryDue(T, next), gameDue(T, next), drillDue(T, next), selfieDue(T, next), raceDue(T, next), planeDue(T, next), itfixDue(T, next));
+  x = Math.min(x, dogsDue(T), carryDue(T, next), gameDue(T, next), drillDue(T, next), selfieDue(T, next), raceDue(T, next), planeDue(T, next), itfixDue(T, next), flyDue(T, next));
   D.life = Math.min(x, run);
   D.cat = catDue(T);
   D.season = seasonDue(T);
