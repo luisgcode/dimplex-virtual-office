@@ -2345,11 +2345,6 @@ function desk(p){
   if (p.id === "luis") chairBag(p.chairG);
   if (p.id) { mergeByMaterial(p.chairG); p.chairG.traverse(function(o){ o.userData.dyn = true; if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); p.chairBase = p.chairG.position.clone(); }
   p.deskGroup = g;
-  /* a small waste bin on the floor beside the chair (the paper basketball aims at the one across the aisle) */
-  var bin = new T.Group(); bin.position.set(p.side * 1.25, 0, p.z + 0.62); scene.add(bin);
-  add(G.cyl, M("#5d6168", { roughness:0.6 }), 0.12, 0.3, 0.12, 0, 0.15, 0, bin);
-  add(G.cyl, M("#1f2125", { roughness:0.9 }), 0.105, 0.004, 0.105, 0, 0.299, 0, bin, false);
-  BINS.push({ side:p.side, z:p.z, pos:new V3(p.side * 1.25, 0, p.z + 0.62), owner:p.id ? p : null });
   return g;
 }
 
@@ -2357,6 +2352,11 @@ function desk(p){
 
 /* ---------- desks and props ---------- */
 PEOPLE.forEach(function(p){ if (!p.guest) desk(p); });
+/* the one office waste bin, against the back wall under the logo (the paper basketball aims at it) */
+(function(){ var P = new V3(0, 0, -3.7), bin = new T.Group(); bin.position.copy(P); scene.add(bin);
+  add(G.cyl, M("#5d6168", { roughness:0.6 }), 0.14, 0.34, 0.14, 0, 0.17, 0, bin);
+  add(G.cyl, M("#1f2125", { roughness:0.9 }), 0.122, 0.004, 0.122, 0, 0.339, 0, bin, false);
+  BINS.push({ pos:P, owner:null }); })();
 /* the empty desk at the entrance, right side */
 var emptyDesk = { side:1, z:4.5 };
 desk(emptyDesk);
@@ -7820,11 +7820,9 @@ function hoopTick(t, dk){
     if (at === undefined || t < at || DAY.closed) return;
     if (teamCallNow() || GAME.cur || DRILL.cur || RACE.cur || PLANE.cur || ITFIX.cur || FLY.cur || SELFIE.cur) return;
     var free = PEOPLE.filter(function(q){ return !q.remote && !q.guest && q.state === "sit" && !q.trip && !(q.busyUntil > t) && visAt(q, t) && !q.chatWith && !q.visitor && !q.answering && (HOOP_TEST || !lunchNow(q)) && !(rollAt(q, t) > 0) && !(q.act && (q.act.plan || q.act.n === "vcall")); });
-    var shooters = free.filter(function(q){ return q.id !== "luis" && q.id !== "allyson"; });
-    if (!shooters.length) return;
-    var A = shooters[Math.floor(R() * shooters.length)], bin = null, bd = 9;
-    BINS.forEach(function(x){ if (x.side === -A.side) { var d = Math.abs(x.z - A.z); if (d < bd) { bd = d; bin = x; } } });
-    if (!bin) return;
+    var bin = BINS[0], shooters = free.filter(function(q){ var d = Math.hypot(q.seat.x - bin.pos.x, q.seat.z - bin.pos.z); return q.id !== "luis" && q.id !== "allyson" && d > 1.2 && d < 5; });
+    if (!bin || !shooters.length) return;
+    var A = shooters[Math.floor(R() * shooters.length)];
     /* who reacts: the bin's owner if they are at their desk, otherwise the closest person who is free */
     var B = bin.owner && free.indexOf(bin.owner) >= 0 ? bin.owner : null, nd = 5;
     if (!B) free.forEach(function(q){ if (q === A) return; var d = Math.hypot(q.seat.x - A.seat.x, q.seat.z - A.seat.z); if (d < nd) { nd = d; B = q; } });
@@ -7832,10 +7830,10 @@ function hoopTick(t, dk){
     var T0 = Math.ceil(t) + 2, P = bin.pos, dir = new V3(P.x - A.seat.x, 0, P.z - A.seat.z).normalize(), sd = new V3(-dir.z, 0, dir.x);
     C = HOOP.cur = { a:A, b:B, t0:T0, end:T0 + 25, bin:{ root:{ position:new V3(P.x, 0.3, P.z) } } };
     C.S = new V3(A.seat.x + dir.x * 0.2, 1.45, A.seat.z + dir.z * 0.2);
-    C.P = new V3(P.x, 0.33, P.z);
-    C.Rim = new V3(P.x + dir.x * 0.1, 0.36, P.z + dir.z * 0.1);
-    C.F = new V3(P.x + dir.x * 0.45 + sd.x * 0.2, 0.045, P.z + dir.z * 0.45 + sd.z * 0.2);
-    C.F2 = new V3(C.F.x + dir.x * 0.25 + sd.x * 0.08, 0.045, C.F.z + dir.z * 0.25 + sd.z * 0.08);
+    C.P = new V3(P.x, 0.37, P.z);
+    C.Rim = new V3(P.x + dir.x * 0.12, 0.4, P.z + dir.z * 0.12);
+    C.F = new V3(P.x - dir.x * 0.12 + sd.x * 0.38, 0.045, P.z - dir.z * 0.12 + sd.z * 0.38);
+    C.F2 = new V3(C.F.x - dir.x * 0.22 + sd.x * 0.12, 0.045, C.F.z - dir.z * 0.22 + sd.z * 0.12);
     [A].concat(B ? [B] : []).forEach(function(q){ q.typeOn = false; q.decideAt = Math.max(q.decideAt || 0, T0 + 14); q.busyUntil = T0 + 14; NAPS[q.idx] = 0; });
     /* the world steps in whole seconds: each act is set up a second early with its exact start time */
     var shot = function(s){ return [s - 1, function(){ startAct(A, "hoop", s, 3.4, C.bin); A.act.casual = true; }]; };
@@ -7843,7 +7841,7 @@ function hoopTick(t, dk){
     if (B) C.script.splice(1, 0, [T0 + 1, function(){ startAct(B, "turn", T0 + 1.5, 11, A); B.act.casual = true; }]);
     sayLater(A, choose(["Three-pointer. Watch this.", "And the crowd goes quiet...", "Nothing but net, here we go."]), T0 + 0.2, 2.4);
     sayLater(A, choose(["Rim! Nooo.", "Ugh, so close.", "That bin moved."]), T0 + 3.7, 2.2);
-    if (B) sayLater(B, choose(B === bin.owner ? ["Brick! lol", "Did you just miss my bin?", "Hey, that's my bin!"] : ["Brick! lol", "So close!", "Off the rim lol"]), T0 + 4.6, 2.4);
+    if (B) sayLater(B, choose(["Brick! lol", "So close!", "Off the rim lol"]), T0 + 4.6, 2.4);
     sayLater(A, choose(["Swish!", "Nothing but net.", "And that's how it's done."]), T0 + 9.4, 2.4);
     if (B) sayLater(B, choose(["Okay, that one counts.", "Lucky shot lol", "Now pick up the first one."]), T0 + 11.4, 2.6);
     return;
@@ -7881,7 +7879,7 @@ function hoopDraw(t){
       else { hoopArc(C.F, C.F2, s0 + 3.6, s0 + 4.4, 0, u, m.position); if (v > 4.4) m.rotation.set(4.4 * 7, 4.4 * 5, 0); }
     } else {
       if (v < 3.1) hoopArc(C.S, C.P, s0 + 2.2, s0 + 3.1, 0.9, u, m.position);
-      else { m.position.set(C.P.x, lerp(0.33, 0.08, clamp((v - 3.1) / 0.25, 0, 1)), C.P.z); m.rotation.set(3.1 * 7, 3.1 * 5, 0); }
+      else { m.position.set(C.P.x, lerp(0.37, 0.08, clamp((v - 3.1) / 0.25, 0, 1)), C.P.z); m.rotation.set(3.1 * 7, 3.1 * 5, 0); }
     }
   });
 }
