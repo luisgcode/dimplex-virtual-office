@@ -1286,8 +1286,8 @@ var logoTex = canvasTex(1024, 262, function(g, w, h){
   g.textAlign = "center"; g.textBaseline = "middle";
   g.fillText("Dimplex", w / 2, h / 2 + 6);
 });
-add(G.box, new T.MeshBasicMaterial({ color:0xffffff, toneMapped:false }), 2.24, 0.66, 0.12, 0, 2.05, -4.0, scene, false);
-var logo = new T.Mesh(G.plane, new T.MeshBasicMaterial({ map:logoTex, toneMapped:false }));
+elecReg(add(G.box, new T.MeshBasicMaterial({ color:0xffffff, toneMapped:false }), 2.24, 0.66, 0.12, 0, 2.05, -4.0, scene, false).material, 0.3);
+var logo = new T.Mesh(G.plane, new T.MeshBasicMaterial({ map:logoTex, toneMapped:false })); elecReg(logo.material, 0.3);
 logo.scale.set(2.1, 0.536, 1); logo.position.set(0, 2.05, -3.935);
 scene.add(logo);
 var logoLight = new T.PointLight(0xfff0f0, 0.55, 9, 2);
@@ -2119,6 +2119,14 @@ function activityScreen(pool, seed, baseImg, ownerId){
 }
 /* ?screen=dash shows one activity on every screen, for checking */
 var SCREEN_FORCE = (/[?&]screen=(\w+)/.exec(location.search || "") || [])[1];
+/* everything that runs on power (wall screens, the photo TV, the wall clock, the lit Dimplex sign): a power cut turns
+   them off; "keep" is how much stays visible (the sign is printed, it just stops glowing) */
+function elecReg(m, keep, base){ (elecReg.list || (elecReg.list = [])).push({ m:m, c:m.color ? m.color.clone() : null, e:m.emissiveIntensity, keep:keep || 0, base:base }); }
+function elecApply(bk){
+  if (!elecReg.list || bk === elecApply.at) return;
+  elecApply.at = bk;
+  elecReg.list.forEach(function(x){ var k = 1 - (1 - x.keep) * bk; if (x.base) x.m.color.setScalar(x.base() * k); else if (x.c) x.m.color.copy(x.c).multiplyScalar(k); if (x.e !== undefined) x.m.emissiveIntensity = x.e * k; });
+}
 function registerScreen(scr, kind, parent){ scr.userData.kind = kind; LIVE_SCREENS.push({ m:scr, kind:kind, desk:parent, base:scr.material.map }); }
 var TEAM_SCREEN = null, RESTART_SCREEN = null, BSOD_SCREEN = null;
 window.__scr = function(id){ return { all:LIVE_SCREENS.length, mine:LIVE_SCREENS.filter(function(s){ return s.owner && s.owner.id === id; }).map(function(s){ return s.kind + ":" + (BSOD_SCREEN && s.m.material.map === BSOD_SCREEN.tex) + ":" + (BSOD_SCREEN ? BSOD_SCREEN.mode : "-"); }) }; };
@@ -2521,9 +2529,10 @@ var flames = [], fireLight;
   add(G.box, M("#111214", { roughness:0.25, metalness:0.2 }), 0.9, 0.62, 0.34, 0, 0.39, -0.02, g);
   add(G.cyl, M("#5a3a24", { roughness:0.9 }), 0.045, 0.6, 0.045, 0, 0.16, 0.04, g, false).rotation.z = Math.PI / 2;
   add(G.cyl, M("#4a2f1e", { roughness:0.9 }), 0.04, 0.5, 0.04, 0.05, 0.2, -0.04, g, false).rotation.z = Math.PI / 2 + 0.15;
-  add(G.box, new T.MeshBasicMaterial({ color:0xff4a10, toneMapped:false }), 0.72, 0.03, 0.18, 0, 0.12, 0.0, g, false);
+  elecReg(add(G.box, new T.MeshBasicMaterial({ color:0xff4a10, toneMapped:false }), 0.72, 0.03, 0.18, 0, 0.12, 0.0, g, false).material, 0.08);
   var fOuter = new T.MeshBasicMaterial({ color:0xff7a22, transparent:true, opacity:0.85, blending:T.AdditiveBlending, depthWrite:false, toneMapped:false });
   var fInner = new T.MeshBasicMaterial({ color:0xffd36b, transparent:true, opacity:0.9, blending:T.AdditiveBlending, depthWrite:false, toneMapped:false });
+  elecReg(fOuter); elecReg(fInner);
   for (var i = 0; i < 6; i++) {
     var x = -0.3 + i * 0.12;
     var f = add(G.flame, fOuter, 1, 1, 0.6, x, 0.14, 0.06, g, false);
@@ -2582,9 +2591,9 @@ var PHOTOTV = (function(){
   var tvFrame = add(G.box, M("#111316", { roughness:0.35, metalness:0.4 }), 0.05, 0.82, 1.42, -2.79, 2.05, 2.65, scene, false);
   tvFrame.userData.dyn = true;
   var tvScr = new T.Mesh(G.plane, new T.MeshBasicMaterial({ map:PHOTOTV.tex, toneMapped:false }));
-  tvScr.scale.set(1.34, 0.754, 1); tvScr.position.set(-2.762, 2.05, 2.65); tvScr.rotation.y = Math.PI / 2; tvScr.userData.dyn = true; scene.add(tvScr);
+  tvScr.scale.set(1.34, 0.754, 1); tvScr.position.set(-2.762, 2.05, 2.65); tvScr.rotation.y = Math.PI / 2; tvScr.userData.dyn = true; scene.add(tvScr); elecReg(tvScr.material);
   var tvLed = add(G.box, M("#e31837", { emissive:"#e31837", emissiveIntensity:1 }), 0.01, 0.012, 0.012, -2.764, 1.656, 3.3, scene, false);
-  tvLed.userData.dyn = true;
+  tvLed.userData.dyn = true; elecReg(tvLed.material);
 })();
 
 /* ---------- the photo TV: every approved mission photo, one at a time, in a random order that reshuffles each round ---------- */
@@ -2642,7 +2651,7 @@ var WALLCLOCK = (function(){
   var g = new T.Group(); g.position.set(-2.772, 2.45, 1.7); scene.add(g);
   var body = add(G.box, M("#1d2127", { roughness:0.45, metalness:0.3 }), 0.04, 0.23, 0.56, -0.012, 0, 0, g, false); body.userData.dyn = true;
   var face = new T.Mesh(G.plane, new T.MeshBasicMaterial({ map:tex, toneMapped:false }));
-  face.scale.set(0.52, 0.2, 1); face.position.x = 0.01; face.rotation.y = Math.PI / 2; face.userData.dyn = true; g.add(face);
+  face.scale.set(0.52, 0.2, 1); face.position.x = 0.01; face.rotation.y = Math.PI / 2; face.userData.dyn = true; g.add(face); elecReg(face.material);
   return { c:c, ctx:c.getContext("2d"), tex:tex, last:"" };
 })();
 function wallClockTick(){
@@ -2934,31 +2943,34 @@ function darkTarget(){
 function officeHours(t, dt){
   var dark = darkTarget();
   OFFICE_DARK = lerp(OFFICE_DARK, dark, 1 - Math.exp(-dt * 2.2));
+  /* a power cut darkens the office at once, on top of whatever the hour does */
+  var BK = blkLvl(WT()), OD = Math.max(OFFICE_DARK, 0.92 * BK);
+  elecApply(BK);
   weatherTick(t);
   if (TROPHY) TROPHY.spin.rotation.y = (t * 0.6) % (Math.PI * 2);
   /* the sky outside the office goes dark too */
   if (!officeHours.bg) officeHours.bg = { day:scene.background.clone(), night:new T.Color(0x0b0f17) };
   scene.background.copy(officeHours.bg.day).lerp(officeHours.bg.night, OFFICE_DARK);
-  var k = 1 - 0.96 * OFFICE_DARK;
+  var k = 1 - 0.96 * OD;
   if (!officeHours.base) officeHours.base = { sun:sun.intensity, fill:fill.intensity, hemi:hemiL.intensity, logo:logoLight.intensity, exp:renderer.toneMappingExposure, env:scene.environmentIntensity !== undefined ? scene.environmentIntensity : 1 };
-  renderer.toneMappingExposure = officeHours.base.exp * (1 - 0.45 * OFFICE_DARK);
+  renderer.toneMappingExposure = officeHours.base.exp * (1 - 0.45 * OD);
   var nightEl = officeHours.el || (officeHours.el = document.getElementById("night"));
-  var op = (OFFICE_DARK > 0.02 ? OFFICE_DARK * 0.3 : 0).toFixed(2); if (nightEl.style.opacity !== op) nightEl.style.opacity = op;
-  sun.intensity = officeHours.base.sun * k; fill.intensity = officeHours.base.fill * k; hemiL.intensity = officeHours.base.hemi * (1 - 0.94 * OFFICE_DARK);
-  logoLight.intensity = officeHours.base.logo * (1 - 0.75 * OFFICE_DARK);
+  var op = (OD > 0.02 ? OD * 0.3 : 0).toFixed(2); if (nightEl.style.opacity !== op) nightEl.style.opacity = op;
+  sun.intensity = officeHours.base.sun * k; fill.intensity = officeHours.base.fill * k; hemiL.intensity = officeHours.base.hemi * (1 - 0.94 * OD);
+  logoLight.intensity = officeHours.base.logo * (1 - 0.75 * OD);
   /* the room environment light is most of the daylight look: turn it down on every material too */
-  if (Math.abs(OFFICE_DARK - (officeHours.envAt === undefined ? -1 : officeHours.envAt)) > 0.01) {
-    officeHours.envAt = OFFICE_DARK;
+  if (Math.abs(OD - (officeHours.envAt === undefined ? -1 : officeHours.envAt)) > 0.01) {
+    officeHours.envAt = OD;
     if (!officeHours.mats) {
       officeHours.mats = [];
       scene.traverse(function(o){ var ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; ms.forEach(function(m){ if (m.envMapIntensity !== undefined && !m.userData.envBase && officeHours.mats.indexOf(m) < 0) { m.userData.envBase = m.envMapIntensity; officeHours.mats.push(m); } }); });
     }
-    var ek = 1 - 0.95 * OFFICE_DARK;
+    var ek = 1 - 0.95 * OD;
     for (var mi = 0; mi < officeHours.mats.length; mi++) officeHours.mats[mi].envMapIntensity = officeHours.mats[mi].userData.envBase * ek;
   }
   PEOPLE.forEach(function(q){
     var sc = q.deskGroup && q.deskGroup.userData.screens; if (!sc) return;
-    var gone = q.state === "away" && q.trip && q.trip.kind === "home", off = gone ? 0 : 1;
+    var gone = q.state === "away" && q.trip && q.trip.kind === "home", off = gone || BK > 0.5 ? 0 : 1;
     if (q.chairG && q.chairBase && !(q.roll > 0.002)) {
       q.tuck = lerp(q.tuck || 0, gone ? 1 : 0, 1 - Math.exp(-dt * 1.5));
       q.chairG.position.set(q.chairBase.x, q.chairBase.y, q.chairBase.z - 0.36 * q.tuck);
@@ -3292,10 +3304,10 @@ function buildSeason(){
 /* now and then someone says the seasonal line out loud, and a neighbour answers */
 function seasonTick(t, dt){
   if (!SZ) return;
-  var night = OFFICE_DARK;
+  var cut = blkLvl(WT()), night = OFFICE_DARK * (1 - cut);
   for (var i = 0; i < seasonFx.bulbMats.length; i++) {
     var bm = seasonFx.bulbMats[i], tw = 0.7 + 0.3 * Math.sin(t * 2.2 + i * 2.1);
-    bm.color.copy(bm.userData.base).multiplyScalar(0.32 + 0.68 * night * tw);
+    bm.color.copy(bm.userData.base).multiplyScalar((0.32 + 0.68 * night * tw) * (1 - 0.9 * cut));
   }
   if (seasonFx.glow.length && !seasonFx.halo) {
     var gp = new Float32Array(seasonFx.glow.length * 3), gc = new Float32Array(seasonFx.glow.length * 3);
@@ -4466,7 +4478,7 @@ function renderCat(t, dt){
     add(G.box, M("#dcdbd6", { roughness:0.6 }), 0.62, 0.3, 0.52, 0, 0.75, 0, g);
     add(G.box, dark, 0.56, 0.035, 0.42, 0, 0.92, 0.02, g, false);
     add(G.box, dark, 0.36, 0.016, 0.2, 0, 0.66, -0.3, g, false);
-    var panel = add(G.box, new T.MeshBasicMaterial({ color:0x3a7bd5, toneMapped:false }), 0.14, 0.01, 0.08, 0.2, 0.905, -0.23, g, false);
+    var panel = add(G.box, new T.MeshBasicMaterial({ color:0x3a7bd5, toneMapped:false }), 0.14, 0.01, 0.08, 0.2, 0.905, -0.23, g, false); elecReg(panel.material, 0.1);
     var led = add(G.box, new T.MeshBasicMaterial({ color:0x29c46b, toneMapped:false }), 0.025, 0.012, 0.012, 0.27, 0.86, -0.262, g, false);
     var sheet = add(G.box, paperM, 0.21, 0.004, 0.28, 0, 0.672, -0.28, g, false);
     led.userData.dyn = true; sheet.userData.dyn = true; panel.userData.dyn = true; sheet.visible = false;
@@ -4727,6 +4739,10 @@ var ACTS = {
   fixprinter:{ LeftArm:[0.12, -0.3, 1], LeftForeArm:[0, -0.35, 1], RightArm:[-0.12, -0.3, 1], RightForeArm:[0, -0.35, 1], Spine1:[0, 1, 0.45], Head:[0, 1, 0.6] },
   /* watering a plant */
   water:{ RightArm:[-0.15, -0.35, 1], RightForeArm:[0, -0.15, 1], Head:[0, 1, 0.45] },
+  /* reaching up to hang an ornament on the tree */
+  reach:{ RightArm:[-0.12, 0.55, 1], RightForeArm:[-0.04, 0.75, 0.8], Head:[0, 1, -0.3] },
+  /* standing fist bump: the arm straight out toward the other fist */
+  bump:{ RightArm:[-0.1, -0.6, 0.8], RightForeArm:[0, -0.12, 1], Head:[0, 1, 0.4] },
   /* looking out of the window */
   gazeup:{ Head:[0, 1, -0.22] },
   /* hand on the chin, thinking something through */
@@ -5469,6 +5485,7 @@ function updateRig(p, t, dt){
           if (n === "RightForeArm") dd = v3a(SCR, dd[0] - 0.08 * (1 - ec), dd[1] + 0.35 * ec - 0.3 * (1 - ec), dd[2] - 0.3 * ec);
           else dd = v3a(SCR, dd[0], dd[1], dd[2] - 0.22 * ec + (biteChew(p, t - a.t0) ? 0.03 * Math.sin(t * 10) : 0));
         }
+        if (a.bump && (n === "RightArm" || n === "RightForeArm")) { var bw = clamp(Math.min(t - a.bump[0], a.bump[1] - t) / 0.4, 0, 1); if (bw > 0) dd = v3a(SCR, lerp(dd[0], n === "RightArm" ? -0.05 : -0.02, bw), lerp(dd[1], n === "RightArm" ? -0.12 : 0.02, bw), lerp(dd[2], 1, bw)); }
         if (a.n === "fist" && n === "RightForeArm") dd = v3a(SCR, dd[0], dd[1], dd[2] + 0.25 * Math.max(0, Math.sin(t * 11)));
         if (a.n === "warmhands" && (n === "LeftForeArm" || n === "RightForeArm")) dd = v3a(SCR, dd[0], dd[1] + 0.12 * Math.sin(t * 14 + (n === "LeftForeArm" ? 0 : Math.PI)), dd[2]);
         if (a.n === "tidy" && (n === "LeftForeArm" || n === "RightForeArm")) dd = v3a(SCR, dd[0] + 0.25 * Math.sin(t * 2.2 + (n === "LeftForeArm" ? 0 : 1.5)), dd[1], dd[2]);
@@ -5528,6 +5545,7 @@ function updateRig(p, t, dt){
       }
     }
     if (p.phone) p.phone.visible = a.n === "phone" && w > 0.3;
+    callProp(p, b, a.n === "call" && w > 0.3);
     if (p.food) foodInHand(p, b, t, a, w);
     if (p.swatch) p.swatch.visible = (a.n === "swatch" || a.n === "checklist") && w > 0.2;
   } else {
@@ -5538,6 +5556,7 @@ function updateRig(p, t, dt){
     if (p.notebook) p.notebook.visible = false;
     if (p.pen) p.pen.visible = false;
     if (p.phone) p.phone.visible = false;
+    if (p.callPh) p.callPh.visible = false;
     if (p.food) p.food.visible = false;
     if (p.handGlass) p.handGlass.visible = false;
     if (p.deskGlass) p.deskGlass.visible = lunchNow(p) === "desk" && p.state === "sit";
@@ -7723,7 +7742,7 @@ function flyTick(t, dk){
     while (FLY.k < FLY.slots.length && t > FLY.slots[FLY.k] + 2400) FLY.k++;
     var at = FLY.slots[FLY.k];
     if (at === undefined || t < at || DAY.closed) return;
-    if (teamCallNow() || GAME.cur || DRILL.cur || RACE.cur || PLANE.cur || ITFIX.cur || HOOP.cur || TOSS.cur) return;
+    if (teamCallNow() || GAME.cur || DRILL.cur || RACE.cur || PLANE.cur || ITFIX.cur || HOOP.cur || TOSS.cur || BLK.cur || BUMP.cur || YAWN.cur) return;
     var free = PEOPLE.filter(function(q){ return !q.remote && !q.guest && q.state === "sit" && !q.trip && !(q.busyUntil > t) && visAt(q, t) && !q.chatWith && !q.visitor && !q.answering && (FLY_TEST || !lunchNow(q)) && !(rollAt(q, t) > 0) && !(q.act && (q.act.plan || q.act.n === "vcall")); });
     if (!free.length) return;
     FLY.k++;
@@ -7819,7 +7838,7 @@ function hoopTick(t, dk){
     while (HOOP.k < HOOP.slots.length && t > HOOP.slots[HOOP.k] + 1800) HOOP.k++;
     var at = HOOP.slots[HOOP.k];
     if (at === undefined || t < at || DAY.closed) return;
-    if (teamCallNow() || GAME.cur || DRILL.cur || RACE.cur || PLANE.cur || ITFIX.cur || FLY.cur || SELFIE.cur || TOSS.cur) return;
+    if (teamCallNow() || GAME.cur || DRILL.cur || RACE.cur || PLANE.cur || ITFIX.cur || FLY.cur || SELFIE.cur || TOSS.cur || BLK.cur || BUMP.cur || YAWN.cur) return;
     var free = PEOPLE.filter(function(q){ return !q.remote && !q.guest && q.state === "sit" && !q.trip && !(q.busyUntil > t) && visAt(q, t) && !q.chatWith && !q.visitor && !q.answering && (HOOP_TEST || !lunchNow(q)) && !(rollAt(q, t) > 0) && !(q.act && (q.act.plan || q.act.n === "vcall")); });
     var bin = BINS[0], shooters = free.filter(function(q){ var d = Math.hypot(q.seat.x - bin.pos.x, q.seat.z - bin.pos.z); return q.id !== "luis" && q.id !== "allyson" && d > 1.2 && d < 5; });
     if (!bin || !shooters.length) return;
@@ -7908,7 +7927,7 @@ function tossTick(t, dk){
     while (TOSS.k < TOSS.slots.length && t > TOSS.slots[TOSS.k] + 1800) TOSS.k++;
     var at = TOSS.slots[TOSS.k];
     if (at === undefined || t < at || DAY.closed) return;
-    if (teamCallNow() || GAME.cur || DRILL.cur || RACE.cur || PLANE.cur || ITFIX.cur || FLY.cur || SELFIE.cur || HOOP.cur || (CARRY.cur && CARRY.cur.ph !== "wait")) return;
+    if (teamCallNow() || GAME.cur || DRILL.cur || RACE.cur || PLANE.cur || ITFIX.cur || FLY.cur || SELFIE.cur || HOOP.cur || (CARRY.cur && CARRY.cur.ph !== "wait") || BLK.cur || BUMP.cur || YAWN.cur) return;
     var free = shuffle(PEOPLE.filter(function(q){ return !q.remote && !q.guest && q.state === "sit" && !q.trip && !(q.busyUntil > t) && visAt(q, t) && !q.chatWith && !q.visitor && !q.answering && (TOSS_TEST || !lunchNow(q)) && !(rollAt(q, t) > 0) && !(q.act && (q.act.plan || q.act.n === "vcall")); }));
     var askers = free.filter(function(q){ return q.id !== "luis" && q.id !== "allyson"; });
     if (free.length < 2 || !askers.length) return;
@@ -7994,6 +8013,331 @@ function tossDraw(t){
     }
   });
 }
+/* ---------- five daily moments (Dec 2): power cut, decorating the tree, a call on the move, a fist bump and a
+   contagious yawn. Each one picks its times of day from the date (between 8 am and 4 pm), so every screen sees the
+   same thing at the same moment. Test flags run one 15 s after the page loads (this screen only):
+   ?blackout=1  ?tree=1  ?phonewalk=1  ?bump=1  ?yawn=1 */
+function evSlots(E, name, dk, n, test){
+  if (E.day === dk) return;
+  E.day = dk; E.slots = []; E.k = 0;
+  var r = wrng(name, dk), w = 8 / n;
+  for (var i = 0; i < n; i++) E.slots.push((8 + i * w + r() * w * 0.85) * 3600);
+  if (test) { var tz = torontoAt(WORLD_NOW()); E.slots.unshift(tz.h * 3600 + tz.mi * 60 + tz.s + 15); }
+}
+function evNext(E, t, test){
+  while (E.k < E.slots.length && t > E.slots[E.k] + 2400) E.k++;
+  var at = E.slots[E.k];
+  return !(at === undefined || t < at || (DAY.closed && !test));
+}
+function evRun(E, t){
+  var C = E.cur;
+  while (C.script.length && C.script[0][0] <= t) C.script.shift()[1]();
+  if (t > C.end) E.cur = null;
+}
+function evDue(E, T, next){
+  if (E.day !== dayKey()) return next;
+  var C = E.cur;
+  if (C) return Math.max(next, C.script.length ? C.script[0][0] : C.end + 0.001);
+  var at = E.slots[E.k];
+  return at === undefined ? Infinity : T < at ? at : next;
+}
+function evShuffle(a){ for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(R() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+function evSort(C){ C.script.sort(function(a, b){ return a[0] - b[0]; }); }
+/* the office-wide moments that must not overlap with these */
+function evBusy(){
+  return teamCallNow() || GAME.cur || DRILL.cur || RACE.cur || SELFIE.cur || TOSS.cur || (CARRY.cur && CARRY.cur.ph !== "wait") ||
+    BLK.cur || TREE.cur || PCALL.cur || BUMP.cur || YAWN.cur;
+}
+function evFree(t, test){
+  return PEOPLE.filter(function(q){ return !q.remote && !q.guest && q.state === "sit" && !q.trip && !(q.busyUntil > t) && visAt(q, t) && !q.chatWith && !q.visitor && !q.answering && (test || !lunchNow(q)) && !(rollAt(q, t) > 0) && !(q.act && (q.act.plan || q.act.n === "vcall")); });
+}
+function evHold(q, until){ q.typeOn = false; q.busyUntil = Math.max(q.busyUntil || 0, until); q.decideAt = Math.max(q.decideAt || 0, until + 1); NAPS[q.idx] = 0; }
+function evNear(q, list, max){
+  return list.filter(function(o){ return o !== q; }).map(function(o){ return [o, Math.hypot(o.seat.x - q.seat.x, o.seat.z - q.seat.z)]; })
+    .filter(function(x){ return x[1] < max; }).sort(function(a, b){ return a[1] - b[1]; }).map(function(x){ return x[0]; });
+}
+
+/* 1. power cut: once a workday the lights, the screens and the Christmas lights go out for about ten seconds. Everyone
+   stops, looks up and around, says something, and then it all flickers back on by itself. */
+var BLK = { day:-1, slots:[], k:0, cur:null }, BLK_TEST = /[?&]blackout=1/.test(location.search || "");
+window.__blk = function(){ var C = BLK.cur; return { slots:BLK.slots.map(function(x){ return fmtH(x / 3600); }), k:BLK.k, u:C ? +(WT() - C.t0).toFixed(1) : null, lvl:blkLvl(WT()) }; };
+function blkTick(t, dk){
+  evSlots(BLK, "blackout", dk, 1, BLK_TEST);
+  if (BLK.cur) return evRun(BLK, t);
+  if (!evNext(BLK, t, BLK_TEST) || evBusy() || FLY.cur || HOOP.cur || PLANE.cur || ITFIX.cur) return;
+  var inn = PEOPLE.filter(function(q){ return !q.remote && !q.guest && q.state === "sit" && visAt(q, t) && !q.chatWith && !q.visitor; });
+  if (inn.length < 2) return;
+  BLK.k++;
+  var T0 = Math.ceil(t) + 1, ON = T0 + 9.5, C = BLK.cur = { t0:T0, on:ON, end:ON + 6, script:[] };
+  /* who talks: shuffled with the world dice, at most four voices while it is dark, two when it comes back */
+  var who = evShuffle(inn.slice());
+  inn.forEach(function(q, i){
+    evHold(q, C.end);
+    C.script.push([T0 + 0.3 + (i % 4) * 0.25, function(){ startAct(q, "gazeup", WT(), 2.6 + R() * 1.4); }]);
+    var nb = evNear(q, inn, 3.2)[0];
+    if (nb) C.script.push([T0 + 3.6 + (i % 3) * 0.4, function(){ startAct(q, "turn", WT(), 4.6, nb); q.act.casual = true; }]);
+  });
+  var L1 = [["Uh oh.", "Whoa, lights!", "Did the power just go out?"],
+            ["Noooo my file!", "I didn't save. I didn't save!!", "Was that just us?"],
+            ["Is it the whole building?", "Everyone okay over there? lol", "Can't see a thing."],
+            ["My screen just went black.", "Well, coffee break then?", "Someone check the breaker!"]];
+  who.slice(0, 4).forEach(function(q, i){ sayLater(q, choose(L1[i]), T0 + 0.8 + i * 1.9, 2.3); });
+  var face = who[1] || who[0];
+  C.script.push([T0 + 2.7, function(){ if (face.state === "sit") startAct(face, "facepalm", WT(), 2.4); }]);
+  sayLater(who[0], choose(["And we're back!", "There it is!", "Phew!", "Lights!! Yay!"]), ON + 1.0, 2.4);
+  if (who[2] || who[1]) sayLater(who[2] || who[1], choose(["Please tell me it autosaved...", "Okay, back to work lol", "That was weird.", "Ha, that woke me up."]), ON + 2.8, 2.6);
+  C.script.push([ON + 1.0, function(){ if (who[0].state === "sit") startAct(who[0], "fist", WT(), 1.6); }]);
+  evSort(C);
+}
+/* how far the office lights are cut right now: a short flicker as it dies, dark, then a flicker back on */
+function blkLvl(t){
+  var C = BLK.cur; if (!C) return 0;
+  var u = t - C.t0, v = t - C.on;
+  if (u < 0) return 0;
+  if (u < 0.12) return 1;
+  if (u < 0.24) return 0.3;
+  if (v < 0) return 1;
+  if (v < 0.7) return Math.floor(v * 9) % 2 ? 0.15 : 1;
+  return 0;
+}
+
+/* 2. decorating the big tree by the entrance: every workday at 10 am, from Dec 2 to the end of December, one person
+   picked at random walks over and hangs one ornament (a bell, a candy cane, a gift, a snowflake, a gingerbread man,
+   a little star or an icicle: clearly different from the coloured light bulbs), so the tree fills up one ornament a
+   day. On the last workday before Christmas the same person also puts the star on top. ?tree=1 runs one now. */
+var TREE = { day:-1, slots:[], k:0, cur:null, hung:[] }, TREE_TEST = /[?&]tree=1/.test(location.search || ""), TREE_O, TREE_HAND, TREE_HAND_I = -1;
+window.__tree = function(){ var C = TREE.cur; return { slots:TREE.slots.map(function(x){ return fmtH(x / 3600); }), k:TREE.k, base:treeBase(), hung:TREE.hung.length, total:treeTotal(), star:treeStarDay(), who:C && C.p && C.p.id, u:C ? +(WT() - C.t0).toFixed(1) : null }; };
+function treeWorkday(d){ var w = d.getDay(); if (w === 0 || w === 6) return false; var k = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); return !HOLIDAYS[k]; }
+/* workdays in December from the 2nd, before day "upto" (exclusive): one ornament each */
+function treeDays(y, upto){ var n = 0; for (var k = 2; k < upto && k <= 31; k++) if (treeWorkday(new Date(y, 11, k))) n++; return n; }
+function treeTotal(){ var d = DAY.d || worldDate(), y = d.getMonth() === 0 ? d.getFullYear() - 1 : d.getFullYear(); return treeDays(y, 32); }
+/* ?treedays=N shows the tree as it will look N workdays from now (this screen only) */
+var TREE_EXTRA = +((/[?&]treedays=(\d+)/.exec(location.search || "") || [])[1] || 0);
+function treeBase(){
+  if (TREE_EXTRA) return Math.min(treeTotal() - 1, TREE_EXTRA);
+  var d = DAY.d || worldDate(), m = d.getMonth();
+  if (m === 0) return treeTotal();
+  if (m !== 11) return 0;
+  return treeDays(d.getFullYear(), d.getDate());
+}
+function treeLastDay(y){ for (var d = 23; d > 15; d--) if (treeWorkday(new Date(y, 11, d))) return d; return 23; }
+/* 0 no star, 1 today is the star day, 2 the star is already up */
+function treeStarDay(){
+  var d = DAY.d || worldDate(), m = d.getMonth(), last = treeLastDay(d.getFullYear());
+  if (m === 0) return 2;
+  if (m !== 11) return 0;
+  return d.getDate() > last ? 2 : d.getDate() === last ? 1 : 0;
+}
+function treeTick(t, dk){
+  if (SEASON !== "christmas" || !seasonFx.tree2) return;
+  var d = DAY.d || worldDate();
+  if (TREE.day !== dk) {
+    TREE.day = dk; TREE.hung = []; TREE.starAt = 0; TREE.k = 0; TREE.slots = [10 * 3600];
+    if (TREE_TEST) { var tz = torontoAt(WORLD_NOW()); TREE.slots.unshift(tz.h * 3600 + tz.mi * 60 + tz.s + 15); }
+  }
+  if (TREE.cur) return evRun(TREE, t);
+  if (!TREE_TEST && (d.getMonth() !== 11 || d.getDate() < 2)) { TREE.k = TREE.slots.length; return; }
+  if (!evNext(TREE, t, TREE_TEST) || evBusy()) return;
+  var free = evFree(t, true);
+  if (!free.length) return;
+  TREE.k++;
+  var p = free[Math.floor(R() * free.length)], star = treeStarDay() === 1 && !TREE_TEST, T0 = Math.ceil(t) + 1;
+  var C = TREE.cur = { p:p, t0:T0, end:T0 + 90, star:star, script:[] };
+  evHold(p, T0 + 60);
+  sayLater(p, choose(["10 o'clock, ornament time!", "My turn for the tree today!", "Okay, today's ornament..."]), T0, 2.4);
+  C.script.push([T0 + 1.2, function(){
+    var tr = goSpot(p, WT(), new V3(0.62, 0, 5.12), new V3(1.25, 1.1, 5.75), star ? 12 : 7, star ? "Putting the star on the tree" : "Decorating the tree", "reach", function(q, ta){
+      var hang = ta + 3.2;
+      C.end = ta + 30;
+      C.script.push([hang, function(){ TREE.hung.push(hang); }]);
+      sayLater(q, choose(["One more for the tree!", "Right... here.", "Perfect spot.", "Looking good!"]), ta + 0.6, 2.4);
+      if (star) {
+        C.script.push([ta + 5.5, function(){ q.trip.star = true; q.trip.face = new V3(1.25, 1.6, 5.75); startAct(q, "reach", WT(), 5); }]);
+        C.script.push([ta + 8.6, function(){ TREE.starAt = WT(); }]);
+        sayLater(q, choose(["And the star goes on top!", "Okay, the big moment... the star!"]), ta + 5.8, 2.4);
+      }
+      var others = PEOPLE.filter(function(o){ return o !== q && !o.remote && !o.guest && o.state === "sit" && visAt(o, ta); });
+      if (others.length) sayLater(others[Math.floor(R() * others.length)], star ? choose(["Yesss! Now it's Christmas!", "Perfect!!", "The star! Finally!"]) : choose(["Love that one!", "Ooh, nice one.", "Getting fuller every day!", "Cute!!"]), ta + (star ? 9.4 : 4.6), 2.4);
+      evSort(C);
+    });
+    tr.tree = true;
+  }]);
+}
+function treeDue(T, next){ return evDue(TREE, T, next); }
+/* one ornament: seven kinds that look nothing like the light bulbs, in a few colours each */
+function treeOrn(i){
+  var g = new T.Group(), kind = i % 7, pal = [["#c8202f", "#ffd36b"], ["#2a7de1", "#f2efe8"], ["#d4a017", "#c8202f"], ["#1f9d55", "#f2efe8"]][Math.floor(i / 7) % 4];
+  var mt = function(c, o){ return M(c, Object.assign({ roughness:0.35, metalness:0.25 }, o || {})); };
+  if (kind === 0) {           /* bell */
+    var bl = new T.Mesh(new T.ConeGeometry(0.034, 0.055, 14, 1, true), mt("#e0b23a", { metalness:0.6, roughness:0.25, side:T.DoubleSide })); bl.position.y = -0.02; g.add(bl);
+    add(G.lowSph, mt("#e0b23a", { metalness:0.6 }), 0.012, 0.012, 0.012, 0, 0.012, 0, g, false);
+    add(G.lowSph, mt("#7a5a1a"), 0.01, 0.01, 0.01, 0, -0.05, 0, g, false);
+    add(G.box, mt("#c8202f"), 0.04, 0.012, 0.012, 0, 0.022, 0, g, false);
+  } else if (kind === 1) {    /* candy cane */
+    for (var s = 0; s < 5; s++) add(G.cyl, mt(s % 2 ? "#f2efe8" : "#c8202f"), 0.016, 0.014, 0.016, 0, -0.05 + s * 0.014, 0, g, false);
+    var hook = new T.Mesh(new T.TorusGeometry(0.016, 0.008, 6, 12, Math.PI), mt("#c8202f")); hook.position.set(0.016, 0.02, 0); g.add(hook);
+  } else if (kind === 2) {    /* gift box */
+    add(G.box, mt(pal[0], { metalness:0.1 }), 0.05, 0.045, 0.05, 0, -0.02, 0, g, false);
+    add(G.box, mt(pal[1], { metalness:0.1 }), 0.052, 0.047, 0.012, 0, -0.02, 0, g, false);
+    add(G.box, mt(pal[1], { metalness:0.1 }), 0.012, 0.047, 0.052, 0, -0.02, 0, g, false);
+    add(G.lowSph, mt(pal[1]), 0.014, 0.01, 0.014, 0, 0.006, 0, g, false);
+  } else if (kind === 3) {    /* snowflake */
+    var sw = new T.MeshBasicMaterial({ color:0xf4fbff, toneMapped:false });
+    for (var a = 0; a < 3; a++) { var arm = add(G.box, sw, 0.08, 0.008, 0.006, 0, -0.01, 0, g, false); arm.rotation.z = a * Math.PI / 3; }
+    add(G.lowSph, sw, 0.012, 0.012, 0.008, 0, -0.01, 0, g, false);
+  } else if (kind === 4) {    /* gingerbread man */
+    var gb = mt("#a0612b", { metalness:0 }), ic = mt("#f7f3ea", { metalness:0 });
+    add(G.lowSph, gb, 0.018, 0.018, 0.01, 0, 0.012, 0, g, false);
+    add(G.box, gb, 0.026, 0.032, 0.012, 0, -0.016, 0, g, false);
+    add(G.box, gb, 0.052, 0.01, 0.01, 0, -0.008, 0, g, false);
+    add(G.box, gb, 0.01, 0.026, 0.01, -0.008, -0.04, 0, g, false).rotation.z = 0.25;
+    add(G.box, gb, 0.01, 0.026, 0.01, 0.008, -0.04, 0, g, false).rotation.z = -0.25;
+    add(G.box, ic, 0.004, 0.004, 0.004, 0, -0.008, 0.007, g, false); add(G.box, ic, 0.004, 0.004, 0.004, 0, -0.02, 0.007, g, false);
+  } else if (kind === 5) {    /* little star */
+    var sh = new T.Shape();
+    for (var k = 0; k < 10; k++) { var ra = k % 2 ? 0.016 : 0.038, an = Math.PI / 2 + k * Math.PI / 5; if (k) sh.lineTo(Math.cos(an) * ra, Math.sin(an) * ra); else sh.moveTo(Math.cos(an) * ra, Math.sin(an) * ra); }
+    var st = new T.Mesh(new T.ExtrudeGeometry(sh, { depth:0.01, bevelEnabled:false }), mt(i % 2 ? "#cfd6df" : "#ff8fb1", { metalness:0.55, roughness:0.2 })); st.position.set(0, -0.012, -0.005); g.add(st);
+  } else {                    /* icicle */
+    var ici = new T.Mesh(new T.ConeGeometry(0.016, 0.09, 8), new T.MeshStandardMaterial({ color:"#bfe6ff", roughness:0.1, metalness:0.2, transparent:true, opacity:0.85 })); ici.rotation.x = Math.PI; ici.position.y = -0.035; g.add(ici);
+  }
+  g.traverse(function(o){ o.userData.dyn = true; });
+  return g;
+}
+/* the ornaments live on the big tree from the start (hidden) and show up one a day, spread around the tree */
+function treeBuild(){
+  var tg = seasonFx.tree2; if (!tg || TREE_O) return;
+  TREE_O = [];
+  var N = Math.max(1, treeTotal()), r = seeded(77);
+  for (var i = 0; i < N; i++) {
+    /* each day lands somewhere new: alternate low and high, all the way around */
+    var h = 0.36 + ((i * 7) % N + 0.5) / N * 0.68, a = i * 2.39996 + r() * 0.3, rad = 0.43 * (1 - (h - 0.2) / 1.04) + 0.05;
+    var o = treeOrn(i); o.position.set(Math.cos(a) * rad, h, Math.sin(a) * rad); o.rotation.y = -a + Math.PI / 2;
+    o.visible = false; tg.add(o); TREE_O.push(o);
+  }
+  tg.children.forEach(function(o){ if (o.geometry === G.sph && Math.abs(o.position.y - 1.22) < 0.01) TREE.ball = o; });
+  if (TREE.ball) TREE.ball.visible = false;
+  var sg = new T.Group(), sm = new T.MeshBasicMaterial({ color:0xffd36b, toneMapped:false }), shp = new T.Shape();
+  for (var k = 0; k < 10; k++) { var ra = k % 2 ? 0.035 : 0.085, an = Math.PI / 2 + k * Math.PI / 5; if (k) shp.lineTo(Math.cos(an) * ra, Math.sin(an) * ra); else shp.moveTo(Math.cos(an) * ra, Math.sin(an) * ra); }
+  var stm = new T.Mesh(new T.ExtrudeGeometry(shp, { depth:0.02, bevelEnabled:false }), sm); stm.position.z = -0.01; sg.add(stm);
+  sg.position.set(0, 1.27, 0); sg.visible = false; tg.add(sg); TREE.star = sg;
+}
+function treeDraw(t){
+  if (SEASON !== "christmas" || !seasonFx.tree2) return;
+  treeBuild();
+  var today = TREE.day === dayKey() ? TREE.hung.filter(function(h){ return h <= t; }).length : 0;
+  var n = Math.min(TREE_O.length, treeBase() + today);
+  for (var i = 0; i < TREE_O.length; i++) TREE_O[i].visible = i < n;
+  var sd = treeStarDay(), starUp = sd === 2 || (sd === 1 && TREE.starAt && t >= TREE.starAt);
+  TREE.star.visible = !!starUp;
+  TREE.star.rotation.y = t * 0.6;
+  /* today's ornament in the hand while walking over and reaching up (a copy of the one about to appear) */
+  var C = TREE.cur, p = C && C.p, b = p && p.rig && p.rig.b, tr = p && p.trip;
+  var show = !!(tr && tr.tree && !tr.back && b && p.root.visible && n < TREE_O.length && !(TREE.hung.length && TREE.hung[TREE.hung.length - 1] <= t));
+  if (show) {
+    if (TREE_HAND_I !== n) { if (TREE_HAND) scene.remove(TREE_HAND); TREE_HAND = treeOrn(n); TREE_HAND.scale.setScalar(1.25); scene.add(TREE_HAND); TREE_HAND_I = n; }
+    b.RightHand.getWorldPosition(_fa); b.RightHandMiddle1.getWorldPosition(_fb);
+    TREE_HAND.position.copy(_fa).lerp(_fb, 0.9);
+    TREE_HAND.rotation.y = p.root.rotation.y;
+  }
+  if (TREE_HAND) TREE_HAND.visible = show;
+}
+
+/* 3. a phone call on the move: someone stands up with the phone at the ear, walks to the end of the aisle talking,
+   stops there for a bit, and walks back still on the phone */
+var PCALL = { day:-1, slots:[], k:0, cur:null }, PCALL_TEST = /[?&]phonewalk=1/.test(location.search || "");
+window.__pcall = function(){ var C = PCALL.cur; return { slots:PCALL.slots.map(function(x){ return fmtH(x / 3600); }), k:PCALL.k, who:C && C.p.id, u:C ? +(WT() - C.t0).toFixed(1) : null }; };
+function pcallTick(t, dk){
+  evSlots(PCALL, "phonewalk", dk, 3, PCALL_TEST);
+  if (PCALL.cur) return evRun(PCALL, t);
+  if (!evNext(PCALL, t, PCALL_TEST) || evBusy()) return;
+  var free = evFree(t, PCALL_TEST);
+  if (!free.length) return;
+  PCALL.k++;
+  var p = free[Math.floor(R() * free.length)], T0 = Math.ceil(t) + 1;
+  var C = PCALL.cur = { p:p, t0:T0, end:T0 + 120, script:[] };
+  /* the far end of the aisle from the desk */
+  var z = p.seat.z > 1.2 ? -2.6 : 4.9;
+  sayLater(p, choose(["Hello? Yes, hi!", "Hey! Yeah, I can talk.", "Oh hi! One sec, let me get up."]), T0 + 0.4, 2.4);
+  C.script.push([T0 + 1.2, function(){
+    goSpot(p, WT(), new V3(0.15 * (p.side || 1), 0, z), new V3(0, 1.4, z + (z > 0 ? 2 : -2)), 11, "On the phone", "call", function(q, ta){
+      C.end = ta + 40;
+      sayLater(q, choose(["Mhm... mhm... yes.", "No, the other one. The other one!", "Can you hear me now?", "Wait, say that again?"]), ta + 1.0, 2.6);
+      sayLater(q, choose(["Yeah, totally.", "Ha! No way.", "Okay, okay, I'll send it."]), ta + 5.2, 2.4);
+      sayLater(q, choose(["Okay, sounds good. Bye!", "Perfect, talk soon!", "Let me check and call you back."]), ta + 9.2, 2.4);
+    });
+    p.walkPhone = false; p.walkCall = true;
+  }]);
+}
+function pcallDue(T, next){ return evDue(PCALL, T, next); }
+/* the phone in the hand during any call ("call" act) */
+function callProp(p, b, on){
+  if (!on) { if (p.callPh) p.callPh.visible = false; return; }
+  if (!p.callPh) { p.callPh = new T.Mesh(G.box, M("#1b1d22", { roughness:0.35, metalness:0.4 })); p.callPh.scale.set(0.012, 0.13, 0.065); p.callPh.userData.dyn = true; scene.add(p.callPh); }
+  b.RightHand.getWorldPosition(_fa); b.RightHandMiddle1.getWorldPosition(_fb); b.Head.getWorldPosition(_t);
+  p.callPh.position.copy(_fa).lerp(_fb, 0.55).lerp(_t, 0.18);
+  p.callPh.rotation.set(0, p.root.rotation.y + (p.swivel || 0), 0.25);
+  p.callPh.visible = p.root.visible;
+}
+
+/* 4. fist bump: someone finishes a task, a little fist pump, and the closest colleague comes over for a fist bump */
+var BUMP = { day:-1, slots:[], k:0, cur:null }, BUMP_TEST = /[?&]bump=1/.test(location.search || "");
+window.__bump = function(){ var C = BUMP.cur; return { slots:BUMP.slots.map(function(x){ return fmtH(x / 3600); }), k:BUMP.k, a:C && C.a.id, b:C && C.b.id, bs:C && C.b.state, aa:C && C.a.act && C.a.act.n, bump:!!(C && C.a.act && C.a.act.bump && WT() > C.a.act.bump[0] && WT() < C.a.act.bump[1]), u:C ? +(WT() - C.t0).toFixed(1) : null }; };
+function bumpTick(t, dk){
+  evSlots(BUMP, "fistbump", dk, 3, BUMP_TEST);
+  if (BUMP.cur) return evRun(BUMP, t);
+  if (!evNext(BUMP, t, BUMP_TEST) || evBusy()) return;
+  var free = evFree(t, BUMP_TEST);
+  if (free.length < 2) return;
+  var A = free[Math.floor(R() * free.length)], B = evNear(A, free, 4.5)[0];
+  if (!B) return;
+  BUMP.k++;
+  var T0 = Math.ceil(t) + 1, C = BUMP.cur = { a:A, b:B, t0:T0, end:T0 + 60, script:[] };
+  evHold(A, T0 + 40);
+  C.script.push([T0 + 0.2, function(){ startAct(A, "fist", WT(), 1.8); }]);
+  sayLater(A, choose(["Done!!", "Finally! It's live!", "Yesss, it works!", "And... sent!"]), T0 + 0.4, 2.2);
+  sayLater(B, choose(["Wait, really? Nice!", "Ayyy!", "No way, it worked?"]), T0 + 2.4, 2.0);
+  C.script.push([T0 + 3.4, function(){
+    var sx = A.side || 1, spot = new V3(sx * 0.75, 0, A.seat.z + 0.45);
+    goSpot(B, WT(), spot, new V3(A.seat.x, 1.05, A.seat.z), 5.4, "Fist bump!", "bump", function(q, ta){
+      C.end = ta + 9;
+      if (A.state === "sit") { startAct(A, "turn", ta - 0.6, 5.6, q); A.act.casual = true; A.act.bump = [ta + 1.1, ta + 3.3]; }
+      sayLater(q, choose(["Up top! Well, fist.", "Let's gooo", "Boom!", "Teamwork!"]), ta + 1.2, 2.0);
+      sayLater(A, choose(["Thank you thank you", "Couldn't have done it without coffee lol", "Big day!"]), ta + 3.4, 2.2);
+    });
+  }]);
+}
+function bumpDue(T, next){ return evDue(BUMP, T, next); }
+
+/* 5. contagious yawn: one yawns, the neighbour catches it, then a third, and they all stretch it off */
+var YAWN = { day:-1, slots:[], k:0, cur:null }, YAWN_TEST = /[?&]yawn=1/.test(location.search || "");
+window.__yawn = function(){ var C = YAWN.cur; return { slots:YAWN.slots.map(function(x){ return fmtH(x / 3600); }), k:YAWN.k, who:C && C.team.map(function(q){ return q.id; }), u:C ? +(WT() - C.t0).toFixed(1) : null }; };
+function yawnTick(t, dk){
+  evSlots(YAWN, "yawnchain", dk, 2, YAWN_TEST);
+  if (YAWN.cur) return evRun(YAWN, t);
+  if (!evNext(YAWN, t, YAWN_TEST) || evBusy()) return;
+  var free = evFree(t, YAWN_TEST);
+  if (free.length < 2) return;
+  var A = free[Math.floor(R() * free.length)], nb = evNear(A, free, 4.5).slice(0, 2);
+  if (!nb.length) return;
+  YAWN.k++;
+  var team = [A].concat(nb), T0 = Math.ceil(t) + 1, C = YAWN.cur = { team:team, t0:T0, end:T0 + 18, script:[] };
+  var L = [["Sorry lol", "Excuse me.", "Long day already..."],
+           ["Stop, now I'm doing it too.", "Don't! It's contagious lol", "Why did you do that to me"],
+           ["Why is everyone yawning?!", "Okay now me too lol", "It got me too!"]];
+  team.forEach(function(q, i){
+    evHold(q, T0 + 17);
+    C.script.push([T0 + i * 3.8, function(){ if (q.state === "sit") startAct(q, "yawn", WT(), 2.6); }]);
+    sayLater(q, choose(L[i]), T0 + i * 3.8 + 2.7, 2.3);
+    C.script.push([T0 + team.length * 3.8 + 1.2 + i * 0.3, function(){ if (q.state === "sit") startAct(q, "stretch", WT(), 3.2); }]);
+  });
+  sayLater(A, choose(["Coffee, anyone?", "Okay, stretch break!", "We need snacks."]), T0 + team.length * 3.8 + 1.6, 2.4);
+  evSort(C);
+}
+function yawnDue(T, next){ return evDue(YAWN, T, next); }
+
+function ev5Tick(t, dk){ blkTick(t, dk); treeTick(t, dk); pcallTick(t, dk); bumpTick(t, dk); yawnTick(t, dk); }
+function ev5Due(T, next){ return Math.min(evDue(BLK, T, next), treeDue(T, next), pcallDue(T, next), bumpDue(T, next), yawnDue(T, next)); }
+
 /* ---------- a computer crashes: once a workday someone's screen goes blue, they call IT, Sam from IT walks over, asks the
    classic question, the screen comes back and he leaves. ?itfix=1 runs one now (this screen only). */
 var ITFIX = { day:-1, at:0, done:false, cur:null }, ITFIX_LIVE = true, ITFIX_TEST = /[?&]itfix=1/.test(location.search || "");
@@ -8142,6 +8486,7 @@ function simLifeWorld(t, dt, dk){
   itfixTick(t, dk);
   hoopTick(t, dk);
   tossTick(t, dk);
+  ev5Tick(t, dk);
   var present = presentAt(t);
   LIFE.printers.forEach(function(pr){ if (pr.job && t - pr.job.t0 > 120) pr.job = null; });
   /* Friday team call: someone talks now and then, the purple frame follows whoever speaks */
@@ -8237,6 +8582,7 @@ function renderLife(t, dt){
   flyDraw(t);
   hoopDraw(t);
   tossDraw(t);
+  treeDraw(t);
   var dk = dayKey(), present = PEOPLE.filter(function(q){ return !q.guest && !q.remote && q.state === "sit" && q.root.visible; });
   /* the sun moves across the sky with the real hour */
   var sh = clamp((DAY.h - 7) / 11, 0, 1);
@@ -8480,6 +8826,8 @@ function simAgent(p, t, dt){
   NAPS[p.idx] = p.dur > 0 ? p.t0 + p.dur : t + dt;
   if (st === "walk") {
     if (p.walkPhone && !p.act && !p.guest && t >= tr.ts && t < tr.ts + tr.w.D) startAct(p, "phone", t, 2.5);
+    if ((p.walkCall || (tr.back && tr.callBack)) && !p.act && t >= tr.ts && t < tr.ts + tr.w.D) startAct(p, "call", t, 2.5);
+    if (p.walkCall || (tr.back && tr.callBack)) NAPS[p.idx] = Math.min(NAPS[p.idx], p.act ? p.act.t0 + p.act.dur + 0.1 : t + dt, Math.max(t + dt, tr.ts));
     if (p.walkPhone && !p.guest) NAPS[p.idx] = Math.min(NAPS[p.idx], p.act ? p.act.t0 + p.act.dur + 0.6 : t + dt, Math.max(t + dt, tr.ts));
   } else if (st === "stay") {
     /* a little script of moves while standing there */
@@ -8531,7 +8879,7 @@ function simEnd(p, te, T){
   if (st === "down") { p.trip = null; setState(p, "sit", te, 0); p.decideAt = te + rand(3, 8); return; }
   if (st === "walk") {
     if (tr.back && p.guest) { p.trip = null; setState(p, "gone", t, 0); GUESTS.cur = null; GUESTS.next = t + rand(180, 420); }
-    else if (tr.back) { if (tr.kind === "coffee") dropCoffee(p, t); setState(p, "down", t, 0.6); p.walkPhone = false; p.act = null; }
+    else if (tr.back) { if (tr.kind === "coffee") dropCoffee(p, t); setState(p, "down", t, 0.6); p.walkPhone = false; p.walkCall = false; p.act = null; }
     else if (tr.kind === "meeting") setState(p, "away", t, 1800);
     else if (tr.kind === "carry") { p.act = null; setState(p, "away", t, 180); }
     else if (tr.kind === "drill") { p.act = null; var dc = DRILL.cur, di = dc ? dc.team.indexOf(p) : 0; setState(p, "away", t, Math.max(5, (dc ? dc.clear : t + 300) + Math.max(0, di) * 2.4 - t)); }
@@ -8541,7 +8889,7 @@ function simEnd(p, te, T){
       var wait = PEOPLE.some(function(q){ return q !== p && q.state === "coffee"; }) ? rand(5, 9) : 0;
       setState(p, "coffee", t, rand(5, 8) + wait); p.coffeeWait = wait ? t + wait : 0; startAct(p, "sip", t + 1.2 + wait, 3);
     }
-    else if (tr.kind === "spot") { p.walkPhone = false; p.act = null; setState(p, "stay", t, tr.stay); if (tr.stayAct) startAct(p, tr.stayAct, t + 0.4, tr.stay - 0.8); if (tr.onArrive) tr.onArrive(p, t); }
+    else if (tr.kind === "spot") { p.walkPhone = false; p.act = null; if (p.walkCall) tr.callBack = true; p.walkCall = false; setState(p, "stay", t, tr.stay); if (tr.stayAct) startAct(p, tr.stayAct, t + 0.4, tr.stay - 0.8); if (tr.onArrive) tr.onArrive(p, t); }
     else {
         var q = tr.target;
         if (q.state === "sit" && q.visitor === p && !q.answering) {
@@ -11900,10 +12248,10 @@ REMOTE.forEach(function(p, i){
   });
   p.camOff = false;
   var scr = new T.Mesh(G.plane, new T.MeshBasicMaterial({ map:rt.texture }));
-  p.scrMat = scr.material; p.liveTex = rt.texture;
+  p.scrMat = scr.material; p.liveTex = rt.texture; elecReg(scr.material, 0, function(){ return p.offline ? 0 : 1; });
   scr.scale.set(1.9, 1.07, 1); scr.position.z = 0.037; scr.userData.pid = p.id; g.add(scr);
   pickables.push(scr);
-  var capM = new T.Mesh(G.plane, new T.MeshBasicMaterial({ map:captionTex(p), transparent:true, depthWrite:false, toneMapped:false }));
+  var capM = new T.Mesh(G.plane, new T.MeshBasicMaterial({ map:captionTex(p), transparent:true, depthWrite:false, toneMapped:false })); elecReg(capM.material);
   capM.scale.set(1.5, 0.1875, 1); capM.position.set(0, -0.43, 0.04); g.add(capM); p.capM = capM;
   var anchor = new T.Object3D(); anchor.position.set(0, 0.74, 0.05); g.add(anchor);
   p.head = anchor; p.screenG = g; p.glowM = glowM;
@@ -12141,7 +12489,7 @@ function simDue(T){
   if (!BOXEV.done && !BOXEV.on && BOXEV.at < 99) { var ba = BOXEV.at * 3600; if (T < ba) x = Math.min(x, ba); else if (h < BOXEV.at + 0.5) x = next; }
   if (DAY.fri && RIT_DONE["water" + dk] === undefined && h < 11.5) x = Math.min(x, h > 10 ? next : 10 * 3600 + 1);
   if (!RIT_DONE["fire" + dk] && h < 10.5 && BY.stephanie && BY.stephanie.state === "sit") { var tw = simWx(T).temp; if (Q_COLD || (tw !== null && tw <= 0)) x = next; }
-  x = Math.min(x, dogsDue(T), carryDue(T, next), gameDue(T, next), drillDue(T, next), selfieDue(T, next), raceDue(T, next), planeDue(T, next), itfixDue(T, next), flyDue(T, next), hoopDue(T, next), tossDue(T, next));
+  x = Math.min(x, dogsDue(T), carryDue(T, next), gameDue(T, next), drillDue(T, next), selfieDue(T, next), raceDue(T, next), planeDue(T, next), itfixDue(T, next), flyDue(T, next), hoopDue(T, next), tossDue(T, next), ev5Due(T, next));
   D.life = Math.min(x, run);
   D.cat = catDue(T);
   D.season = seasonDue(T);
