@@ -7884,7 +7884,7 @@ function hoopDraw(t){
     }
   });
 }
-/* ---------- paper toss tournament: every workday between 2 and 4 pm 2 or 3 people get up, stand on a line in the aisle about
+/* ---------- paper toss tournament: twice every workday (9 am to 1 pm and 3 to 4 pm) 2 or 3 people get up, stand on a line in the aisle about
    three metres from the office bin and take turns throwing crumpled paper, two shots each. The winner celebrates, the
    rest ask for a rematch, then they go back to their desks. ?toss=1 runs one now (this screen only). */
 var TOSS = { day:-1, slots:[], k:0, cur:null }, TOSS_LIVE = true, TOSS_TEST = /[?&]toss=1/.test(location.search || ""), TOSS_B, TOSS_GAP = 4.5;
@@ -7893,8 +7893,8 @@ function tossSlots(dk){
   if (TOSS.day === dk) return;
   TOSS.day = dk; TOSS.slots = []; TOSS.k = 0;
   var r = wrng("toss", dk);
-  /* every workday, starting somewhere between 2:00 and 4:00 (a different time each day) */
-  if (TOSS_LIVE) TOSS.slots.push((14 + r() * 1.92) * 3600);
+  /* twice every workday, at a different time each day: once between 9 am and 1 pm, once between 3 and 4 pm */
+  if (TOSS_LIVE) [[9, 3.9], [15, 0.92]].forEach(function(w){ TOSS.slots.push((w[0] + r() * w[1]) * 3600); });
   if (TOSS_TEST) { var tz = torontoAt(WORLD_NOW()); TOSS.slots.unshift(tz.h * 3600 + tz.mi * 60 + tz.s + 15); }
 }
 function tossEnd(C, t){
@@ -7905,7 +7905,7 @@ function tossTick(t, dk){
   tossSlots(dk);
   var C = TOSS.cur;
   if (!C) {
-    while (TOSS.k < TOSS.slots.length && t > TOSS.slots[TOSS.k] + 900) TOSS.k++;
+    while (TOSS.k < TOSS.slots.length && t > TOSS.slots[TOSS.k] + 1800) TOSS.k++;
     var at = TOSS.slots[TOSS.k];
     if (at === undefined || t < at || DAY.closed) return;
     if (teamCallNow() || GAME.cur || DRILL.cur || RACE.cur || PLANE.cur || ITFIX.cur || FLY.cur || SELFIE.cur || HOOP.cur || (CARRY.cur && CARRY.cur.ph !== "wait")) return;
