@@ -8068,7 +8068,7 @@ function blkTick(t, dk){
   var inn = PEOPLE.filter(function(q){ return !q.remote && !q.guest && q.state === "sit" && visAt(q, t) && !q.chatWith && !q.visitor; });
   if (inn.length < 2) return;
   BLK.k++;
-  var T0 = Math.ceil(t) + 1, ON = T0 + 9.5, C = BLK.cur = { t0:T0, on:ON, end:ON + 6, script:[] };
+  var T0 = Math.ceil(t) + 1, ON = T0 + 30, C = BLK.cur = { t0:T0, on:ON, end:ON + 6, script:[] };
   /* who talks: shuffled with the world dice, at most four voices while it is dark, two when it comes back */
   var who = evShuffle(inn.slice());
   inn.forEach(function(q, i){
@@ -8076,7 +8076,16 @@ function blkTick(t, dk){
     C.script.push([T0 + 0.3 + (i % 4) * 0.25, function(){ startAct(q, "gazeup", WT(), 2.6 + R() * 1.4); }]);
     var nb = evNear(q, inn, 3.2)[0];
     if (nb) C.script.push([T0 + 3.6 + (i % 3) * 0.4, function(){ startAct(q, "turn", WT(), 4.6, nb); q.act.casual = true; }]);
+    /* a long one: half of them check their phones, then everyone chats with the neighbour while they wait */
+    if (i % 2 === 0) C.script.push([T0 + 10 + (i % 3) * 0.6, function(){ if (q.state === "sit") startAct(q, "phone", WT(), 10); }]);
+    else C.script.push([T0 + 12 + (i % 3) * 0.5, function(){ if (q.state === "sit") startAct(q, "gazeup", WT(), 3.5); }]);
+    if (nb) C.script.push([T0 + 21.5 + (i % 3) * 0.4, function(){ if (q.state === "sit") { startAct(q, "turn", WT(), 7, nb); q.act.casual = true; } }]);
   });
+  var L2 = [["Anyone have a flashlight?", "Should we call facilities?", "Phone at 12%, perfect timing lol"],
+            ["Still nothing...", "It's so quiet without the computers.", "I guess this is my break now lol"],
+            ["How long is this going to take?", "My coffee is getting cold.", "At least the windows still work lol"],
+            ["Maybe it's the whole street.", "If it's out at 4, I'm going home lol", "Okay this is kind of nice actually."]];
+  who.slice(0, 4).forEach(function(q, i){ sayLater(q, choose(L2[i]), T0 + 11 + i * 4.5, 2.6); });
   var L1 = [["Uh oh.", "Whoa, lights!", "Did the power just go out?"],
             ["Noooo my file!", "I didn't save. I didn't save!!", "Was that just us?"],
             ["Is it the whole building?", "Everyone okay over there? lol", "Can't see a thing."],
