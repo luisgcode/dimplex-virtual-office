@@ -2346,10 +2346,10 @@ function desk(p){
   if (p.id) { mergeByMaterial(p.chairG); p.chairG.traverse(function(o){ o.userData.dyn = true; if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); p.chairBase = p.chairG.position.clone(); }
   p.deskGroup = g;
   /* a small waste bin on the floor beside the chair (the paper basketball aims at the one across the aisle) */
-  var bin = new T.Group(); bin.position.set(p.side * 1.8, 0, p.z + 0.62); scene.add(bin);
+  var bin = new T.Group(); bin.position.set(p.side * 1.25, 0, p.z + 0.62); scene.add(bin);
   add(G.cyl, M("#5d6168", { roughness:0.6 }), 0.12, 0.3, 0.12, 0, 0.15, 0, bin);
   add(G.cyl, M("#1f2125", { roughness:0.9 }), 0.105, 0.004, 0.105, 0, 0.299, 0, bin, false);
-  BINS.push({ side:p.side, z:p.z, pos:new V3(p.side * 1.8, 0, p.z + 0.62), owner:p.id ? p : null });
+  BINS.push({ side:p.side, z:p.z, pos:new V3(p.side * 1.25, 0, p.z + 0.62), owner:p.id ? p : null });
   return g;
 }
 
@@ -7802,7 +7802,7 @@ function flyDraw(t){
    across the aisle. First shot hits the rim and bounces out, second one goes in, the bin's owner comments. The ball's
    path is a pure function of the clock. ?hoop=1 runs one now (this screen only). */
 var HOOP = { day:-1, slots:[], k:0, cur:null }, HOOP_LIVE = true, HOOP_TEST = /[?&]hoop=1/.test(location.search || ""), HOOP_B;
-window.__hoop = function(){ var C = HOOP.cur; return { slots:HOOP.slots.map(function(x){ return fmtH(x / 3600); }), k:HOOP.k, a:C && C.a.id, b:C && C.b && C.b.id, u:C ? +(WT() - C.t0).toFixed(1) : null }; };
+window.__hoop = function(){ var C = HOOP.cur; return { slots:HOOP.slots.map(function(x){ return fmtH(x / 3600); }), k:HOOP.k, a:C && C.a.id, b:C && C.b && C.b.id, u:C ? +(WT() - C.t0).toFixed(1) : null, bin:C && [C.P.x, C.P.y, C.P.z], balls:HOOP_B && HOOP_B.map(function(m){ return m.visible ? [m.position.x, m.position.y, m.position.z] : null; }) }; };
 function hoopSlots(dk){
   if (HOOP.day === dk) return;
   HOOP.day = dk; HOOP.slots = []; HOOP.k = 0;
