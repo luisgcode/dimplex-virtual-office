@@ -6673,7 +6673,7 @@ function decide(p, t){
   }
   /* printing something: a couple of times a day */
   p.printNeed = (p.printNeed === undefined ? rand(0, 0.5) : p.printNeed);
-  if (!p.remote && LIFE.printers.length) opts.push({ k:"print", s:p.printNeed * 0.9 + rand(0, 0.2) });
+  if (!p.remote && LIFE.printers.length && !epPrinterDown()) opts.push({ k:"print", s:p.printNeed * 0.9 + rand(0, 0.2) });
   /* treats on the counter */
   if (TREATS.on && !p.hadTreat && !p.remote) opts.push({ k:"treat", s:0.75 + n.social * 0.3 + rand(0, 0.4) });
   /* friends look after whoever is having a rough day, not only Carla */
@@ -8424,6 +8424,119 @@ function itfixDue(T, next){
   if (ITFIX.done) return Infinity;
   return T < ITFIX.at ? ITFIX.at : T <= ITFIX.at + 2400 ? next : Infinity;
 }
+/* ---------- daily episodes (December): one storyline that runs through the whole workday ----------
+   Each episode day has a list of beats at fixed hours. A beat waits (up to 25 min) until everyone in it is at their desk
+   and free, then plays its steps: lines, walks to a spot, waiting for someone to arrive or to be back at the desk.
+   Visitors never speak (no permission to portray them): what they say is told by someone from the team.
+   ?ep=printer runs that episode on any date (this screen only). */
+var EP = { day:-1, id:null, beats:[], k:0, cur:null, flood:0, taken:0, stack:null };
+var EP_DATES = { 20261203:"printer", 20261204:"thermo" };
+var EP_TEST = ((location.search || "").match(/[?&]ep=(\w+)/) || [])[1];
+window.__ep = function(){ var C = EP.cur; return { id:EP.id, k:EP.k, n:EP.beats.length, cur:C ? fmtH(C.b.h) + " step " + C.i : null, flood:!!EP.flood, taken:!!EP.taken, h:+DAY.h.toFixed(3), says:SAYS.slice(-6).map(function(x){ return (x.p && x.p.id) + ": " + x.text; }), carla:BY.carla && BY.carla.state, sam:BY.itsam && BY.itsam.state }; };
+function epOk(q, t){ return q && !q.remote && q.state === "sit" && !q.trip && visAt(q, t) && !q.chatWith && !q.answering && !(q.busyUntil > t) && !(rollAt(q, t) > 0) && !(q.act && (q.act.plan || q.act.n === "vcall")); }
+function epSlots(dk){
+  if (EP.day === dk) return;
+  EP.day = dk; EP.k = 0; EP.cur = null; EP.flood = 0; EP.taken = 0;
+  EP.id = EP_TEST || EP_DATES[worldDateKey()] || null;
+  EP.beats = EP.id && EP_SCRIPTS[EP.id] ? EP_SCRIPTS[EP.id] : [];
+}
+function epPrinterDown(){ return EP.id === "printer" && !EP.flood && EP.day === dayKey(); }
+/* where a walk goes: a spot and what to face */
+function epWhere(q, w, off){
+  if (w === "printer") { var pr = LIFE.printers[1]; return { spot:pr.spot.clone().add(new V3(off || 0, 0, 0)), face:pr.g.position.clone() }; }
+  if (w === "thermo") return { spot:THERMO.spot.clone().add(new V3(off || 0, 0, 0)), face:THERMO.pos.clone() };
+  var o = BY[w]; return { spot:new V3(o.side * 0.95, 0, o.seat.z + 0.3), face:new V3(o.seat.x + o.side * 0.5, 1, o.seat.z) };
+}
+function epEnd(C, t){
+  C.b.who.forEach(function(id){ var q = BY[id]; if (q) { q.busyUntil = 0; q.decideAt = Math.max(q.decideAt || 0, t + 20); } });
+  EP.cur = null;
+}
+function epTick(t, dk){
+  epSlots(dk);
+  if (!EP.id) return;
+  var C = EP.cur;
+  if (!C) {
+    var b = EP.beats[EP.k]; if (!b) return;
+    var at = b.h * 3600;
+    if (t > at + 1500) { EP.k++; if (b.miss) b.miss(t); return; }
+    if (t < at || DAY.closed || DRILL.cur || RACE.cur || GAME.cur || teamCallNow()) return;
+    if (!b.who.every(function(id){ return epOk(BY[id], t); })) return;
+    if (b.guest && (!BY[b.guest] || BY[b.guest].state !== "gone" || GUESTS.cur)) return;
+    EP.k++;
+    b.who.forEach(function(id){ var q = BY[id]; q.busyUntil = t + 900; q.decideAt = Math.max(q.decideAt || 0, t + 600); q.typeOn = false; NAPS[q.idx] = 0; });
+    C = EP.cur = { b:b, i:0, next:t, t0:t };
+  }
+  for (var guard = 0; guard < 12 && EP.cur === C; guard++) {
+    if (t - C.t0 > 480) { epEnd(C, t); return; }
+    if (t < C.next) return;
+    var s = C.b.s[C.i];
+    if (!s) { epEnd(C, t); return; }
+    var q = BY[s[1]];
+    if (s[0] === "say") {
+      var d = s[3] || 2.8;
+      /* seated speakers turn toward the other person in the beat */
+      var other = C.b.who.filter(function(id){ return id !== s[1]; }).map(function(id){ return BY[id]; })[0];
+      if (q.state === "sit" && other && other.state === "sit" && !q.act) startAct(q, "turn", t, d + 0.6, other);
+      sayLater(q, s[2], t, d);
+      C.next = t + d + 0.9;
+    } else if (s[0] === "walk") {
+      var W = epWhere(q, s[2], s[6]);
+      if (q.guest) GUESTS.cur = q;
+      var tr = goSpot(q, t, W.spot, W.face, s[3], s[4], s[5] || null, null, null);
+      if (s[7]) tr.seq = s[7];
+    } else if (s[0] === "arrive") { if (q.state !== "stay") { C.next = t + 1; return; } }
+    else if (s[0] === "back") { if (!(q.state === "sit" && !q.trip) && !(q.guest && q.state === "gone")) { C.next = t + 1; return; } }
+    else if (s[0] === "wait") { C.next = t + s[1]; C.i++; continue; }
+    else if (s[0] === "do") s[1](t, C);
+    C.i++;
+  }
+}
+function epDue(T, next){
+  if (EP.day !== dayKey() || !EP.id) return next;
+  var C = EP.cur;
+  if (C) return Math.max(next, Math.min(C.next, next + 1));
+  var b = EP.beats[EP.k];
+  if (!b) return Infinity;
+  return T < b.h * 3600 ? b.h * 3600 : next;
+}
+/* drawing: the printers blink amber all day ("warming up"), then print everything at once and a stack grows */
+function epDraw(t){
+  if (EP.id !== "printer" || !LIFE.printers.length) { if (EP.stack) EP.stack.visible = false; return; }
+  var pr1 = LIFE.printers[1];
+  if (!EP.stack) { EP.stack = add(G.box, M("#f4f3ee", { roughness:0.75 }), 0.21, 0.1, 0.28, 0, 0.7, -0.3, pr1.g, false); EP.stack.userData.dyn = true; EP.stack.visible = false; }
+  LIFE.printers.forEach(function(pr){
+    if (!EP.flood) { pr.led.material.color.setHex(Math.sin(t * 2.4) > 0 ? 0xffa21a : 0x3d2606); pr.sheet.visible = false; return; }
+    var u = t - EP.flood;
+    if (pr === pr1 && u < 70 && !EP.taken) { pr.led.material.color.setHex(Math.sin(t * 10) > 0 ? 0x29c46b : 0x0d3d20); pr.sheet.visible = true; pr.sheet.position.z = -0.12 - 0.16 * ((u * 1.4) % 1); }
+  });
+  var h = EP.flood ? 0.012 + 0.1 * clamp((t - EP.flood) / 55, 0, 1) : 0;
+  EP.stack.visible = !!EP.flood && !EP.taken;
+  if (EP.stack.visible) { EP.stack.scale.y = h / 0.1; EP.stack.position.y = 0.668 + h / 2; }
+}
+var EP_SCRIPTS = {};
+EP_SCRIPTS.printer = [
+  { h:8.67, who:["carla", "debbie"], s:[["say", "carla", "Big day today! Two hundred event brochures to print."], ["say", "debbie", "Ooh, good luck. The printer's been a little moody this week."], ["say", "carla", "Then I'll ask it nicely lol"]] },
+  { h:9.08, who:["olivia", "erica"], s:[["walk", "olivia", "printer", 9, "Waiting for a printout"], ["back", "olivia"], ["say", "erica", "Got your printout?"], ["say", "olivia", "It says printing. It's just... not printing lol", 3.2]] },
+  { h:9.5, who:["carla", "stephanie"], s:[["walk", "carla", "printer", 10, "Printing the event brochures"], ["back", "carla"], ["say", "stephanie", "Any luck?"], ["say", "carla", "Not yet. It's warming up."]] },
+  { h:10.0, who:["erica", "allyson"], s:[["walk", "erica", "printer", 4, "Sending a printout on the way to a meeting"], ["arrive", "erica"], ["say", "erica", "I'll grab it after my meeting!"], ["back", "erica"]] },
+  { h:10.5, who:["stephanie", "debbie"], s:[["walk", "stephanie", "printer", 8, "Waiting for a printout"], ["back", "stephanie"], ["say", "debbie", "Anything?"], ["say", "stephanie", "It's warming up lol"]] },
+  { h:10.92, who:["debbie", "olivia"], s:[["say", "debbie", "Has anyone actually gotten anything out of that printer today?", 3.2], ["say", "olivia", "Not yet!"], ["say", "debbie", "Me neither. I didn't send anything, I was just curious lol", 3.4]] },
+  { h:11.42, who:["carla", "olivia"], s:[["walk", "carla", "printer", 12, "Refilling the printer paper", "fixprinter"], ["back", "carla"], ["say", "carla", "It asked for paper in tray 2, so I filled it. Now it wants tray 3.", 3.6], ["say", "olivia", "We have a tray 3?"], ["say", "carla", "Apparently we do now lol"]] },
+  { h:11.83, who:["carla", "allyson"], s:[["say", "carla", "Allyson, is there another printer we can use?"], ["say", "allyson", "There's one upstairs!"], ["say", "carla", "Does that one work?"], ["say", "allyson", "I think it's been warming up since October lol", 3.2]] },
+  { h:12.4, who:["olivia", "luis"], s:[["say", "olivia", "Luis, could you take a quick look at the printer?"], ["say", "luis", "Sure, let me try."], ["walk", "luis", "printer", 11, "Taking a look at the printer", "fixprinter"], ["back", "luis"], ["say", "luis", "Good news. It's warming up lol"], ["say", "olivia", "Thanks for trying!"]] },
+  { h:13.25, who:["carla", "debbie"], s:[["say", "carla", "I called IT. Sam's coming right after lunch."], ["say", "debbie", "Fingers crossed!"], ["say", "carla", "Toes too lol"]] },
+  { h:13.75, who:["carla", "debbie"], s:[["say", "carla", "Nolan just asked if the brochures are ready."], ["say", "debbie", "What did you say?"], ["say", "carla", "Almost! Very, very almost lol"]] },
+  { h:14.17, who:["carla", "erica"], guest:"itsam", s:[["walk", "itsam", "printer", 30, "Fixing the printer", "fixprinter"], ["arrive", "itsam"], ["walk", "carla", "printer", 24, "Watching Sam fix the printer", null, 0.65], ["arrive", "carla"], ["wait", 5], ["say", "carla", "Oh, there was a sheet stuck in there!"], ["say", "carla", "It's a meeting agenda... ten o'clock?"], ["say", "erica", "Oh, that's mine! lol"], ["wait", 2], ["say", "carla", "Thanks Sam!"], ["back", "carla"]] },
+  { h:14.42, who:["debbie", "carla"], s:[["say", "debbie", "So, is it fixed?"], ["say", "carla", "Sam says give it a minute."], ["say", "debbie", "We can do a minute lol"]] },
+  { h:14.67, who:["carla", "stephanie"], s:[["walk", "carla", "printer", 10, "Printing the event brochures, again"], ["back", "carla"], ["say", "stephanie", "Warming up?"], ["say", "carla", "Still warming up lol"]] },
+  { h:15.25, who:["olivia", "debbie"], s:[["say", "olivia", "I sent mine at nine. Is it still in line?"], ["say", "debbie", "I think everyone's is lol"]] },
+  { h:15.67, who:["carla", "debbie", "olivia"], miss:function(t){ if (!EP.flood) EP.flood = t; EP.taken = t; },
+    s:[["do", function(t){ EP.flood = t; }], ["wait", 4], ["say", "debbie", "Wait... is that the printer?"], ["say", "carla", "It's printing!!"],
+       ["walk", "carla", "printer", 40, "Picking up two hundred brochures"], ["arrive", "carla"], ["wait", 38], ["do", function(t){ EP.taken = t; BY.carla.carryPaper = true; }], ["back", "carla"],
+       ["say", "carla", "Two hundred brochures!"], ["say", "olivia", "Anything else in there?"], ["say", "carla", "Everything else too. Twice lol"]] },
+  { h:16.0, who:["carla", "olivia"], s:[["do", function(){ BY.carla.carryPaper = true; }], ["walk", "carla", "olivia", 7, "Handing out printouts"], ["arrive", "carla"], ["say", "carla", "Here's yours. And here's yours again lol"], ["say", "olivia", "Thank you! Both of them lol"], ["back", "carla"]] },
+  { h:16.33, who:["erica", "allyson"], s:[["walk", "erica", "printer", 5, "Picking up a printout"], ["arrive", "erica"], ["say", "erica", "My agenda! Perfect timing."], ["do", function(){ BY.erica.carryPaper = true; }], ["back", "erica"], ["say", "allyson", "For the ten o'clock? lol"], ["say", "erica", "Better late than never lol"]] }
+];
 var NEWS = [
   { id:"pizza", until:new Date(2026, 10, 24, 18).getTime(),
     drift:["I heard it's pizza AND wings on the 24th!", "Apparently it's pizza, wings and dessert on the 24th.", "Someone said it's a full party on the 24th, pizza, wings, dessert, everything!"], lines:["Did you hear? Pizza on the 24th, from the Halloween win!", "Wait really?? Yay!", "Same week as the Christmas lunch too."] },
@@ -8512,6 +8625,7 @@ function simLifeWorld(t, dt, dk){
   hoopTick(t, dk);
   tossTick(t, dk);
   ev5Tick(t, dk);
+  epTick(t, dk);
   var present = presentAt(t);
   LIFE.printers.forEach(function(pr){ if (pr.job && t - pr.job.t0 > 120) pr.job = null; });
   /* Friday team call: someone talks now and then, the purple frame follows whoever speaks */
@@ -8640,6 +8754,8 @@ function renderLife(t, dt){
     }
     /* printout in hand on the way back */
     if (p.carryPaper && p.state !== "sit") { if (b) { b.RightHand.getWorldPosition(LIFE.sheet.position); LIFE.sheet.position.y -= 0.04; LIFE.sheet.rotation.set(1.2, p.heading, 0); LIFE.sheet.visible = true; } }
+    /* the stack of brochures from the printer payoff: thick, carried flat */
+    if (p.id === "carla") { var stk = p.carryPaper && EP.id === "printer" && EP.taken && WT() - EP.taken < 120; LIFE.sheet.scale.y = stk ? 22 : 1; if (stk && p.state !== "sit") LIFE.sheet.rotation.set(0, p.heading, 0); }
     /* the cup goes back down after a sip, a little off from where it was */
     if (p.act && p.act.n === "sip" && p.state === "sit") p.lastSipR = p.act;
     if (p.lastSipR && p.act !== p.lastSipR && p.cup && p.cupBase && !(MISHAP.cur && MISHAP.cur.cup === p.cup)) { var cs = (p.lastSipR.t0 * 7.13 + p.idx) % 1; p.lastSipR = null; p.cup.position.set(p.cupBase.x - 0.06 + 0.12 * cs, p.cupBase.y, p.cupBase.z - 0.05 + 0.09 * ((cs * 3.7) % 1)); }
@@ -8654,6 +8770,7 @@ function renderLife(t, dt){
     pr.sheet.visible = !j.jam && u > 2;
     if (pr.sheet.visible) pr.sheet.position.z = -0.12 - 0.16 * clamp((u - 2) / 3, 0, 1);
   });
+  epDraw(t);
   LIFE.tray.visible = TREATS.on;
   LIFE.box.g.visible = !!BOXEV.on;
   if (!BOXEV.open) { LIFE.box.f1.rotation.x = 0; LIFE.box.f2.rotation.x = 0; }
@@ -12514,7 +12631,7 @@ function simDue(T){
   if (!BOXEV.done && !BOXEV.on && BOXEV.at < 99) { var ba = BOXEV.at * 3600; if (T < ba) x = Math.min(x, ba); else if (h < BOXEV.at + 0.5) x = next; }
   if (DAY.fri && RIT_DONE["water" + dk] === undefined && h < 11.5) x = Math.min(x, h > 10 ? next : 10 * 3600 + 1);
   if (!RIT_DONE["fire" + dk] && h < 10.5 && BY.stephanie && BY.stephanie.state === "sit") { var tw = simWx(T).temp; if (Q_COLD || (tw !== null && tw <= 0)) x = next; }
-  x = Math.min(x, dogsDue(T), carryDue(T, next), gameDue(T, next), drillDue(T, next), selfieDue(T, next), raceDue(T, next), planeDue(T, next), itfixDue(T, next), flyDue(T, next), hoopDue(T, next), tossDue(T, next), ev5Due(T, next));
+  x = Math.min(x, dogsDue(T), carryDue(T, next), gameDue(T, next), drillDue(T, next), selfieDue(T, next), raceDue(T, next), planeDue(T, next), itfixDue(T, next), flyDue(T, next), hoopDue(T, next), tossDue(T, next), ev5Due(T, next), epDue(T, next));
   D.life = Math.min(x, run);
   D.cat = catDue(T);
   D.season = seasonDue(T);
