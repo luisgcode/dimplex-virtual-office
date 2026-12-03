@@ -7887,18 +7887,33 @@ function hoopTick(t, dk){
     var B = bin.owner && free.indexOf(bin.owner) >= 0 ? bin.owner : null, nd = 5;
     if (!B) free.forEach(function(q){ if (q === A) return; var d = Math.hypot(q.seat.x - A.seat.x, q.seat.z - A.seat.z); if (d < nd) { nd = d; B = q; } });
     HOOP.k++;
-    var T0 = Math.ceil(t) + 2, P = bin.pos, dir = new V3(P.x - A.seat.x, 0, P.z - A.seat.z).normalize(), sd = new V3(-dir.z, 0, dir.x);
-    C = HOOP.cur = { a:A, b:B, t0:T0, end:T0 + 25, bin:{ root:{ position:new V3(P.x, 0.3, P.z) } } };
+    /* 3 Dec (Luis): at least a minute. 18 s of build up before the first shot, the two shots, then the talk after */
+    var S0 = Math.ceil(t) + 2, T0 = S0 + 18, P = bin.pos, dir = new V3(P.x - A.seat.x, 0, P.z - A.seat.z).normalize(), sd = new V3(-dir.z, 0, dir.x);
+    C = HOOP.cur = { a:A, b:B, t0:T0, end:T0 + 44, bin:{ root:{ position:new V3(P.x, 0.3, P.z) } } };
     C.S = new V3(A.seat.x + dir.x * 0.2, 1.45, A.seat.z + dir.z * 0.2);
     C.P = new V3(P.x, 0.37, P.z);
     C.Rim = new V3(P.x + dir.x * 0.12, 0.4, P.z + dir.z * 0.12);
     C.F = new V3(P.x - dir.x * 0.12 + sd.x * 0.38, 0.045, P.z - dir.z * 0.12 + sd.z * 0.38);
     C.F2 = new V3(C.F.x - dir.x * 0.22 + sd.x * 0.12, 0.045, C.F.z - dir.z * 0.22 + sd.z * 0.12);
-    [A].concat(B ? [B] : []).forEach(function(q){ q.typeOn = false; q.decideAt = Math.max(q.decideAt || 0, T0 + 14); q.busyUntil = T0 + 14; NAPS[q.idx] = 0; });
+    [A].concat(B ? [B] : []).forEach(function(q){ q.typeOn = false; q.decideAt = Math.max(q.decideAt || 0, T0 + 44); q.busyUntil = T0 + 44; NAPS[q.idx] = 0; });
     /* the world steps in whole seconds: each act is set up a second early with its exact start time */
     var shot = function(s){ return [s - 1, function(){ startAct(A, "hoop", s, 3.4, C.bin); A.act.casual = true; }]; };
     C.script = [shot(T0), shot(T0 + 6), [T0 + 9.5, function(){ startAct(A, "fist", T0 + 10, 2); }]];
-    if (B) C.script.splice(1, 0, [T0 + 1, function(){ startAct(B, "turn", T0 + 1.5, 11, A); B.act.casual = true; }]);
+    C.script.unshift([S0, function(){ startAct(A, "turn", S0, 16, C.bin); A.act.casual = true; }]);
+    if (B) C.script.splice(1, 0, [S0 + 2, function(){ startAct(B, "turn", S0 + 2.5, 56, A); B.act.casual = true; }]);
+    C.script.push([T0 + 13, function(){ startAct(A, "turn", T0 + 13, 30, B || C.bin); A.act.casual = true; }]);
+    C.script.sort(function(x, y){ return x[0] - y[0]; });
+    sayLater(A, choose(["Okay. Who thinks I can make it from here?", "Bet I can hit the bin from my desk.", "This paper is going in the bin. From here."]), S0 + 0.5, 3);
+    if (B) sayLater(B, choose(["No way. That's too far.", "Ten bucks says you miss.", "Go on then, I'm watching."]), S0 + 4, 2.8);
+    sayLater(A, choose(["Watch and learn.", "I used to play, you know.", "Easy. I do this every day."]), S0 + 7.4, 2.6);
+    if (B) sayLater(B, choose(["Since when do you play basketball? lol", "Everyone says that.", "Sure you did."]), S0 + 10.6, 2.8);
+    sayLater(A, choose(["Okay, focus. Wind check.", "Shh, I need silence.", "Let me stretch first lol"]), S0 + 13.8, 2.6);
+    if (B) sayLater(B, choose(["Best two out of three?", "Rematch at lunch. Me against you.", "I'm putting a hoop on that bin."]), T0 + 14.5, 2.8);
+    sayLater(A, choose(["Anytime. Bring your own paper.", "You're on. Loser gets coffee.", "Deal, but I'm the champion now."]), T0 + 18, 2.8);
+    if (B) sayLater(B, choose(["And pick up your first shot, it's on the floor lol", "The first one is still on the floor, champ.", "Don't forget the brick on the floor."]), T0 + 22, 3);
+    sayLater(A, choose(["That's for the cleaning crew lol", "Later. I'm enjoying my moment.", "Okay, okay, after this email."]), T0 + 26, 2.8);
+    if (B) sayLater(B, choose(["Best entertainment all morning.", "I'm telling everyone you missed first.", "Highlight of my day, honestly."]), T0 + 30, 3);
+    sayLater(A, choose(["Back to work. The legend rests.", "Retiring undefeated. Almost.", "Alright, back to real work."]), T0 + 34, 3);
     sayLater(A, choose(["Three-pointer. Watch this.", "And the crowd goes quiet...", "Nothing but net, here we go."]), T0 + 0.2, 2.4);
     sayLater(A, choose(["Rim! Nooo.", "Ugh, so close.", "That bin moved."]), T0 + 3.7, 2.2);
     if (B) sayLater(B, choose(["Brick! lol", "So close!", "Off the rim lol"]), T0 + 4.6, 2.4);
@@ -8324,11 +8339,20 @@ function pcallTick(t, dk){
   var z = p.seat.z > 1.2 ? -2.6 : 4.9;
   sayLater(p, choose(["Hello? Yes, hi!", "Hey! Yeah, I can talk.", "Oh hi! One sec, let me get up."]), T0 + 0.4, 2.4);
   C.script.push([T0 + 1.2, function(){
-    goSpot(p, WT(), new V3(0.15 * (p.side || 1), 0, z), new V3(0, 1.4, z + (z > 0 ? 2 : -2)), 11, "On the phone", "call", function(q, ta){
-      C.end = ta + 40;
-      sayLater(q, choose(["Mhm... mhm... yes.", "No, the other one. The other one!", "Can you hear me now?", "Wait, say that again?"]), ta + 1.0, 2.6);
-      sayLater(q, choose(["Yeah, totally.", "Ha! No way.", "Okay, okay, I'll send it."]), ta + 5.2, 2.4);
-      sayLater(q, choose(["Okay, sounds good. Bye!", "Perfect, talk soon!", "Let me check and call you back."]), ta + 9.2, 2.4);
+    goSpot(p, WT(), new V3(0.15 * (p.side || 1), 0, z), new V3(0, 1.4, z + (z > 0 ? 2 : -2)), 50, "On the phone", "call", function(q, ta){
+      /* 3 Dec (Luis): at least a minute, so the call goes on for about 50 s with the walk there and back */
+      C.end = ta + 70;
+      var PL = [["Mhm... mhm... yes.", "Can you hear me now?", "Wait, say that again?", "Sorry, you cut out for a second."],
+        ["No, the other one. The other one!", "The blue file, not the red one.", "Yes, the version from this morning."],
+        ["Yeah, totally.", "Ha! No way.", "Seriously? That's hilarious."],
+        ["Hold on, let me find a quiet spot.", "It's a bit noisy in here, one sec.", "Let me step away from the printers."],
+        ["Okay, so here's the thing...", "Right, so the plan is...", "Okay, listen to this."],
+        ["No, no, Thursday works better.", "Can we push it to next week?", "Friday morning? Perfect."],
+        ["Uh huh. Uh huh.", "Totally agree.", "That makes sense."],
+        ["Wait, who said that?", "Are you sure about that?", "Since when?"],
+        ["Okay, okay, I'll send it.", "I'll email it right after this.", "Give me ten minutes and it's in your inbox."],
+        ["Okay, sounds good. Bye!", "Perfect, talk soon!", "Let me check and call you back."]];
+      PL.forEach(function(arr, i){ sayLater(q, choose(arr), ta + 1 + i * 4.9, 2.8); });
     });
     p.walkPhone = false; p.walkCall = true;
   }]);
@@ -8356,18 +8380,29 @@ function bumpTick(t, dk){
   var A = free[Math.floor(R() * free.length)], B = evNear(A, free, 4.5)[0];
   if (!B) return;
   BUMP.k++;
-  var T0 = Math.ceil(t) + 1, C = BUMP.cur = { a:A, b:B, t0:T0, end:T0 + 60, script:[] };
-  evHold(A, T0 + 40);
+  var T0 = Math.ceil(t) + 1, C = BUMP.cur = { a:A, b:B, t0:T0, end:T0 + 80, script:[] };
+  evHold(A, T0 + 70);
   C.script.push([T0 + 0.2, function(){ startAct(A, "fist", WT(), 1.8); }]);
   sayLater(A, choose(["Done!!", "Finally! It's live!", "Yesss, it works!", "And... sent!"]), T0 + 0.4, 2.2);
   sayLater(B, choose(["Wait, really? Nice!", "Ayyy!", "No way, it worked?"]), T0 + 2.4, 2.0);
   C.script.push([T0 + 3.4, function(){
     var sx = A.side || 1, spot = new V3(sx * 0.75, 0, A.seat.z + 0.45);
-    goSpot(B, WT(), spot, new V3(A.seat.x, 1.05, A.seat.z), 5.4, "Fist bump!", "bump", function(q, ta){
-      C.end = ta + 9;
-      if (A.state === "sit") { startAct(A, "turn", ta - 0.6, 5.6, q); A.act.casual = true; A.act.bump = [ta + 1.1, ta + 3.3]; }
+    goSpot(B, WT(), spot, new V3(A.seat.x, 1.05, A.seat.z), 44, "Fist bump!", "bump", function(q, ta){
+      /* 3 Dec (Luis): at least a minute. After the bump they stay and talk about it */
+      C.end = ta + 48;
+      if (A.state === "sit") { startAct(A, "turn", ta - 0.6, 45, q); A.act.casual = true; A.act.bump = [ta + 1.1, ta + 3.3]; }
       sayLater(q, choose(["Up top! Well, fist.", "Let's gooo", "Boom!", "Teamwork!"]), ta + 1.2, 2.0);
       sayLater(A, choose(["Thank you thank you", "Couldn't have done it without coffee lol", "Big day!"]), ta + 3.4, 2.2);
+      var BL = [[q, ["How long were you on that one?", "Was that the thing from last week?", "Okay, tell me everything."]],
+        [A, ["Three days. Three. Days.", "Since Monday, no joke.", "Too long. Way too long."]],
+        [q, ["What was the problem in the end?", "So what fixed it?", "Was it the thing I said? lol"]],
+        [A, ["One little setting. One!", "A typo. A single typo.", "Honestly, I just restarted it."]],
+        [q, ["Classic.", "It's always the small things.", "Of course it was."]],
+        [A, ["I'm framing this screen.", "Somebody screenshot this, it works!", "I'm telling the whole team."]],
+        [q, ["We should celebrate. Coffee on me.", "This calls for a snack.", "Lunch is on you now lol"]],
+        [A, ["Deal. After lunch?", "Yes! Kitchen in ten.", "Fine, but I'm picking the place."]],
+        [q, ["Okay, back to my desk. Proud of you!", "Alright, go enjoy it. Nice work!", "Okay champ, back to work lol"]]];
+      BL.forEach(function(x, i){ sayLater(x[0], choose(x[1]), ta + 6.2 + i * 4.2, 2.8); });
     });
   }]);
 }
@@ -8385,17 +8420,30 @@ function yawnTick(t, dk){
   var A = free[Math.floor(R() * free.length)], nb = evNear(A, free, 4.5).slice(0, 2);
   if (!nb.length) return;
   YAWN.k++;
-  var team = [A].concat(nb), T0 = Math.ceil(t) + 1, C = YAWN.cur = { team:team, t0:T0, end:T0 + 18, script:[] };
+  var team = [A].concat(nb), T0 = Math.ceil(t) + 1, C = YAWN.cur = { team:team, t0:T0, end:T0 + 62, script:[] };
   var L = [["Sorry lol", "Excuse me.", "Long day already..."],
            ["Stop, now I'm doing it too.", "Don't! It's contagious lol", "Why did you do that to me"],
            ["Why is everyone yawning?!", "Okay now me too lol", "It got me too!"]];
   team.forEach(function(q, i){
-    evHold(q, T0 + 17);
+    evHold(q, T0 + 61);
+    /* 3 Dec (Luis): at least a minute. A second wave of yawns half a minute later */
+    C.script.push([T0 + 34 + i * 3.4, function(){ if (q.state === "sit") startAct(q, "yawn", WT(), 2.6); }]);
     C.script.push([T0 + i * 3.8, function(){ if (q.state === "sit") startAct(q, "yawn", WT(), 2.6); }]);
     sayLater(q, choose(L[i]), T0 + i * 3.8 + 2.7, 2.3);
     C.script.push([T0 + team.length * 3.8 + 1.2 + i * 0.3, function(){ if (q.state === "sit") startAct(q, "stretch", WT(), 3.2); }]);
   });
   sayLater(A, choose(["Coffee, anyone?", "Okay, stretch break!", "We need snacks."]), T0 + team.length * 3.8 + 1.6, 2.4);
+  var Z = team[1] || A, Y = team[2] || A;
+  sayLater(Z, choose(["What time did you go to bed?", "Late night?", "Did you sleep at all?"]), T0 + 19, 2.6);
+  sayLater(A, choose(["Too late. One more episode, they said.", "Midnight. Bad idea.", "The dog woke me up at five."]), T0 + 22.4, 2.8);
+  sayLater(Y, choose(["Same here. Don't look at me.", "I need a nap pod in here.", "Can we get a couch in the kitchen?"]), T0 + 26, 2.8);
+  sayLater(Z, choose(["Okay, nobody yawn again.", "New rule: no yawning.", "Everyone, eyes open."]), T0 + 30, 2.6);
+  sayLater(A, choose(["Too late lol", "Oh no, here it comes again.", "I can't help it!"]), T0 + 34.4, 2.4);
+  sayLater(Z, choose(["Noooo, not again!", "Stop it lol", "I warned you!"]), T0 + 38.2, 2.4);
+  sayLater(Y, choose(["Okay, I'm getting a coffee. Who's in?", "That's it, coffee time.", "I need fresh air."]), T0 + 43, 2.8);
+  sayLater(A, choose(["Me! Get me a large one.", "Bring me one too, please.", "Make mine a double lol"]), T0 + 47, 2.6);
+  sayLater(Z, choose(["Make it three.", "Same here.", "Coffee run for the whole row."]), T0 + 50.6, 2.4);
+  sayLater(A, choose(["Okay, focus. We can do this.", "Back to work, sleepy team.", "Alright, eyes on the screen."]), T0 + 55, 2.8);
   evSort(C);
 }
 function yawnDue(T, next){ return evDue(YAWN, T, next); }
