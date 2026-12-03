@@ -8598,14 +8598,25 @@ function itfixTick(t, dk){
   if (C.ph === "coming" && S.state === "stay") {
     V = C.v;
     C.ph = "fixing";
-    startAct(V, "turn", t, 16, S);
+    /* 3 Dec (Luis): at least a minute. Sam tries a couple of things before the restart works */
+    startAct(V, "turn", t, 40, S);
     startAct(S, "point", t + 1, 9);
     sayLater(S, choose(["Okay, let's take a look.", "Alright, what did it do?", "Let me see."]), t + 0.6, 2.6);
     sayLater(S, "Have you tried turning it off and on again?", t + 4.2, 3.2);
     sayLater(V, choose(["...No.", "Maybe? No.", "Is that a trick question?"]), t + 7.8, 2.4);
-    C.script.push([t + 11, function(t2){ C.bsod = false; sayLater(S, choose(["There you go. All fixed.", "Back to normal. You're welcome lol", "Restarted. Good as new."]), t2 + 0.3, 2.8); }]);
-    C.script.push([t + 14.5, function(t2){ sayLater(V, choose(["You're a lifesaver, Sam!", "Thank you so much!", "What would we do without IT?"]), t2, 2.6); }]);
-    C.script.push([t + 18, function(t2){ if (S.state === "stay") setState(S, "stay", t2, 0.2); C.ph = "leaving"; V.busyUntil = 0; V.decideAt = t2 + 20; }]);
+    sayLater(S, choose(["Okay, let's check the cables first.", "Hmm. Let me look at the back.", "First, what were you doing when it happened?"]), t + 11, 2.8);
+    sayLater(V, choose(["Just opening a file! I swear.", "Nothing! I was typing.", "I clicked one thing. One!"]), t + 14.4, 2.6);
+    C.script.push([t + 16, function(t2){ startAct(S, "point", t2, 8); }]);
+    sayLater(S, choose(["Cables look fine. Hmm.", "That's a new one.", "Okay, interesting..."]), t + 18, 2.6);
+    sayLater(V, choose(["Is it bad? Tell me it's not bad.", "Did I break it?", "Please say my files are okay."]), t + 21.4, 2.6);
+    sayLater(S, choose(["Your files are fine. Probably lol", "Relax, I've seen worse.", "Nothing is broken. Yet."]), t + 24.8, 2.6);
+    sayLater(S, "Okay. Let's try the classic.", t + 28.2, 2.4);
+    C.script.push([t + 29, function(t2){ startAct(S, "point", t2, 6); }]);
+    C.script.push([t + 31, function(t2){ C.bsod = false; sayLater(S, choose(["There you go. All fixed.", "Back to normal. You're welcome lol", "Restarted. Good as new."]), t2 + 0.3, 2.8); }]);
+    C.script.push([t + 34.5, function(t2){ sayLater(V, choose(["You're a lifesaver, Sam!", "Thank you so much!", "What would we do without IT?"]), t2, 2.6); }]);
+    C.script.push([t + 38, function(t2){ sayLater(S, choose(["Save your work more often, okay?", "And maybe restart it once a week lol", "Call me if it does it again."]), t2, 2.8); }]);
+    C.script.push([t + 41.5, function(t2){ sayLater(V, choose(["Promise. Thanks again!", "Will do. You're the best.", "Deal!"]), t2, 2.4); }]);
+    C.script.push([t + 44, function(t2){ if (S.state === "stay") setState(S, "stay", t2, 0.2); C.ph = "leaving"; V.busyUntil = 0; V.decideAt = t2 + 20; }]);
     return;
   }
   if (C.ph === "leaving" && S.state === "gone") ITFIX.cur = null;
@@ -8901,13 +8912,20 @@ function simLifeWorld(t, dt, dk){
       BOXEV.on = true; BOXEV.done = true; BOXEV.t0 = t; LIFE.box.g.visible = true; LIFE.box.f1.rotation.x = 0; LIFE.box.f2.rotation.x = 0;
       var ow = own[0], C0 = LIFE.box.g.position;
       sayLater(ow, choose(["The new sample is here!", "Ooh, the box with the new unit came!", "Delivery! Come see the new one."]), t + 0.5, 3);
-      goSpot(ow, t + 0.1, new V3(C0.x, 0, C0.z - 0.55), C0, 40, "Opening the new sample box", null, function(q, t2){ BOXEV.open = t2 + 2; sayLater(q, choose(["Okay, let's see it.", "Moment of truth..."]), t2 + 1, 2.4); }, function(){ BOXEV.on = false; LIFE.box.g.visible = false; BOXEV.open = 0; });
+      goSpot(ow, t + 0.1, new V3(C0.x, 0, C0.z - 0.55), C0, 58, "Opening the new sample box", null, function(q, t2){ BOXEV.open = t2 + 2; sayLater(q, choose(["Okay, let's see it.", "Moment of truth..."]), t2 + 1, 2.4);
+        /* 3 Dec (Luis): at least a minute. The owner walks everyone through it */
+        sayLater(q, choose(["This is the new finish everyone asked about.", "Okay, so this is the new model.", "Fresh from the factory!"]), t2 + 14, 2.8);
+        sayLater(q, choose(["Look at the flame effect on this one.", "Feel the edge, it's so smooth.", "The remote is in here somewhere..."]), t2 + 24, 2.8);
+        sayLater(q, choose(["Photos for the website this week, Olivia?", "We need this on the PDP asap.", "Dealers are going to love it."]), t2 + 34, 2.8);
+        sayLater(q, choose(["Okay, careful, it goes to the showroom.", "Alright, let's close it up.", "Back in the box before someone drops it lol"]), t2 + 48, 2.8); }, function(){ BOXEV.on = false; LIFE.box.g.visible = false; BOXEV.open = 0; });
       var spots = [new V3(C0.x - 0.62, 0, C0.z + 0.1), new V3(C0.x + 0.05, 0, C0.z + 0.6), new V3(C0.x + 0.62, 0, C0.z + 0.15)];
       var fans = shuffle(PEOPLE.filter(function(q){ return q !== ow && idleAtDesk(q) && !luisDeepWork(q); })).slice(0, 3);
       fans.forEach(function(q, k){
-        q.decideAt = t + 60;
-        goSpot(q, t + 2 + k * 2, spots[k], C0, rand(26, 34), "Checking out the new sample", null, function(q2, t2){
+        q.decideAt = t + 80;
+        goSpot(q, t + 2 + k * 2, spots[k], C0, rand(44, 50), "Checking out the new sample", null, function(q2, t2){
           sayLater(q2, choose(["Ooh, the finish looks great.", "It's heavier than I thought.", "Can we keep it here? lol", "Okay that's nice.", "I need one for my living room."]), t2 + 4 + k * 3.5, 2.6);
+          sayLater(q2, choose(["How much is this one?", "Does it come in black?", "When does it launch?", "Is that the new remote?"]), t2 + 17 + k * 3.2, 2.6);
+          sayLater(q2, choose(["Employee discount, right? lol", "My family would love this.", "Okay, I'm convinced.", "This one's going to sell."]), t2 + 30 + k * 3.4, 2.6);
         });
       });
     }
