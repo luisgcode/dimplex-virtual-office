@@ -7651,7 +7651,8 @@ function raceTick(t, dk){
     C = RACE.cur = { team:[A, B], t0:T0, ph:"on", end:0 };
     [A, B].forEach(function(q, i){
       var lane = (i ? 1 : -1) * RACE_LANE, dur = (aWins === (i === 0)) ? 5.6 : 6.4;
-      q.race = { t0:T0 + i * 0.6, t1:T0 + 4.5, t2:T0 + 9, dur:dur, t3:T0 + 9 + 6.4 + 4, t4:T0 + 9 + 6.4 + 4 + 6, start:new V3(lane, 0, RACE_Z0), fin:new V3(lane, 0, RACE_Z1) };
+      /* 3 Dec (Luis): at least a minute. Longer trash talk on the start line and a longer celebration at the finish */
+      q.race = { t0:T0 + i * 0.6, t1:T0 + 4.5, t2:T0 + 24, dur:dur, t3:T0 + 24 + 6.4 + 18, t4:T0 + 24 + 6.4 + 18 + 6, start:new V3(lane, 0, RACE_Z0), fin:new V3(lane, 0, RACE_Z1) };
       q.act = { n:"race", t0:t, dur:q.race.t4 - t + 0.5, target:null, plan:true };
       q.typeOn = false; q.decideAt = q.race.t4 + 5; NAPS[q.idx] = 0;
     });
@@ -7662,9 +7663,19 @@ function raceTick(t, dk){
     sayLater(A, choose(["Chair race! " + B.name + ", you in?", "It's 3 o'clock. Chair race, " + B.name + "?", "Okay " + B.name + ", rematch time. Chairs!"]), t + 0.3, 3);
     sayLater(B, choose(["You're on!", "Oh, it's on.", "Prepare to lose lol"]), t + 3.2, 2.4);
     var ref = PEOPLE.filter(function(q){ return q !== A && q !== B && !q.remote && !q.guest && q.state === "sit" && visAt(q, t); })[0] || A;
-    sayLater(ref, "Ready, set... GO!", T0 + 7, 2.4);
-    sayLater(win, choose(["Winner!", "Undefeated!", "Too easy lol"]), T0 + 9 + 6.4 + 0.5, 2.6);
-    sayLater(lose, choose(["Rematch tomorrow!", "My chair has a bad wheel lol", "I let you win."]), T0 + 9 + 6.4 + 3, 2.6);
+    sayLater(A, choose(["My chair is faster, just so you know.", "I oiled my wheels this morning.", "This chair was built for speed."]), T0 + 5.5, 2.8);
+    sayLater(B, choose(["Your chair squeaks lol", "Talk is cheap. Roll.", "I've been training all week."]), T0 + 9, 2.8);
+    sayLater(ref, choose(["Okay, rules: no pushing, no shortcuts.", "Clean race, people. No bumping.", "I'm the judge. My call is final."]), T0 + 12.4, 3);
+    sayLater(A, choose(["Can I get a running start?", "What does the winner get?", "Is there a prize?"]), T0 + 16, 2.6);
+    sayLater(ref, choose(["Bragging rights. That's it lol", "Winner picks the next lunch spot.", "Eternal glory."]), T0 + 18.6, 2.6);
+    sayLater(ref, "Ready, set... GO!", T0 + 22, 2.4);
+    var TF = T0 + 24 + 6.4;
+    sayLater(win, choose(["Winner!", "Undefeated!", "Too easy lol"]), TF + 0.5, 2.6);
+    sayLater(lose, choose(["Rematch tomorrow!", "My chair has a bad wheel lol", "I let you win."]), TF + 3, 2.6);
+    sayLater(ref, choose(["Photo finish! But " + win.name + " wins.", "And the winner is... " + win.name + "!", "Clear win for " + win.name + "."]), TF + 6, 2.8);
+    sayLater(lose, choose(["I want a replay.", "The floor was slippery on my side.", "Best of three tomorrow."]), TF + 9.4, 2.6);
+    sayLater(win, choose(["Champion of the office, thank you thank you.", "Same time tomorrow?", "I'll sign autographs later lol"]), TF + 12.8, 2.8);
+    sayLater(lose, choose(["Okay, back to the desks before someone sees us.", "Alright, roll back, champ.", "Fine. Back to work."]), TF + 16, 2.6);
     return;
   }
   if (t > C.end) { C.team.forEach(function(q){ q.race = null; }); RACE.cur = null; }
