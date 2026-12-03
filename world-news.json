@@ -2,57 +2,233 @@
   "date": "2026-12-03",
   "items": [
     {
-      "title": "‘Dune 3’ First Reactions: Denis Villeneuve Delivers ‘Show-Stopping Spectacle’; Timothée Chalamet and Zendaya are ‘Oscar-Worthy’ While Robert Pattinson ‘Steals the Show’",
-      "source": "variety.com",
-      "chats": [
-        [
-          "Did you see the first reactions to Dune Part Three are out?",
-          "Yes, critics are calling it a show stopping spectacle. I'm so in.",
-          "And apparently Robert Pattinson steals the show as the villain."
-        ]
-      ]
-    },
-    {
-      "title": "Robert Pattinson Says His ‘Dune 3’ Villain’s Voice Is ‘Lawrence of Arabia’ Mixed With ‘Mrs. Doubtfire’",
-      "source": "variety.com",
-      "chats": [
-        [
-          "Apparently Robert Pattinson based his Dune villain voice on Mrs. Doubtfire.",
-          "Mixed with Lawrence of Arabia? That's the wildest combo ever.",
-          "Plus his character has no eyebrows. I need to hear this."
-        ]
-      ]
-    },
-    {
       "title": "Spotify Wrapped 2026: Bad Bunny reigns but Drake, Bieber, The Weeknd chart globally",
       "source": "cbc.ca",
       "chats": [
         [
-          "Okay, did you check your Spotify Wrapped yet?",
-          "Not yet, but I saw Bad Bunny was top artist again.",
-          "A record fifth time! And Drake, Bieber and The Weeknd charted too. Go Canada."
+          "Did you see Spotify Wrapped dropped? Bad Bunny is top artist again.",
+          "That makes five times now, right? That is wild.",
+          "A record fifth time. The man basically owns everyone's headphones."
+        ],
+        [
+          "Apparently three of the most streamed artists on Spotify are Canadian.",
+          "Let me guess, Drake, Bieber and The Weeknd?",
+          "Yep, all three charting globally. Not bad for us up here."
+        ],
+        [
+          "Still thinking about my Wrapped. Would you post yours or keep it private?",
+          "I'd post it, even the embarrassing songs.",
+          "Same. If Bad Bunny can top it five times, I can share my weird picks."
         ]
       ]
     },
     {
-      "title": "'Slopaganda' chosen as Oxford's World of the Year 2026 - upi",
-      "source": "google.com",
+      "title": "'Audio twin' addition to Spotify's annual Wrapped year-in-review stirs excitement and unease",
+      "source": "cbc.ca",
       "chats": [
         [
-          "Did you hear Oxford picked slopaganda as word of the year?",
-          "Slopaganda? That sounds like something you'd feed a pig.",
-          "It means junky AI made propaganda online. Fitting name, honestly."
+          "Okay, did you hear Spotify Wrapped added an audio twin this year?",
+          "Like someone out there with the same taste as you?",
+          "Exactly. Some people love it and some find it a little unsettling."
+        ],
+        [
+          "Apparently the audio twin thing is stirring up mixed feelings.",
+          "I get it, it's fun but also kind of strange.",
+          "Excitement and unease at once, which is very on brand for the internet."
+        ],
+        [
+          "Would you want to meet your Spotify audio twin?",
+          "Maybe for coffee, if they like good music.",
+          "Imagine you both just sit there humming the same songs."
         ]
       ]
     },
     {
-      "title": "‘Pride and Prejudice’ Review: Netflix’s Jane Austen Adaptation Is a Delectable Holiday Treat",
+      "title": "HBO’s Harry Potter Reboot Unveils Its First Official Photos, But Not Everyone Is Impressed",
+      "source": "boredpanda.com",
+      "chats": [
+        [
+          "Did you see HBO dropped the first photos from the Harry Potter series?",
+          "I did! Big deal for anyone who grew up on the books.",
+          "And not everyone is impressed, so the comments are lively."
+        ],
+        [
+          "Apparently some fans are excited the show can include book details.",
+          "That's the best part, the movies had to skip so much.",
+          "Exactly, a series has way more room for the little stuff."
+        ],
+        [
+          "Are you watching the new Harry Potter show or sticking with the movies?",
+          "I'll give it a shot, nostalgia wins every time.",
+          "Same. I'll judge it from the couch with a blanket and tea."
+        ]
+      ]
+    },
+    {
+      "title": "‘The Morning Show’ Season 5: Apple Drops First Look at Jennifer Aniston and Reese Witherspoon in Final Episodes and Sets Spring Release Date",
       "source": "variety.com",
       "chats": [
         [
-          "Apparently Netflix has a new Pride and Prejudice out.",
-          "Another one? I still love the old Colin Firth version.",
-          "Variety called it a delectable holiday treat, so maybe a cozy watch."
+          "Did you hear The Morning Show final season comes March 31?",
+          "Already? I'm not ready for it to end.",
+          "Apple dropped a first look at Aniston and Witherspoon too."
+        ],
+        [
+          "Apparently The Morning Show starts with two episodes, then weekly.",
+          "Weekly drops, so no binging this time.",
+          "Finale lands May 26, so it's a whole spring thing."
+        ],
+        [
+          "Do you like weekly episodes or would you rather binge the whole season?",
+          "Weekly is nice, gives you something to look forward to.",
+          "Plus more time to chat about it here on Wednesdays."
+        ]
+      ]
+    },
+    {
+      "title": "Hans Zimmer on Scoring ‘Dune: Part Three,’ ‘Harry Potter’ and Why His Emotional Journey Is Just Getting Started",
+      "source": "variety.com",
+      "chats": [
+        [
+          "Did you see Hans Zimmer is scoring Dune Part Three and Harry Potter?",
+          "That man is everywhere. Love his music though.",
+          "He's on a world tour right now too, with fireworks and drones."
+        ],
+        [
+          "Apparently Hans Zimmer just played an outdoor show in Qatar.",
+          "Fireworks and a drone show? That sounds epic.",
+          "He was showing off the desert view on his laptop after the show."
+        ],
+        [
+          "Would you go see a Hans Zimmer concert?",
+          "Absolutely, movie music live must give you chills.",
+          "I'd just sit there pretending I'm in a desert epic."
+        ]
+      ]
+    },
+    {
+      "title": "Olivia Rodrigo on Internet Boundaries, Taking a Break, Wanting Her Music in the ‘Glee’ Reboot and More: ‘I Have a Few Inklings’ About the Next Album",
+      "source": "variety.com",
+      "chats": [
+        [
+          "Did you see Olivia Rodrigo is mid world tour right now?",
+          "Yeah, the Unraveled tour, totally sold out.",
+          "86 dates and she's playing to 20,000 fans a night."
+        ],
+        [
+          "Apparently Olivia Rodrigo wants her music in the Glee reboot.",
+          "Oh, that would actually be perfect for Glee.",
+          "She also says she has a few inklings about the next album."
+        ],
+        [
+          "How would you handle 86 tour dates?",
+          "I'd need a nap after every single show.",
+          "She did her interview in pajamas, so I think she agrees."
+        ]
+      ]
+    },
+    {
+      "title": "Ella Langley and Olivia Dean Dominate Variety’s Hitmakers’ Top 25 Songs of 2026",
+      "source": "variety.com",
+      "chats": [
+        [
+          "Did you see Variety's top songs of 2026 list?",
+          "Let me guess, Ella Langley and Olivia Dean everywhere?",
+          "Yep. Langley alone has four songs on the list."
+        ],
+        [
+          "Apparently two years ago Olivia Dean was still up and coming.",
+          "And now she has two songs in the top 10?",
+          "Superstar status. Women totally dominated this year."
+        ],
+        [
+          "Do you have a favourite song from this year?",
+          "Hard to pick, but something by Ella Langley for sure.",
+          "Good choice, four songs on one list is no fluke."
+        ]
+      ]
+    },
+    {
+      "title": "Marvel Unveils Ultra-Rare ‘Avengers: Doomsday’ Trading Cards Featuring Autographed Cards From Chris Evans, Florence Pugh and Pedro Pascal",
+      "source": "variety.com",
+      "chats": [
+        [
+          "Did you see Marvel has Avengers Doomsday trading cards coming?",
+          "Trading cards? Like the ones we had as kids?",
+          "Ultra rare ones, with autographs from Chris Evans and Pedro Pascal."
+        ],
+        [
+          "Apparently it's the first card ever of Robert Downey Jr as Doctor Doom.",
+          "Still can't get over him playing Doom.",
+          "Florence Pugh has autographed cards in there too."
+        ],
+        [
+          "Would you hunt for a rare signed Marvel card?",
+          "Only if I found one by luck in a pack.",
+          "Imagine pulling a Pedro Pascal autograph on a coffee break."
+        ]
+      ]
+    },
+    {
+      "title": "Netflix House In Las Vegas To Feature Willy Wonka Chocolate Factory Tour, ‘Squid Game’ Challenge",
+      "source": "deadline.com",
+      "chats": [
+        [
+          "Did you hear Netflix House is opening in Las Vegas?",
+          "Netflix has its own house now?",
+          "Third one, and you can tour Willy Wonka's chocolate factory."
+        ],
+        [
+          "Apparently Netflix House Vegas will have a Squid Game challenge.",
+          "A fun version, I hope.",
+          "It ties into a new animated Charlie vs. the Chocolate Factory."
+        ],
+        [
+          "Would you rather do the Wonka tour or the Squid Game challenge?",
+          "Wonka for sure, I'm there for the chocolate.",
+          "Same. Opening next summer, so maybe a road trip idea."
+        ]
+      ]
+    },
+    {
+      "title": "‘MobLand’ Adds Stanley Tucci As Series Regular, Confirms Season 3 Returning Cast",
+      "source": "deadline.com",
+      "chats": [
+        [
+          "Did you see Stanley Tucci joined MobLand season 3?",
+          "Oh, he's great in everything.",
+          "He's going up against Tom Hardy and Pierce Brosnan."
+        ],
+        [
+          "Apparently Tucci is playing a new opponent for the Harrigans.",
+          "That's going to be a fun showdown.",
+          "And the main cast is confirmed returning for season 3."
+        ],
+        [
+          "Would you watch a show just because Stanley Tucci is in it?",
+          "Honestly yes, the Devil Wears Prada guy can do no wrong.",
+          "Big Night fans unite. Paramount+ just got my attention."
+        ]
+      ]
+    },
+    {
+      "title": "Haida Nation aunty from B.C. wins Season 9 of MasterChef Canada",
+      "source": "cbc.ca",
+      "chats": [
+        [
+          "Did you hear who won MasterChef Canada season 9?",
+          "No, who took it?",
+          "A Haida Nation aunty from B.C., mom of 13 with big aunty energy."
+        ],
+        [
+          "Apparently the MasterChef Canada winner gets $100,000.",
+          "Plus the title of top home cook, nice.",
+          "Cooking for 13 kids is great training, I'd say."
+        ],
+        [
+          "Could you ever do a show like MasterChef Canada?",
+          "Not with those judges watching me plate things.",
+          "I'd bring big aunty energy and hope for the best."
         ]
       ]
     },
@@ -62,30 +238,18 @@
       "chats": [
         [
           "Did you catch Snoop Dogg's Christmas special on NBC?",
-          "Snoop doing Christmas? I'm here for it.",
-          "Gwen Stefani and Jamie Foxx showed up too. Quite the lineup."
-        ]
-      ]
-    },
-    {
-      "title": "Kelly Clarkson, Ejae Ring In NBC’s All-Star Rockefeller Center Special",
-      "source": "billboard.com",
-      "chats": [
+          "Snoop doing Christmas? That's a mood.",
+          "It's called Christmas Music Snoop, with Gwen Stefani and Jamie Foxx."
+        ],
         [
-          "Kelly Clarkson hosted the Rockefeller Center tree special.",
-          "Love her. Her Christmas songs are always a vibe.",
-          "Alanis Morissette and Brad Paisley were there too. Very festive."
-        ]
-      ]
-    },
-    {
-      "title": "Haida Nation aunty from B.C. wins Season 9 of MasterChef Canada",
-      "source": "cbc.ca",
-      "chats": [
+          "Apparently Kristin Chenoweth was on the Snoop Christmas special too.",
+          "That's quite a lineup mix.",
+          "Nicole Scherzinger and October London were in it as well."
+        ],
         [
-          "Did you hear who won MasterChef Canada this season?",
-          "No, who took it?",
-          "A Haida Nation mom of 13 with big aunty energy. She won $100,000!"
+          "Would you put Snoop on the office holiday playlist?",
+          "Why not, it's festive and laid back.",
+          "Perfect for sitting by a fireplace, honestly."
         ]
       ]
     },
@@ -94,9 +258,82 @@
       "source": "eonline.com",
       "chats": [
         [
-          "Elle Fanning just got engaged to Gus Wenner.",
-          "Oh that's lovely, how long were they together?",
-          "About three years. Very sweet news to start the day."
+          "Did you see Elle Fanning got engaged?",
+          "Oh nice, to who?",
+          "Gus Wenner, after three years of dating."
+        ],
+        [
+          "Apparently Elle Fanning and Gus Wenner have been together three years.",
+          "That's a sweet timeline for an engagement.",
+          "Holiday season engagements always feel extra cozy."
+        ],
+        [
+          "Do you think celebrity weddings are fun to follow?",
+          "Totally, I love seeing the dresses.",
+          "Elle Fanning's style is great, it'll be gorgeous."
+        ]
+      ]
+    },
+    {
+      "title": "Zendaya Reveals What She’s Most Grateful for After a Milestone Year",
+      "source": "eonline.com",
+      "chats": [
+        [
+          "Did you see Zendaya talking about what she's grateful for?",
+          "After the year she had? Must be a lot.",
+          "She called 2026 a milestone year."
+        ],
+        [
+          "Apparently Zendaya has been reflecting on her big 2026.",
+          "The Euphoria star always seems so grounded.",
+          "Feeling euphoric, as the headline put it."
+        ],
+        [
+          "What's one thing you're grateful for this year?",
+          "Honestly, good coffee and a warm office.",
+          "Same. Simple wins count too."
+        ]
+      ]
+    },
+    {
+      "title": "In Rare Interview, Britney Spears Calls Her 45th Birthday ‘Forever’ Zine a ‘Trip Down Memory Lane’",
+      "source": "billboard.com",
+      "chats": [
+        [
+          "Did you hear Britney Spears made a zine for her 45th birthday?",
+          "A zine? That's so retro.",
+          "It's called Forever, full of throwback pics."
+        ],
+        [
+          "Apparently Britney says her old photos are from before social media.",
+          "When people told a story with outfits instead.",
+          "She called it a trip down memory lane."
+        ],
+        [
+          "Would you make a zine of your old photos?",
+          "Maybe, if I can find the ones that aren't blurry.",
+          "Bring back the disposable camera era, I say."
+        ]
+      ]
+    },
+    {
+      "title": "Does Taylor Swift Plan to Tour Again in 2028? She Says...",
+      "source": "eonline.com",
+      "chats": [
+        [
+          "Okay, did you hear Taylor Swift is asked about touring in 2028?",
+          "Please tell me she's going back out.",
+          "She says she isn't in her touring era just yet."
+        ],
+        [
+          "Apparently there were rumors about another Taylor Swift tour.",
+          "The fans never stop hoping.",
+          "She's taking her time, which seems fair after the last one."
+        ],
+        [
+          "If Taylor toured again, would you try for tickets?",
+          "Only if I could survive the online queue.",
+          "I'd set ten alarms and bring snacks."
         ]
       ]
     },
@@ -105,86 +342,19 @@
       "source": "eonline.com",
       "chats": [
         [
-          "Ashley Tisdale's daughter just made her acting debut on Phineas and Ferb.",
+          "Did you see Ashley Tisdale's daughter is on Phineas and Ferb?",
           "No way, how old is she?",
-          "Only five! Following right in mom's footsteps."
-        ]
-      ]
-    },
-    {
-      "title": "Stanley Tucci Eyeing Role in ‘MobLand’ Season 3",
-      "source": "variety.com",
-      "chats": [
+          "Just five, and it's her acting debut."
+        ],
         [
-          "Apparently Stanley Tucci is joining MobLand for season three.",
-          "With Tom Hardy and Helen Mirren? That cast is stacked.",
-          "And word is he'll be playing a villain. Love a dapper bad guy."
-        ]
-      ]
-    },
-    {
-      "title": "‘Ted Lasso’ Star Phil Dunster to Play Bolingbroke Opposite Elizabeth Debicki in Royal Shakespeare Company’s ‘Richard II’",
-      "source": "variety.com",
-      "chats": [
+          "Apparently Ashley Tisdale can't believe her daughter did it.",
+          "That's adorable, Ashley voiced on that show too.",
+          "Keeping it in the family, very sweet."
+        ],
         [
-          "Jamie Tartt from Ted Lasso is doing Shakespeare now.",
-          "Phil Dunster? That's a fun switch.",
-          "He's in Richard II with Elizabeth Debicki from The Crown."
-        ]
-      ]
-    },
-    {
-      "title": "Mira Sorvino Says ‘Romy and Michele’ Sequel Asks the Question, ‘Do I Have Any Value if I’m Not in a Relationship?’",
-      "source": "variety.com",
-      "chats": [
-        [
-          "Did you hear there's a Romy and Michele sequel coming?",
-          "I loved that movie! Totally a 90s classic.",
-          "Mira Sorvino says it explores who you are outside a relationship."
-        ]
-      ]
-    },
-    {
-      "title": "Yo, Adrian! 'Rocky' turns 50 and his blue-collar symbol of spirit has never been greater in Philly - Bedford Gazette",
-      "source": "google.com",
-      "chats": [
-        [
-          "Rocky turns 50 this year, can you believe it?",
-          "Wow. Those steps in Philly are still famous.",
-          "Apparently he's a bigger blue collar symbol there than ever."
-        ]
-      ]
-    },
-    {
-      "title": "She won Drag Race and she's headed to Heated Rivalry — but first, Priyanka's releasing a documentary",
-      "source": "cbc.ca",
-      "chats": [
-        [
-          "Priyanka from Drag Race has a new doc on CBC Gem.",
-          "Oh nice, she's from Canada right?",
-          "Yep, and next she's headed to Heated Rivalry. Busy year."
-        ]
-      ]
-    },
-    {
-      "title": "Shreya Ghoshal Sings Mere Dholna With Air India Crew Member Mid-Flight, Video Goes Viral - NDTV",
-      "source": "google.com",
-      "chats": [
-        [
-          "Shreya Ghoshal sang with a flight attendant mid flight!",
-          "That's adorable. Free concert at 30,000 feet.",
-          "The video went viral. Best in flight entertainment ever."
-        ]
-      ]
-    },
-    {
-      "title": "Alec Baldwin Crashes Inde Navarrette s Interview in Must-See Moment",
-      "source": "eonline.com",
-      "chats": [
-        [
-          "Alec Baldwin crashed Inde Navarrette's interview.",
-          "Was it awkward or cute?",
-          "Apparently super sweet. People are loving the moment."
+          "Would you let your kid start acting at five?",
+          "For a cartoon voice? Sounds fun actually.",
+          "No makeup, no early calls, just a mic."
         ]
       ]
     },
@@ -193,86 +363,82 @@
       "source": "eonline.com",
       "chats": [
         [
-          "Julia Roberts shared some advice her son Henry gave her.",
-          "Aw, kids can be so wise sometimes.",
-          "Apparently it was a really sweet moment for her."
-        ]
-      ]
-    },
-    {
-      "title": "Prince William Shows Off Salt-and-Pepper Facial Hair at Windsor Castle",
-      "source": "eonline.com",
-      "chats": [
+          "Did you see Julia Roberts shared advice her son Henry gave her?",
+          "Aw, kids can be so wise.",
+          "She basically said she's just a mom listening to her son."
+        ],
         [
-          "Prince William is rocking salt and pepper facial hair now.",
-          "Silver fox era! Did it suit him?",
-          "He showed it off at Windsor Castle. Very distinguished."
-        ]
-      ]
-    },
-    {
-      "title": "Backstreet Boys Expand Residency at The O2 Arena’s 20th Anniversary Celebrations: See Full Lineup",
-      "source": "billboard.com",
-      "chats": [
+          "Apparently Julia Roberts loves telling stories about her kids.",
+          "She seems like such a down to earth mom.",
+          "The headline even riffed on her Notting Hill line."
+        ],
         [
-          "Backstreet Boys are expanding their residency at The O2.",
-          "Backstreet's back, again!",
-          "It's part of The O2's 20th anniversary celebrations next year."
+          "What's the best advice a kid ever gave you?",
+          "Probably to stop worrying and have a snack.",
+          "Honestly solid life advice."
         ]
       ]
     },
     {
-      "title": "Calvin Harris and Dua Lipa’s ‘One Kiss’ Passes 1 Billion Views on YouTube",
-      "source": "billboard.com",
-      "chats": [
-        [
-          "One Kiss by Calvin Harris and Dua Lipa just hit a billion YouTube views.",
-          "That song never gets old.",
-          "A billion! Instant summer vibes even in December."
-        ]
-      ]
-    },
-    {
-      "title": "623 miles, zero charging stops — Lucid’s luxury electric SUV sets a new world record - Electrek",
+      "title": "‘Grinch’ Child Star, 33, Goes Viral for Dressing Up as Iconic Character - The Daily Beast",
       "source": "google.com",
       "chats": [
         [
-          "Did you hear an electric SUV went 623 miles on one charge?",
-          "No way, without stopping to charge at all?",
-          "The Lucid Gravity did it across France. Guinness record, too."
+          "Did you see the Grinch child star dressed up as the Grinch?",
+          "Wait, the little Cindy Lou Who?",
+          "Yep, now 33 and going viral in the costume."
+        ],
+        [
+          "Apparently the Grinch kid flipped roles for the costume.",
+          "That's a fun twist on the holidays.",
+          "People loved it, it went totally viral."
+        ],
+        [
+          "Would you rather be the Grinch or Cindy Lou Who for a party?",
+          "The Grinch, the costume is way funnier.",
+          "Green face paint all December, sounds like commitment."
         ]
       ]
     },
     {
-      "title": "World’s largest marching band features 13,919 musicians - Egyptian Gazette",
+      "title": "Yo, Adrian! 'Rocky' turns 50 and his blue-collar symbol of spirit has never been greater in Philly - Bedford Gazette",
       "source": "google.com",
       "chats": [
         [
-          "Venezuela just set a record for the world's largest marching band.",
-          "How many people are we talking?",
-          "13,919 musicians! Imagine the noise."
+          "Did you know Rocky just turned 50?",
+          "Fifty years? I need to sit down.",
+          "Philly is celebrating him as a blue collar symbol."
+        ],
+        [
+          "Apparently Rocky's spirit has never been bigger in Philadelphia.",
+          "Those museum steps must be packed.",
+          "Yo, Adrian is still the line everyone shouts."
+        ],
+        [
+          "Would you run the Rocky steps if you visited Philly?",
+          "Of course, arms up at the top.",
+          "I'd need a hot drink and a nap after."
         ]
       ]
     },
     {
-      "title": "Gurugram man juggles golf ball between two clubs for 8 km, sets Guinness World Record - India Today",
-      "source": "google.com",
+      "title": "Slopaganda is Oxford's 2026 word of the year",
+      "source": "cbc.ca",
       "chats": [
         [
-          "A guy juggled a golf ball on two clubs for 8 km.",
-          "Eight km? I can't juggle for eight seconds.",
-          "He got a Guinness World Record for it. Seriously impressive."
-        ]
-      ]
-    },
-    {
-      "title": "Cat stows away in Amazon return package for 600-mile adventure - upi",
-      "source": "google.com",
-      "chats": [
+          "Did you hear Oxford's word of the year?",
+          "No, what is it this time?",
+          "Slopaganda. Low quality AI content spread online."
+        ],
         [
-          "A cat stowed away in an Amazon return box!",
-          "Oh no, where did it end up?",
-          "It went on a 600 mile adventure. Talk about express shipping."
+          "Apparently slopaganda means junk made by AI on social media.",
+          "That's a pretty perfect name for it.",
+          "Oxford University Press picked it for 2026."
+        ],
+        [
+          "Do you think slopaganda will catch on as a word?",
+          "It's so fun to say, it might.",
+          "I'm using it next time I scroll something silly."
         ]
       ]
     },
@@ -281,20 +447,103 @@
       "source": "google.com",
       "chats": [
         [
-          "Did you see that AI avatar Emma glitch out?",
-          "What happened to it?",
-          "Someone asked it to say the letter A 100 times and it melted down."
+          "Did you see the AI avatar Emma that glitched on camera?",
+          "No, what happened?",
+          "Someone asked her to say the letter A 100 times and she melted down."
+        ],
+        [
+          "Apparently the Emma avatar is super realistic, which made it creepier.",
+          "Uncanny valley stuff, yikes.",
+          "People called the meltdown creepy and it went viral."
+        ],
+        [
+          "Would you trust an AI avatar to answer your calls?",
+          "Not after seeing that clip.",
+          "I'll stick with real people saying hi on the phone."
         ]
       ]
     },
     {
-      "title": "Hungover dad goes viral after accidentally appearing in Gal Gadot film at McDonald’s - Discover SWNS",
+      "title": "The Lucid Gravity Just Went Over 600 Miles On One Charge. (By Driving Very Slowly) - InsideEVs",
       "source": "google.com",
       "chats": [
         [
-          "A dad accidentally ended up in a Gal Gadot movie at McDonald's.",
-          "Wait, just by grabbing food?",
-          "Yep, and he was hungover. Now he's gone viral."
+          "Did you see the Lucid Gravity SUV set a Guinness range record?",
+          "An electric SUV? How far?",
+          "623 miles across France on one charge."
+        ],
+        [
+          "Apparently the Lucid record drive took 27 hours.",
+          "Because they drove really slowly, right?",
+          "Yep, slow and steady, zero charging stops."
+        ],
+        [
+          "Would you sit in a car 27 hours just for a record?",
+          "Only with good snacks and podcasts.",
+          "And a heated seat, obviously."
+        ]
+      ]
+    },
+    {
+      "title": "World's largest marching band features 13,919 musicians - upi",
+      "source": "google.com",
+      "chats": [
+        [
+          "Did you hear Venezuela set a record for the largest marching band?",
+          "How many people are we talking?",
+          "13,919 musicians. Guinness World Record."
+        ],
+        [
+          "Apparently that marching band beat the old record by a mile.",
+          "Imagine trying to keep them in step.",
+          "Nearly fourteen thousand people, one huge parade."
+        ],
+        [
+          "Would you join a band that big?",
+          "Sure, I'd hide in the back with a triangle.",
+          "Honestly with that many, nobody would hear a wrong note."
+        ]
+      ]
+    },
+    {
+      "title": "Gurugram man juggles golf ball between two clubs for 8 km, sets Guinness World Record - India Today",
+      "source": "google.com",
+      "chats": [
+        [
+          "Did you see the guy who juggled a golf ball for 8 km?",
+          "Juggled how?",
+          "Between two golf clubs while walking. Guinness record."
+        ],
+        [
+          "Apparently the golf ball juggler is from Gurugram, India.",
+          "I can't even bounce a ball five times.",
+          "He went the full 8 km without dropping it."
+        ],
+        [
+          "What weird record would you try to set?",
+          "Longest time sipping one coffee.",
+          "I think we'd both crush that one."
+        ]
+      ]
+    },
+    {
+      "title": "Cat stows away in Amazon return package for 600-mile adventure - upi",
+      "source": "google.com",
+      "chats": [
+        [
+          "Did you hear about the cat in the Amazon return package?",
+          "No! Was it okay?",
+          "It stowed away for a 600 mile adventure."
+        ],
+        [
+          "Apparently the cat went 600 miles in a return box.",
+          "Cats really will climb into any box.",
+          "That's one well travelled kitty."
+        ],
+        [
+          "Would you check every box before mailing now?",
+          "After this story, absolutely.",
+          "Box check, then tape. New rule."
         ]
       ]
     },
@@ -303,31 +552,19 @@
       "source": "google.com",
       "chats": [
         [
-          "A sea lion wandered into a California fire station.",
-          "Ha, was it reporting for duty?",
-          "Just stopping by for a visit, apparently. Cutest recruit ever."
-        ]
-      ]
-    },
-    {
-      "title": "Loose zebra caught on camera in Oklahoma City - Egyptian Gazette",
-      "source": "google.com",
-      "chats": [
+          "Did you see a sea lion wandered into a California fire station?",
+          "A sea lion? Visiting firefighters?",
+          "Just showed up for a visit, apparently."
+        ],
         [
-          "Someone filmed a loose zebra in Oklahoma City.",
-          "A zebra? Just strolling around town?",
-          "Caught right on camera. Not your usual traffic stripes."
-        ]
-      ]
-    },
-    {
-      "title": "Watch: IIT Bombay Student's Hostel Room Tour Goes Viral Over Stunning Lake View - NDTV",
-      "source": "google.com",
-      "chats": [
+          "Apparently the sea lion was just roaming around near the station.",
+          "Maybe it wanted a tour.",
+          "Firefighters get the best visitors."
+        ],
         [
-          "A student's hostel room tour went viral for its lake view.",
-          "Dorm with a view? Mine faced a parking lot.",
-          "It overlooks Powai Lake at IIT Bombay. Gorgeous."
+          "What would you do if a sea lion walked into our office?",
+          "Offer it a spot by the fireplace display.",
+          "It'd be the coziest sea lion in Ontario."
         ]
       ]
     },
@@ -336,20 +573,82 @@
       "source": "google.com",
       "chats": [
         [
-          "A Ford dealership is going viral with costumed chaos videos.",
-          "Car ads in costumes? I'd watch that.",
-          "Middleton Ford in Wisconsin. Way more fun than a regular ad."
+          "Did you see Middleton Ford's viral costume videos?",
+          "A car dealership? Going viral?",
+          "Yep, videos full of costumed chaos."
+        ],
+        [
+          "Apparently people love Middleton Ford's goofy costume ads.",
+          "Way more fun than normal car ads.",
+          "Chaos sells, I guess."
+        ],
+        [
+          "Would you dress up in a costume for a company video?",
+          "Only if it was a fireplace costume.",
+          "A walking fireplace, that would go viral for sure."
         ]
       ]
     },
     {
-      "title": "Bath & Body Works’ 15th Annual Candle Day Is Back With New TikTok-Inspired Scents at the Year’s Lowest Prices",
-      "source": "billboard.com",
+      "title": "44 Festive Photos Shared On Threads That Will Get You Into The Christmas Spirit",
+      "source": "boredpanda.com",
       "chats": [
         [
-          "Bath and Body Works Candle Day starts December 3.",
-          "Oh, I always stock up on those 3 wick candles.",
-          "They've got new TikTok inspired scents this year too."
+          "Did you see those festive photos going around on Threads?",
+          "The Christmas ones? So cozy.",
+          "String lights, candles in windows, paper stars."
+        ],
+        [
+          "Apparently the post says ordinary places look magical this time of year.",
+          "It's true, the lights change everything.",
+          "Pine and cinnamon in the cold air, yes please."
+        ],
+        [
+          "What's your favourite holiday decoration?",
+          "Honestly a crackling fireplace beats everything.",
+          "Can't argue with that, we're in the right business."
+        ]
+      ]
+    },
+    {
+      "title": "Bath & Body Works Candle Day Is Coming Soon: $9.95 3-Wick Candles Deal",
+      "source": "eonline.com",
+      "chats": [
+        [
+          "Did you hear Bath and Body Works Candle Day is coming?",
+          "The big 3 wick sale?",
+          "Yep, $9.95 for the 3 wick candles."
+        ],
+        [
+          "Apparently Candle Day is the best candle sale of the year.",
+          "I always end up buying way too many.",
+          "Stock up season is officially here."
+        ],
+        [
+          "What candle scent would you grab first?",
+          "Something like pine or fireside.",
+          "Fireside, naturally. Very on brand."
+        ]
+      ]
+    },
+    {
+      "title": "JoJo Siwa s Next Career Move Revealed",
+      "source": "eonline.com",
+      "chats": [
+        [
+          "Did you see JoJo Siwa is back with Dance Moms?",
+          "Really? After all this time?",
+          "A decade later, in the New Era season 3 trailer."
+        ],
+        [
+          "Apparently JoJo Siwa says welcome to California in the trailer.",
+          "Ha, she got her start there as a kid.",
+          "The spin off debuts on Thursday."
+        ],
+        [
+          "Would you ever go back to your first job for fun?",
+          "Maybe for a day, just for the memories.",
+          "Like a reunion episode, minus the cameras."
         ]
       ]
     }
