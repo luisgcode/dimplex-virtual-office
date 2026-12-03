@@ -10357,7 +10357,7 @@ var PETS = {
 function goatCard(){
   var L = goatLeader(), who = L ? (BY[L.id] ? BY[L.id].name : L.id) + ", " + L.n + " points" : "Nobody yet";
   PETS.goat = { tag:"The prize", no:"", img:"img/goat-trophy.jpg", name:"The GOAT Trophy", role:"1st place in the missions tournament takes it home", wide:true, tall:true,
-    rows:[["First place now", who], ["When", "Thursday, December 17 at 11 am, together at the office"]] };
+    rows:[["First place now", who], ["When", "Thursday, December 17 at 10 am, together at the office"]] };
   petCard(true, "goat");
 }
 function petCard(on, id){
@@ -10442,10 +10442,12 @@ function chalOpenNext(){
 }
 /* a normal mission that already has a photo waiting no longer blocks: the next one opens right away */
 function chalNeedNext(){ return CH.st.opens.every(function(o){ return chalPending(o.id); }); }
-function chalScores(){
+function chalScores(raw){
   var sc = {}; chalPlayers().forEach(function(q){ sc[q.id] = 0; });
   /* everyone in the photo gets the points, not only the one who sent it */
   CH.st.done.forEach(function(d){ (d.team || [d.who]).forEach(function(id){ sc[id] = (sc[id] || 0) + d.pts; }); });
+  /* after the reveal (Dec 17, 10 am) the award points are part of the table; raw = missions only, for the reveal itself */
+  if (!raw && typeof AW_LIVE !== "undefined" && AW_LIVE && AW.final && awRevealed()) { var ad = awAwardPoints(AW.ballots); Object.keys(ad).forEach(function(id){ sc[id] = (sc[id] || 0) + ad[id]; }); }
   return chalPlayers().map(function(q){ return { p:q, n:sc[q.id] || 0 }; }).sort(function(a, b){ return b.n - a.n || a.p.name.localeCompare(b.p.name); });
 }
 /* each person's last move on the table: approvals are replayed in order, and the arrow keeps the last time that person's place changed.
@@ -10579,7 +10581,7 @@ function chalRender(){
     /* voting closed: the final table is the end of the awards reveal, so it stays hidden until you watch it */
     var hb = el("div", "ms"); hb.appendChild(el("span", "ms-label", "Awards 2026"));
     hb.appendChild(el("p", "ms-title", "The final table is hidden"));
-    if (!awRevealed()) hb.appendChild(el("p", "ms-meta", "The tournament is over. The winners and the final table are revealed together at the office on Thursday, December 17 at 11 am."));
+    if (!awRevealed()) hb.appendChild(el("p", "ms-meta", "The tournament is over. The winners and the final table are revealed together at the office on Thursday, December 17 at 10 am."));
     else {
       hb.appendChild(el("p", "ms-meta", "The awards are in. Watch the results to see who won and the final table."));
       var wb0 = el("button", "go", "Watch the results"); wb0.type = "button"; wb0.addEventListener("click", function(){ chalShow(false); wrapShow(); }); hb.appendChild(wb0);
@@ -10618,7 +10620,7 @@ function chalRender(){
   /* one rules card: the countdown on top, then the 3 rules, all in the same style so nothing competes */
   var left = chalDaysLeft(), rc = el("div", "rules"), rt = el("div", "r-top");
   rt.appendChild(el("b", "", left > 1 ? left + " days left" : left === 1 ? "Last day!" : "The tournament is over"));
-  rt.appendChild(el("span", "", left ? "Last day to send photos: Dec 16, 2026, until midnight. Winners revealed together at the office on Thursday, Dec 17 at 11 am. Most points wins." : "No more photos. Winners revealed together at the office on Thursday, Dec 17 at 11 am."));
+  rt.appendChild(el("span", "", left ? "Last day to send photos: Dec 16, 2026, until midnight. Winners revealed together at the office on Thursday, Dec 17 at 10 am. Most points wins." : "No more photos. Winners revealed together at the office on Thursday, Dec 17 at 10 am."));
   rc.appendChild(rt);
   var ru = el("ul");
   function rule(h, t){ var li = el("li"); li.appendChild(el("b", "", h)); li.appendChild(document.createTextNode(" " + t)); ru.appendChild(li); }
@@ -11118,16 +11120,34 @@ var AW = {
   ppts:5, pstep:0,
   pts:3, KEY:"awards_test_v1", tab:"vote", voter:null, step:0, filter:"all", hit:null
 };
-/* one award only, for the whole tournament: voting is open from Dec 13 to Dec 16 at midnight, 2026, on every photo since the
+/* one award only, for the whole tournament: voting is open from Dec 3 (was Dec 13) to Dec 16 at midnight, 2026, on every photo since the
    start. Before Dec 13 everyone can open the board, read how it works and look at the gallery, but not vote.
    Voting can be tried early only on a local copy or with ?awtest=1 */
-var AW_OPEN = new Date(2026, 11, 13, 0, 0, 0).getTime(), AW_CLOSE = new Date(2026, 11, 17, 0, 0, 0).getTime();
-/* the reveal: Thursday Dec 17 at 11 am, watched together at the office */
-var AW_REVEAL = new Date(2026, 11, 17, 11, 0, 0).getTime();
+var AW_OPEN = new Date(2026, 11, 3, 0, 0, 0).getTime(), AW_CLOSE = new Date(2026, 11, 17, 0, 0, 0).getTime();
+/* the reveal: Thursday Dec 17 at 10 am (moved from 11 on 3 Dec), watched together at the office */
+var AW_REVEAL = new Date(2026, 11, 17, 10, 0, 0).getTime();
 /* test mode only on a local copy (never on the public site): try voting, and ?awclosed=1 for the simulated results */
 var AW_TEST = !/[?&]awtest=0/.test(location.search || "") && /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
-/* the votes are not in the database yet: until they are, nobody can vote on the public site, even after Dec 13 */
-var AW_DB_READY = false;
+/* votes live in Supabase since 3 Dec (voting opened early, Luis): false would block voting on the public site */
+var AW_DB_READY = true;
+/* live votes (3 Dec, Luis): saved in Supabase (award_votes, nobody can read it). award_ballots() says who voted in which
+   category, and the choice only from Dec 17 at 10 am Toronto. Your own picks are remembered in this browser to show them */
+var AW_LIVE = AW_DB_READY && !AW_TEST && !!SB;
+AW.ballots = {}; AW.final = false;
+function awMineLoad(){ try { return JSON.parse(localStorage.getItem("awards_mine_2026")) || {}; } catch (e) { return {}; } }
+function awMineSave(m){ try { localStorage.setItem("awards_mine_2026", JSON.stringify(m)); } catch (e) {} }
+function awFetch(){
+  if (!AW_LIVE) return Promise.resolve();
+  return SB.rpc("award_ballots").then(function(r){
+    if (r.error || !r.data) return;
+    var b = {}, fin = false;
+    r.data.forEach(function(x){ (b[x.voter] = b[x.voter] || {})[x.cat] = x.choice || true; if (x.choice) fin = true; });
+    AW.ballots = b; AW.final = fin;
+    if (!awEl.hidden && !awBody.querySelector(".aw-light")) { var k = awBody.scrollTop; awRender(); awBody.scrollTop = k; }
+    if (typeof awBoardDraw === "function") awBoardDraw();
+  });
+}
+setTimeout(awFetch, 3000);
 function awPeriod(){ return { start:0, end:AW_CLOSE, key:"2026" }; }
 function awState(){ if (typeof AW_SIM !== "undefined" && AW_SIM) return "closed"; var n = Date.now(); return n < AW_OPEN ? "soon" : n > AW_CLOSE ? "closed" : "open"; }
 function awClose(){ return "December 16 at midnight"; }
@@ -11135,8 +11155,8 @@ function awClose(){ return "December 16 at midnight"; }
 function awSchedule(){
   var tb = el("ol", "aw-sched"), now = Date.now();
   [["Until Wed, Dec 16", "Last day to send mission photos and play the games (until midnight).", CHAL_END + 86400000 + 5 * 3600000],
-   ["Sun, Dec 13 to Wed, Dec 16", "Vote for the best photos and the best players. Votes are private.", AW_CLOSE],
-   ["Thu, Dec 17 at 11 am", "We watch the results together at the office: the awards, the champion and the final table.", AW_REVEAL + 3 * 3600000]
+   ["Now to Wed, Dec 16", "Vote for the best photos and the best players. Votes are secret, nobody sees them until the reveal.", AW_CLOSE],
+   ["Thu, Dec 17 at 10 am", "We watch the results together at the office: the awards, the champion and the final table.", AW_REVEAL + 3 * 3600000]
   ].forEach(function(r, k){
     var li = el("li", now > r[2] ? "past" : ""); li.appendChild(el("b", "", r[0])); li.appendChild(el("span", "", r[1])); tb.appendChild(li);
   });
@@ -11158,7 +11178,7 @@ function awNomView(c){
   var box = el("div", "ms"), list = awNoms(c) || [];
   box.appendChild(el("span", "ms-label", "Nominees so far"));
   box.appendChild(el("p", "ms-title", c.name + " · " + list.length + " nominees"));
-  box.appendChild(el("p", "ms-meta", c.hint + " These are the nominees so far: more are added until December 16. Voting opens on December 13."));
+  box.appendChild(el("p", "ms-meta", c.hint + " These are the nominees so far: more are added until December 16. Voting is open until December 16."));
   awBody.appendChild(box);
   var g = el("div", "aw-grid");
   list.forEach(function(x){ var b = awThumb(x, x.cap); b.addEventListener("click", function(){ awLight(x, true); }); g.appendChild(b); });
@@ -11168,8 +11188,27 @@ function awRevealed(){ return (typeof AW_SIM !== "undefined" && AW_SIM) || Date.
 function awCanVote(){ return (AW_DB_READY && awState() === "open") || (AW_TEST && awState() !== "closed"); }
 function awLoad(){ try { return JSON.parse(localStorage.getItem(AW.KEY)) || {}; } catch (e) { return {}; } }
 function awSave(db){ try { localStorage.setItem(AW.KEY, JSON.stringify(db)); } catch (e) {} }
-function awVotes(){ if (typeof AW_SIM !== "undefined" && AW_SIM) return awSimVotes(); return awLoad()[awPeriod().key] || {}; }
+function awVotes(){
+  if (typeof AW_SIM !== "undefined" && AW_SIM) return awSimVotes();
+  if (!AW_LIVE) return awLoad()[awPeriod().key] || {};
+  if (AW.final) return AW.ballots;
+  /* before the reveal: who voted (true), plus my own picks from this browser so I can see them */
+  var v = {}, mine = awMineLoad();
+  Object.keys(AW.ballots).forEach(function(w){ v[w] = Object.assign({}, AW.ballots[w]); });
+  if (AW.voter && mine[AW.voter]) { v[AW.voter] = v[AW.voter] || {}; Object.keys(mine[AW.voter]).forEach(function(c){ if (v[AW.voter][c]) v[AW.voter][c] = mine[AW.voter][c]; }); }
+  return v;
+}
 function awSetVote(cat, img){
+  if (AW_LIVE) {
+    var mine = awMineLoad(), me = AW.voter; mine[me] = mine[me] || {};
+    var b = AW.ballots[me] = AW.ballots[me] || {};
+    if (img) { mine[me][cat] = img; b[cat] = true; } else { delete mine[me][cat]; delete b[cat]; }
+    awMineSave(mine); awBoardDraw();
+    SB.rpc("cast_vote", { p_voter:me, p_cat:cat, p_choice:img || null }).then(function(r){
+      if (r.error) { awBody.insertBefore(el("p", "warn", "Your vote was not saved (" + (r.error.message || "error") + "). Try again."), awBody.firstChild); awFetch(); }
+    });
+    return;
+  }
   var db = awLoad(), k = awPeriod().key; db[k] = db[k] || {}; db[k][AW.voter] = db[k][AW.voter] || {};
   if (img) db[k][AW.voter][cat] = img; else delete db[k][AW.voter][cat];
   awSave(db); awBoardDraw();
@@ -11198,7 +11237,7 @@ function awShow(on){
   document.getElementById("awTest").hidden = !AW_TEST;
   if (chalEl && !chalEl.hidden) chalShow(false);
   if (mraceEl && !mraceEl.hidden) mraceShow(false);
-  AW.step = 0; AW.pstep = 0; AW.voter = null; AW.tab = "vote"; AW.nomView = null; awRender(); document.getElementById("awClose").focus();
+  AW.step = 0; AW.pstep = 0; AW.voter = null; AW.tab = "vote"; AW.nomView = null; awRender(); document.getElementById("awClose").focus(); awFetch();
   if (CH.live && typeof chalSync === "function") { try { chalSync(true); } catch (e) {} }
   /* the photos come in from the database a moment later: redraw once they are there, without losing the place */
   clearTimeout(AW.redo); AW.redo = setTimeout(function(){ if (!awEl.hidden && !awBody.querySelector(".aw-light")) { var k = awBody.scrollTop; awRender(); awBody.scrollTop = k; } }, 1800);
@@ -11298,7 +11337,7 @@ function awPlayers(){
     var box = el("div", "ms");
     box.appendChild(el("span", "ms-label", "Player Awards 2026"));
     box.appendChild(el("p", "ms-title", awCanVote() ? "Vote for the players of the tournament" : awState() === "closed" ? "Voting is closed" : "Voting opens on December 13"));
-    box.appendChild(el("p", "ms-meta", cats.length + " categories, one vote each, for anyone except yourself. Voting is open from December 13 to " + awClose() + ". Every award adds its points to the winner's total on the missions leaderboard."));
+    box.appendChild(el("p", "ms-meta", cats.length + " categories, one vote each, for anyone except yourself. Voting is open until " + awClose() + ". Every award adds its points to the winner's total on the missions leaderboard."));
     if (awCanVote()) {
       var go = el("button", "go", awVotedP(AW.voter) ? "Review my votes" : "Start voting"); go.type = "button";
       go.addEventListener("click", function(){ AW.pstep = awVotedP(AW.voter) ? cats.length + 1 : 1; awRender(); awBody.scrollTop = 0; });
@@ -11357,7 +11396,7 @@ function awSoon(){
   box.appendChild(el("span", "ms-label", "Photo Awards 2026"));
   box.appendChild(el("p", "ms-title", st === "closed" ? "Voting is closed" : "Voting opens on December 13"));
   box.appendChild(el("p", "ms-meta", st === "closed" ? "The winners are in the Results tab." :
-    "From December 13 to " + awClose() + ", everyone votes for the best photos of the tournament, one category at a time, among every photo since the start. The winning photo of each category adds its points to the person who sent it, on the missions leaderboard."));
+    "Until " + awClose() + ", everyone votes for the best photos of the tournament, one category at a time, among every photo since the start. The winning photo of each category adds its points to the person who sent it, on the missions leaderboard."));
   var gb = el("button", "go ghost", "Look at all the photos"); gb.type = "button"; gb.addEventListener("click", function(){ AW.tab = "gallery"; awRender(); }); box.appendChild(gb);
   awBody.appendChild(box);
   /* the nominees first, easy to find, so people can check them and tell Luis if one is missing */
@@ -11408,7 +11447,7 @@ function awIntro(){
   var box = el("div", "ms");
   box.appendChild(el("span", "ms-label", "Photo Awards 2026"));
   box.appendChild(el("p", "ms-title", "Vote for the best photos of the tournament"));
-  box.appendChild(el("p", "ms-meta", AW.cats.length + " categories, one vote each, among every photo since the start except your own. Voting is open from December 13 to " + awClose() + "."));
+  box.appendChild(el("p", "ms-meta", AW.cats.length + " categories, one vote each, among every photo since the start except your own. Voting is open until " + awClose() + "."));
   var go = el("button", "go", awVotedN(AW.voter) ? "Review my votes" : "Start voting"); go.type = "button";
   go.addEventListener("click", function(){ AW.step = awVotedN(AW.voter) ? AW.cats.length + 1 : 1; awRender(); awBody.scrollTop = 0; });
   box.appendChild(go); awBody.appendChild(box);
@@ -11563,14 +11602,14 @@ function awResults(){
   if (!awRevealed()) {
     var wt = el("div", "ms"); wt.appendChild(el("span", "ms-label", "Awards 2026"));
     wt.appendChild(el("p", "ms-title", "Voting is closed"));
-    wt.appendChild(el("p", "ms-meta", "The winners are revealed together at the office on Thursday, December 17 at 11 am."));
+    wt.appendChild(el("p", "ms-meta", "The winners are revealed together at the office on Thursday, December 17 at 10 am."));
     awBody.appendChild(wt); return;
   }
   /* closed: only the final result. Never who voted for whom, and no vote counts */
   var v = awVotes(), photos = awPhotos();
   if (AW_SIM) awBody.appendChild(el("p", "warn", "Simulation: voting closed, with made-up votes from everyone. Nothing here is real."));
   var box = el("div", "ms"); box.appendChild(el("span", "ms-label", "Awards 2026"));
-  box.appendChild(el("p", "ms-title", "The winners")); box.appendChild(el("p", "ms-meta", "Voting closed on " + awClose() + ". Revealed together at the office on Thursday, December 17 at 11 am."));
+  box.appendChild(el("p", "ms-title", "The winners")); box.appendChild(el("p", "ms-meta", "Voting closed on " + awClose() + ". Revealed together at the office on Thursday, December 17 at 10 am."));
   var wb = el("button", "go", awSeen() ? "Watch it again" : "Watch the results"); wb.type = "button"; wb.addEventListener("click", function(){ wrapShow(); }); box.appendChild(wb);
   awBody.appendChild(box);
   if (!awSeen()) { box.querySelector(".ms-title").textContent = "The results are ready"; box.querySelector(".ms-meta").textContent = "Voting is closed. Watch the results to see the winners and the final table."; return; }
@@ -11604,7 +11643,7 @@ function awResults(){
   /* what it does to the final table */
   awVoteBreakdown(v, photos);
   awBody.appendChild(el("h3", "sec", "Final leaderboard"));
-  var add = awAwardPoints(v), rows = chalScores().filter(function(r){ return !MRACE.skip[r.p.id]; }).map(function(r){ return { p:r.p, before:r.n, add:add[r.p.id] || 0 }; });
+  var add = awAwardPoints(v), rows = chalScores(true).filter(function(r){ return !MRACE.skip[r.p.id]; }).map(function(r){ return { p:r.p, before:r.n, add:add[r.p.id] || 0 }; });
   rows.forEach(function(r){ r.after = r.before + r.add; });
   var order0 = rows.slice().sort(function(a, b){ return b.before - a.before; }).map(function(r){ return r.p.id; });
   rows.sort(function(a, b){ return b.after - a.after || a.p.name.localeCompare(b.p.name); });
@@ -11764,7 +11803,7 @@ function wrapRender(){
     slide.appendChild(el("p", "wr-kicker", "Missions + awards"));
     slide.appendChild(el("h2", "wr-cat", "The final table"));
     var add = awAwardPoints(awVotes());
-    var rows = chalScores().filter(function(r){ return !MRACE.skip[r.p.id]; }).map(function(r){ return { p:r.p, before:r.n, add:add[r.p.id] || 0 }; });
+    var rows = chalScores(true).filter(function(r){ return !MRACE.skip[r.p.id]; }).map(function(r){ return { p:r.p, before:r.n, add:add[r.p.id] || 0 }; });
     rows.forEach(function(r){ r.after = r.before + r.add; });
     var by0 = rows.slice().sort(function(a, b){ return b.before - a.before; }), by1 = rows.slice().sort(function(a, b){ return b.after - a.after || a.p.name.localeCompare(b.p.name); });
     var H = Math.max(30, Math.min(46, Math.floor((window.innerHeight - 220) / Math.max(rows.length, 1)))), tb = el("div", "wr-table"); tb.style.height = rows.length * H + "px";
@@ -11814,7 +11853,7 @@ function awBoardDraw(){
   g.fillRect(172, 122, 16, 22); g.fillRect(150, 142, 60, 12);
   g.fillStyle = "#5b6570"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = "800 28px " + FONT; g.fillText("AWARDS 2026", W / 2, 186);
   var n = Object.keys(awVotes()).filter(function(id){ return awVotedN(id); }).length;
-  g.fillStyle = "#9aa1a9"; g.font = "600 18px " + FONT; g.fillText(awCanVote() && n ? n + " voted so far" : "Voting Dec 13 to Dec 16", W / 2, 216);
+  g.fillStyle = "#9aa1a9"; g.font = "600 18px " + FONT; g.fillText(awCanVote() && n ? n + " voted so far" : "Voting open until Dec 16", W / 2, 216);
   g.textAlign = "left"; AW.board.tex.needsUpdate = true;
 }
 (function(){
