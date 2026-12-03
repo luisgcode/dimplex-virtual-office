@@ -8258,13 +8258,23 @@ function treeTick(t, dk){
   if (!free.length) return;
   TREE.k++;
   var p = free[Math.floor(R() * free.length)], star = treeStarDay() === 1 && !TREE_TEST, T0 = Math.ceil(t) + 1;
-  var C = TREE.cur = { p:p, t0:T0, end:T0 + 90, star:star, script:[] };
-  evHold(p, T0 + 60);
+  var C = TREE.cur = { p:p, t0:T0, end:T0 + 110, star:star, script:[] };
+  evHold(p, T0 + 75);
   sayLater(p, choose(["10 o'clock, ornament time!", "My turn for the tree today!", "Okay, today's ornament..."]), T0, 2.4);
   C.script.push([T0 + 1.2, function(){
-    var tr = goSpot(p, WT(), new V3(0.62, 0, 5.12), new V3(1.25, 1.1, 5.75), star ? 12 : 7, star ? "Putting the star on the tree" : "Decorating the tree", "reach", function(q, ta){
+    var tr = goSpot(p, WT(), new V3(0.62, 0, 5.12), new V3(1.25, 1.1, 5.75), star ? 46 : 40, star ? "Putting the star on the tree" : "Decorating the tree", "reach", function(q, ta){
       var hang = ta + 3.2;
-      C.end = ta + 30;
+      /* 3 Dec (Luis): at least a minute. They step back, fix it twice, and the room weighs in */
+      C.end = ta + 52;
+      var sh = star ? 12 : 0;
+      C.script.push([ta + 12 + sh, function(){ if (q.trip) startAct(q, "reach", WT(), 3.2); }]);
+      C.script.push([ta + 24 + sh, function(){ if (q.trip) startAct(q, "reach", WT(), 3.2); }]);
+      sayLater(q, choose(["Hmm. Is it straight?", "Wait, it's crooked.", "Does this look even to you?"]), ta + 8 + sh, 2.6);
+      sayLater(q, choose(["A little to the left...", "Let me move it up a bit.", "Okay, one more try."]), ta + 11.6 + sh, 2.4);
+      sayLater(q, choose(["Better? Be honest.", "How about now?", "Tell me that's better."]), ta + 16.5 + sh, 2.4);
+      sayLater(q, choose(["Okay, no. Back where it was lol", "Nope, the first spot was better.", "You know what, back it goes."]), ta + 23.4 + sh, 2.6);
+      sayLater(q, choose(["Done! The tree is getting full.", "Perfect. Tomorrow someone else's turn.", "Okay, I'm happy with that."]), ta + 30 + sh, 2.6);
+      sayLater(q, choose(["How many more days until Christmas?", "Who's next tomorrow?", "We need more lights on the left side."]), ta + 35 + sh, 2.6);
       C.script.push([hang, function(){ TREE.hung.push(hang); }]);
       sayLater(q, choose(["One more for the tree!", "Right... here.", "Perfect spot.", "Looking good!"]), ta + 0.6, 2.4);
       if (star) {
@@ -8274,6 +8284,13 @@ function treeTick(t, dk){
       }
       var others = PEOPLE.filter(function(o){ return o !== q && !o.remote && !o.guest && o.state === "sit" && visAt(o, ta); });
       if (others.length) sayLater(others[Math.floor(R() * others.length)], star ? choose(["Yesss! Now it's Christmas!", "Perfect!!", "The star! Finally!"]) : choose(["Love that one!", "Ooh, nice one.", "Getting fuller every day!", "Cute!!"]), ta + (star ? 9.4 : 4.6), 2.4);
+      if (others.length > 1) {
+        var o1 = others[(Math.floor(R() * others.length) + 1) % others.length], o2 = others[Math.floor(R() * others.length)];
+        sayLater(o1, choose(["Looks straight from here!", "Little to the right lol", "It's perfect, stop touching it!"]), ta + 14 + sh, 2.4);
+        sayLater(o2, choose(["Leave it, it's perfect.", "Now it's crooked lol", "Honestly the first spot was best."]), ta + 20 + sh, 2.4);
+        sayLater(o1, choose(["The tree looks amazing this year.", "Best tree we've ever had.", "We need a group photo with it."]), ta + 33 + sh, 2.6);
+        sayLater(o2, choose(["Agreed. Group photo on Friday!", "I'm bringing an ornament tomorrow.", "I call dibs on tomorrow!"]), ta + 38.4 + sh, 2.6);
+      }
       evSort(C);
     });
     tr.tree = true;
