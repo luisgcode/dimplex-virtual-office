@@ -845,17 +845,17 @@ var PEOPLE = [
     status:"Fixing a computer", blurb:"Turns it off and on again, and somehow that always works." }
 ];
 var LINES = {
-  erica:["Jumping on a call","Back in 5, another meeting","Can we take this offline?","Who moved my 2:00?"],
-  allyson:["Back in 5, another meeting","Jumping on a call","Who booked the Meeting Room?","Let's sync after this one"],
-  stephanie:["The flame effect on the Ignite is off again","Who has the Optimyst manual?","Another fireplace ticket!","Is that ember bed supposed to flicker like that?"],
-  debbie:["Baseboard sell sheet is ready","Which wattage is this baseboard?","Convectair or Cadet baseboard?","Baseboards are moving this week"],
-  olivia:["New lifestyle shots are in","Can we make the logo bigger? Kidding","Color profile is sRGB, I promise","Exporting the hero images now"],
-  luis:["Headphones on","Pushing to the site","Deploying now","Fixing one more page"],
-  carla:["Booth ships Monday!","Who needs a show badge?","Hotel is booked","Which products go to the show?"],
-  marissa:["Can you hear me okay?","You are on mute!","Hi everyone!","Let me share my screen"],
-  stephanieb:["Love the new banners!","Can we try it with more white space?","Brand colors only, please","Sharing my screen with the new layouts"],
-  nolan:["A dealer called about the Ignite again","Do we have stock of the Revillusion?"], elena:["Customers keep asking for the manual","Another call about the Optimyst water"],
-  tessa:["Specs for the new unit are almost final","Launch date might move"], grant:["Truck comes Thursday","Stock is looking good"], hana:["Approved, you're welcome","I brought cookies"], itsam:["Have you tried restarting it?","Ticket closed"]
+  erica:["Jumping on a call","Back in 5, another meeting","Can we take this offline?","Who moved my 2:00?","Budget review at 3","Quick sync, anyone?","Let's circle back after lunch","Approved, go for it"],
+  allyson:["Back in 5, another meeting","Who booked the Meeting Room?","Let's sync after this one","Sending the agenda now","Great work this week, team","Can someone send me the deck?","On a call with Ireland","Five minutes, then I'm free"],
+  stephanie:["The flame effect on the Ignite is off again","Who has the Optimyst manual?","Another fireplace ticket!","Is that ember bed supposed to flicker like that?","New 3-part specs just came in","Revillusion photos look great","Sending specs to the website","Dealer asking about the Revillusion again"],
+  debbie:["Baseboard sell sheet is ready","Which wattage is this baseboard?","Convectair or Cadet baseboard?","Baseboards are moving this week","Updating Plytix, don't touch it lol","Thermostat specs are in","New Com-Pak photos coming","Who has the Cadet price list?"],
+  olivia:["New lifestyle shots are in","Can we make the logo bigger? Kidding","Color profile is sRGB, I promise","Exporting the hero images now","Retouching the fireplace photos","Who took my good mouse?","Crop or no crop?","Banner sizes, again"],
+  luis:["Headphones on","Pushing to the site","Deploying now","Fixing one more page","Clearing the cache","New PDP is live","Checking it on mobile","Who broke the menu? Kidding"],
+  carla:["Booth ships Monday!","Who needs a show badge?","Hotel is booked","Which products go to the show?","Trade show season is coming","Need the new brochures printed","Shipping the samples today","Who's coming to the show?"],
+  marissa:["Can you hear me okay?","You are on mute!","Hi everyone!","Let me share my screen","My internet is slow today","Sending it on Teams","Can you see my screen?","Be right back, the dog is barking"],
+  stephanieb:["Love the new banners!","Can we try it with more white space?","Brand colors only, please","Sharing my screen with the new layouts","Font looks too small","Updated the social graphics","Holiday banner is ready","New layout coming your way"],
+  nolan:["A dealer called about the Ignite again","Do we have stock of the Revillusion?","Big order came in","Dealer meeting at 2"], elena:["Customers keep asking for the manual","Another call about the Optimyst water","Warranty question again","Phones are busy today"],
+  tessa:["Specs for the new unit are almost final","Launch date might move","Testing the new heater","Prototype looks good"], grant:["Truck comes Thursday","Stock is looking good","Pallets are in","Warehouse is full"], hana:["Approved, you're welcome","Signed and sent","Quick question for you","Invoice is done"], itsam:["Have you tried restarting it?","Ticket closed","Updating your laptop tonight","Password reset, done"]
 };
 var REMOTE = [
   { id:"marissa", model:"marissa", name:"Marissa", fullName:"Marissa", role:"Designer, remote", remote:true, sx:-1.95, shirt:"#4f7cc4", pants:"#2a2d35", skin:"#e9b996", hair:"#5a3a26", style:"wavy", sleeves:true, glasses:true,
@@ -3002,8 +3002,8 @@ var SEASONS = {
   },
   christmas:{
     banner:"HAPPY HOLIDAYS", pennants:["#c8202f", "#1f7a45", "#f2efe8"], bulbs:["#ff4d4d", "#ffd36b", "#4dd47e"],
-    says:["Happy holidays!", "Who is bringing cookies?", "Who put up the stockings?", "Hot chocolate, anyone?"],
-    replies:["Happy holidays!", "Me, obviously.", "Cookies are on the empty desk!", "Love the decorations!", "Yes please!"],
+    says:["Happy holidays!", "Who put up the stockings?", "Hot chocolate, anyone?", "Is it snowing yet?", "Who wants to be Santa this year?", "Love the lights!", "Secret Santa list is up!", "Did you see the tree?", "Holiday party plans?", "Candy cane, anyone?"],
+    replies:["Happy holidays!", "Love the decorations!", "Yes please!", "Not yet, but soon.", "Not me lol", "So festive in here.", "Count me in!", "It looks amazing.", "Bring snacks.", "Two please!"],
     costume:{ carla:"santa", marissa:"santa", debbie:"santa", erica:"santa", stephanieb:"santa", olivia:"santa", allyson:"santa", stephanie:"santa", luis:"santa", nolan:"santa", elena:"santa", tessa:"santa", grant:"santa", hana:"santa" }
   }
 };
@@ -6154,7 +6154,8 @@ function saidKey(k){
 }
 function chatter(a, b, t, casualOnly){
   var C = [];
-  function add(w, key, lines, vq){ if (CHAT_RECENT.indexOf(key) < 0) C.push({ w:w, key:key, lines:lines, vq:vq }); }
+  /* 3 Dec (Luis): the basic chats got repetitive. A line can be an array of variants, one is picked each time */
+  function add(w, key, lines, vq){ if (CHAT_RECENT.indexOf(key) < 0) C.push({ w:w, key:key, lines:lines.map(function(x){ return Array.isArray(x) ? choose(x) : x; }), vq:vq }); }
   var bd = drinkOf(b), ad = drinkOf(a);
   /* the outfit of the day gets noticed (not on the usual days) */
   if (!a.remote && !b.remote && !a.guest && !b.guest && REAL_MODELS[b.model] && REAL_MODELS[b.model].tint) {
@@ -6209,48 +6210,61 @@ function chatter(a, b, t, casualOnly){
   });
 
   /* 2. the time of day */
-  var k = DAY.key;
+  var k = DAY.key, BD = cap(bd), COLD = simWx(WT()).temp !== null && simWx(WT()).temp <= 5;
   if (k === "early" || k === "morning") {
-    add(2.4, "m1", ["Morning. Is it just me or is today slow?", "Not awake yet. " + cap(bd) + " first.", "Same. Talk to me in an hour."]);
-    add(2.2, "m2", ["Did you get your " + bd + " yet?", "Working on my second one.", "Still not enough, right?"]);
-    add(1.8, "m3", ["How was your evening?", "Too short, as usual.", "They always are."]);
-    add(1.6, "m4", ["Traffic was a mess this morning.", "Tell me about it. Took me forever.", "Need a " + ad + " after that."]);
-    add(1.4, "m5", ["Who turned the heat up in here?", "Debbie, probably. Occupational hazard.", simWx(WT()).temp !== null && simWx(WT()).temp <= 5 ? "Not complaining, it's cold out." : "Not complaining though."]);
+    add(2.0, "m1", [["Morning. Is it just me or is today slow?", "Good morning! Who else is barely awake?", "Morning. My brain is still in the car."], ["Not awake yet. " + BD + " first.", "Ask me again after my " + bd + ".", "Loading... please wait lol"], ["Same. Talk to me in an hour.", "Fair. I'll come back later.", "Respect the process."]]);
+    add(1.8, "m2", [["Did you get your " + bd + " yet?", "Is that your first " + bd + " or your second?", "How many " + bd + "s are we at?"], ["Working on my second one.", "First one, and it's already gone.", "I lost count, honestly."], ["Still not enough, right?", "Pace yourself lol", "That's the spirit."]]);
+    add(1.6, "m3", [["How was your evening?", "Did you watch anything good last night?", "Do anything fun last night?"], ["Too short, as usual.", "Started a new show. Big mistake, I stayed up.", "Laundry. Living the dream."], ["They always are.", "Which one? I need something new.", "Same here lol"]]);
+    add(1.4, "m4", [["Traffic was a mess this morning.", "The highway was a parking lot today.", "I hit every red light on the way in."], ["Tell me about it. Took me forever.", "I left early and still got here late.", "That's why I leave at the crack of dawn."], ["Need a " + ad + " after that.", "Next time we carpool.", "Cambridge traffic never disappoints lol"]]);
+    add(1.4, "m5", [["Who turned the heat up in here?", "Is it warm in here or is it me?", "It's toasty in here today."], ["Debbie, probably. Occupational hazard.", "We do sell heaters, it's only fair.", "Someone tested a baseboard again lol"], [COLD ? "Not complaining, it's cold out." : "Not complaining though.", "I'll take it.", "Best perk of the job."]]);
+    add(1.5, "m6", [["What's on your plate today?", "Busy day ahead?", "What are you working on this morning?"], ["Emails, then more emails.", "Three meetings and a deadline.", "Catching up from yesterday."], ["Sounds about right.", "Good luck with that.", "Ping me if you need a hand."]]);
+    add(1.3, "m7", [["Did you see the sunrise this morning?", "The sky was beautiful on the drive in.", "Did you see that pink sky earlier?"], ["I was too busy looking for parking.", "Yes! I almost took a picture.", "Missed it, as usual."], ["Next time.", "Maybe tomorrow.", "Worth getting up early for."]]);
+    add(1.3, "m8", [["I had the weirdest dream last night.", "I dreamed about work. Is that bad?", "Do you remember your dreams?"], ["Please tell me it wasn't about spreadsheets.", "That's a sign you need a vacation.", "Never. Lucky me."], ["Close. It was about Plytix.", "Agreed lol", "Lucky you."]]);
   } else if (k === "midmorning") {
-    add(1.6, "mm1", ["The " + ad + " finally kicked in.", "Took long enough.", "Now I can actually think."]);
-    add(1.4, "mm2", ["Is it lunch yet?", "It's not even noon.", "A person can dream."]);
+    add(1.5, "mm1", [["The " + ad + " finally kicked in.", "Okay, now I'm awake.", "Brain is officially online."], ["Took long enough.", "Welcome back.", "Finally!"], ["Now I can actually think.", "Watch me go now.", "Productivity mode on."]]);
+    add(1.4, "mm2", [["Is it lunch yet?", "How long until lunch?", "My stomach thinks it's noon."], ["It's not even noon.", "Not even close.", "Two more hours, hang in there."], ["A person can dream.", "Time is moving so slowly.", "I'm getting a snack then."]]);
+    add(1.4, "mm3", [["Anyone want a snack? I brought too many.", "I have granola bars if anyone wants one.", "Who wants an apple? I bought a whole bag."], ["Yes please!", "You're a hero.", "Don't mind if I do."], ["Help yourself.", "First come, first served.", "They're on my desk."]]);
+    add(1.3, "mm4", [["How many emails do you have right now?", "My inbox is out of control.", "I just hit inbox zero. For one minute."], ["Don't ask. Too many.", "Mine too. It's a lost cause.", "Enjoy it while it lasts lol"], ["Same.", "One day.", "It's gone already."]]);
+    add(1.2, "mm5", [["Can you help me with something later?", "Do you have five minutes after lunch?", "Got a sec later today?"], ["Sure, just ping me.", "Of course. What is it?", "Always."], ["Thanks, you're the best.", "It's a quick one, I promise.", "Perfect."]]);
   } else if (k === "lunch") {
-    add(2.4, "l1", ["What are you having for lunch?", "Leftovers. Living the dream.", "Same, honestly."]);
-    add(2.2, "l2", ["Want to grab lunch?", "Give me ten minutes.", "I'll hold you to that."]);
-    add(1.8, "l3", ["Something smells really good in here.", "Someone's lunch is winning today.", "Not mine, sadly."]);
-    add(1.5, "l4", ["Did you bring lunch or are we ordering?", "Ordering. No shame.", "Count me in."]);
+    add(2.0, "l1", [["What are you having for lunch?", "What did you bring today?", "What's for lunch?"], ["Leftovers. Living the dream.", "A sad salad lol", "Soup. It's soup weather."], ["Same, honestly.", "Want to trade?", "Sounds good, actually."]]);
+    add(1.8, "l2", [["Want to grab lunch?", "Lunch run, anyone?", "Want to go out for lunch today?"], ["Give me ten minutes.", "I'm in. Where to?", "Yes, I need to get out of here."], ["I'll hold you to that.", "Sushi?", "Meet you by the door."]]);
+    add(1.5, "l3", [["Something smells really good in here.", "Whose lunch is that? It smells amazing.", "Okay, who brought curry?"], ["Someone's lunch is winning today.", "Not mine, sadly.", "I wish it were mine."], ["Not mine, sadly.", "Jealous.", "Now I'm hungry."]]);
+    add(1.4, "l4", [["Did you bring lunch or are we ordering?", "Should we order something?", "Pizza day?"], ["Ordering. No shame.", "Order. I forgot mine on the counter.", "Always yes to pizza."], ["Count me in.", "I'll get the menu.", "Love that for us."]]);
+    add(1.3, "l5", [["Did you try that new place by the plaza?", "Have you been to the new sandwich place?", "Any good lunch spots I'm missing?"], ["Yes! Get the soup.", "Not yet, is it good?", "The Thai place, always."], ["Noted.", "Going tomorrow.", "Good call."]]);
   } else if (k === "slump") {
-    add(2.4, "s1", ["The after lunch slump is real.", "I could nap right here.", "Another " + ad + "?"]);
-    add(2.0, "s2", ["Why is three o'clock so long?", "Physics. Or this week.", "Probably this week."]);
-    add(1.6, "s3", ["Is it me or is it really quiet?", "Everyone is in food coma.", "Fair."]);
+    add(2.0, "s1", [["The after lunch slump is real.", "I could nap right here.", "Why am I so sleepy right now?"], ["I could nap right here.", "Same. Food coma.", "Don't say nap, it's contagious."], ["Another " + ad + "?", "Walk to the kitchen with me.", "Stand up, it helps lol"]]);
+    add(1.8, "s2", [["Why is three o'clock so long?", "The afternoon is dragging.", "Is the clock broken or is it me?"], ["Physics. Or this week.", "Every day at this time.", "It's not you, it's the afternoon."], ["Probably this week.", "Ugh.", "Hang in there."]]);
+    add(1.5, "s3", [["Is it me or is it really quiet?", "It's so quiet in here right now.", "Everyone is so focused."], ["Everyone is in food coma.", "The calm before the storm.", "Deep work mode, I guess."], ["Fair.", "I like it.", "Don't jinx it."]]);
+    add(1.3, "s4", [["I need a stretch.", "My back is complaining.", "I've been sitting too long."], ["Stretch break?", "Same. Let's walk to the printer.", "Join the club."], ["Yes please.", "Good idea.", "Okay, two minutes."]]);
   } else if (k === "afternoon") {
-    add(1.6, "a1", ["How's your afternoon going?", "Getting there. Slowly.", "Slowly is still going."]);
-    add(1.4, "a2", ["Do you want anything from the kitchen?", "A " + bd + " would be amazing.", "On it."]);
+    add(1.5, "a1", [["How's your afternoon going?", "Getting things done?", "How's it going over there?"], ["Getting there. Slowly.", "Better than this morning.", "Ask me in an hour."], ["Slowly is still going.", "That's progress.", "Will do."]]);
+    add(1.4, "a2", [["Do you want anything from the kitchen?", "I'm going to the kitchen, need anything?", "Kitchen run, orders?"], ["A " + bd + " would be amazing.", "Water, please.", "Surprise me lol"], ["On it.", "Coming right up.", "Back in two."]]);
+    add(1.3, "a3", [["Did you finish that thing from this morning?", "How did that project turn out?", "Did that file ever get approved?"], ["Almost. One more pass.", "Done and sent!", "Still waiting on feedback."], ["Nice.", "Love that.", "Fingers crossed."]]);
+    add(1.2, "a4", [["What music are you listening to?", "Any good playlist recommendations?", "What's in your headphones today?"], ["Lo-fi. Helps me focus.", "Old classics. Don't judge.", "A podcast, actually."], ["I'll try it.", "No judgement here.", "Send me the link."]]);
   } else if (DAY.homeSoon) {
-    add(2.8, "h1", ["Almost home time!", "Don't jinx it.", "Too late, I said it."]);
-    add(2.4, "h2", ["Any plans tonight?", "Couch. Big plans.", "Respect."]);
-    add(2.0, "h3", ["I'm already thinking about dinner.", "Me too. Pasta, probably.", "Now I want pasta."]);
-    add(1.8, "h4", ["Five more minutes and I'm out.", "You said that twenty minutes ago.", "And I meant it both times."]);
+    add(2.4, "h1", [["Almost home time!", "The day is almost over.", "We made it to the end of the day."], ["Don't jinx it.", "Finally.", "Barely, but we made it."], ["Too late, I said it.", "See you tomorrow.", "Good work today."]]);
+    add(2.0, "h2", [["Any plans tonight?", "Doing anything fun tonight?", "What's the plan for tonight?"], ["Couch. Big plans.", "Gym, if I'm brave.", "Cooking something new."], ["Respect.", "Good luck lol", "Tell me how it goes."]]);
+    add(1.8, "h3", [["I'm already thinking about dinner.", "What's for dinner at your place?", "I have no idea what to make tonight."], ["Me too. Pasta, probably.", "Tacos, it's taco night.", "Whatever is in the fridge."], ["Now I want pasta.", "Invite me next time.", "Classic."]]);
+    add(1.6, "h4", [["Five more minutes and I'm out.", "Just sending one last email.", "Last thing and I'm logging off."], ["You said that twenty minutes ago.", "Famous last words.", "Sure you are lol"], ["And I meant it both times.", "This time for real.", "Okay, okay."]]);
   }
 
   /* 3. the day of the week */
-  if (DAY.wd === 1) { add(2.2, "d1", ["How was your weekend?", "Way too short.", "They always are."]); add(1.8, "d2", ["Is it Friday yet?", "It's Monday. Be strong.", "Ugh."]); }
-  if (DAY.wd === 3) add(1.8, "d3", ["Halfway there.", "Hump day. We made it.", "Downhill from here."]);
-  if (DAY.wd === 4) add(2.0, "d4", ["This week feels so long.", "Almost Friday. Hang in there.", "One more day."]);
-  if (DAY.fri) { add(2.6, "d5", ["Any plans for the weekend?", "Sleeping in. That's the whole plan.", "Great plan."]); add(2.2, "d6", ["Happy Friday!", "Best word of the week.", "Agreed."]); }
+  if (DAY.wd === 1) { add(2.0, "d1", [["How was your weekend?", "Do anything fun this weekend?", "Good weekend?"], ["Way too short.", "Busy, but good.", "I slept. A lot."], ["They always are.", "That's the best kind.", "Honestly, goals."]]); add(1.6, "d2", [["Is it Friday yet?", "Mondays should be illegal.", "Is it just me or is Monday extra long?"], ["It's Monday. Be strong.", "Four more days.", "It's not you."], ["Ugh.", "We'll survive.", "Coffee helps."]]); }
+  if (DAY.wd === 2) add(1.5, "d7", [["Tuesday feels like a second Monday.", "Is it only Tuesday?", "Tuesday already has three meetings."], ["Monday's sequel.", "Somehow, yes.", "At least Monday is over."], ["Ha, true.", "Hang in there.", "Small wins."]]);
+  if (DAY.wd === 3) add(1.6, "d3", [["Halfway there.", "Hump day!", "Middle of the week already."], ["Hump day. We made it.", "Downhill from here.", "Time flies."], ["Downhill from here.", "Let's go.", "Friday is coming."]]);
+  if (DAY.wd === 4) add(1.8, "d4", [["This week feels so long.", "Is it Thursday already?", "One more day after this."], ["Almost Friday. Hang in there.", "Tomorrow is Friday!", "So close."], ["One more day.", "I can smell the weekend.", "We got this."]]);
+  if (DAY.fri) { add(2.2, "d5", [["Any plans for the weekend?", "Big weekend plans?", "What are you up to this weekend?"], ["Sleeping in. That's the whole plan.", "Family stuff, mostly.", "Hockey game on Saturday."], ["Great plan.", "Sounds nice.", "Go team!"]]); add(1.8, "d6", [["Happy Friday!", "TGIF!", "We made it to Friday."], ["Best word of the week.", "Finally!", "Best day of the week."], ["Agreed.", "Weekend mode loading.", "Cheers to that."]]); }
 
   /* 4. the season and the weather */
   if (SEASON === "christmas") {
-    add(2.2, "x1", ["Did you finish your holiday shopping?", "I haven't even started.", "Same. Every year."]);
-    add(2.0, "x2", ["Are we doing secret Santa this year?", "Count me in!", "I'm making a list."]);
-    add(1.8, "x3", simWx(WT()).kind === "snow" ? ["The tree looks great this year.", "And it's snowing outside. Perfect.", "Feels like Christmas now."] : ["The tree looks great this year.", "Now we just need snow outside.", "Give it a few weeks."]);
-    add(1.6, "x4", ["Who keeps playing Christmas music?", "Not me. But don't stop.", "It's officially the season."]);
-    add(1.5, "x5", ["Ugly sweater day is coming up.", "I've been ready since July.", "Of course you have."]);
+    add(1.8, "x1", [["Did you finish your holiday shopping?", "Have you started your gift shopping?", "Any gift ideas for my mom?"], ["I haven't even started.", "Almost done, just one left.", "A cozy blanket never fails."], ["Same. Every year.", "Show off lol", "Good idea, thanks."]]);
+    add(1.6, "x2", [["Are we doing secret Santa this year?", "Who did you get for secret Santa?", "What's the budget for secret Santa?"], ["Count me in!", "It's a secret lol", "Twenty five, I think."], ["I'm making a list.", "Worth a try.", "Perfect."]]);
+    add(1.5, "x3", [["The tree looks great this year.", "Who decorated the office? It looks amazing.", "Love the lights in here."], [simWx(WT()).kind === "snow" ? "And it's snowing outside. Perfect." : "Now we just need snow outside.", "The team did a great job.", "Makes the office so cozy."], ["Feels like Christmas now.", "Best part of December.", "Agreed."]]);
+    add(1.4, "x4", [["Who keeps playing Christmas music?", "Is it too early for Christmas songs?", "That song has been stuck in my head all day."], ["Not me. But don't stop.", "Never too early.", "Sorry, that's my fault lol"], ["It's officially the season.", "Fair.", "Now it's in mine too."]]);
+    add(1.3, "x5", [["Ugly sweater day is coming up.", "Do you have your ugly sweater ready?", "I found the ugliest sweater ever."], ["I've been ready since July.", "Still looking for one.", "Show me!"], ["Of course you have.", "The thrift store has great ones.", "Tomorrow, promise."]]);
+    add(1.3, "x6", [["Are you travelling for the holidays?", "Going anywhere for Christmas?", "Staying in town for the holidays?"], ["Driving to see family.", "Staying home, nice and quiet.", "Flying out on the 23rd."], ["Safe travels.", "That sounds perfect.", "Lucky!"]]);
+    add(1.2, "x7", [["What's your favourite holiday movie?", "Home Alone or Elf?", "Best Christmas movie, go."], ["Home Alone, no question.", "Elf, every single year.", "The Grinch."], ["Classic.", "Good choice.", "Bold pick lol"]]);
   }
   /* what is really happening outside right now */
   /* news going round the office: whoever knows tells whoever doesn't yet. It grows a little with every retelling */
@@ -9792,7 +9806,7 @@ function converseCore(p, raw){
     return { text:fresh(p, ["It went great, we won first place! The trophy is on the shelf on the left wall, the ghosts actually spin.", "First place! Our striped carousel pumpkin is up on the shelf by the window. Go take a look.", "We took first place in the pumpkin contest. Bats, ghosts, the whole thing. It's on the shelf on the left wall."]), intent:"pumpkin", reason:"we earned that trophy" };
   }
   if (SZ && / (trick or treat|happy halloween|candy|costume|happy holidays|merry christmas|cookies) /.test(s)) {
-    return { text:SEASON === "halloween" ? fresh(p, ["Treat! The candy bowl is on the empty desk by the entrance.", "Happy Halloween! Take a candy from the bowl by the entrance.", "Trick or treat! The good chocolate goes fast, check the empty desk."]) : fresh(p, ["Happy holidays! Cookies are on the empty desk by the entrance.", "Happy holidays! The tree by the logo wall turned out great."]), intent:"season", reason:"it is that time of year" };
+    return { text:SEASON === "halloween" ? fresh(p, ["Treat! The candy bowl is on the empty desk by the entrance.", "Happy Halloween! Take a candy from the bowl by the entrance.", "Trick or treat! The good chocolate goes fast, check the empty desk."]) : fresh(p, ["Happy holidays! The tree by the logo wall turned out great.", "Happy holidays! Have you seen the lights by the windows?", "Happy holidays! Secret Santa is coming up, are you in?", "Merry Christmas! Grab a candy cane, they are by the tree."]), intent:"season", reason:"it is that time of year" };
   }
 
   /* away: offer to take a message */
