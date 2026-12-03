@@ -7574,7 +7574,20 @@ function selfieTick(t, dk){
     C.team.forEach(function(q){ q.smileUntil = t + 9; });
     return;
   }
-  if (C.ph === "pose" && t >= C.t1 + 8) {
+  /* 3 Dec (Luis): at least a minute. They check the photo, retake it twice, then go back */
+  if (C.ph === "pose" && t >= C.t1 + 8 && !C.retake) {
+    C.retake = 1;
+    var a0 = C.team[0], b0 = C.team[1], T1 = C.t1;
+    C.rs = [[T1 + 8.5, function(){ sayLater(b0, choose(["Wait, let me see.", "Show me!", "How does it look?"]), WT(), 2.4); }],
+      [T1 + 11.5, function(){ sayLater(a0, choose(["You blinked lol", "My hair is a mess. Again.", "The light is weird. One more."]), WT(), 2.6); }],
+      [T1 + 15, function(){ startAct(a0, "selfie", WT() + 0.6, 6.5); startAct(b0, "peace", WT() + 1, 6); a0.smileUntil = b0.smileUntil = WT() + 9; sayLater(a0, choose(["Okay, take two!", "Again, big smiles!", "One more, ready?"]), WT() + 1.2, 2.4); }],
+      [T1 + 24, function(){ sayLater(b0, choose(["Better?", "That one has to be good.", "Did we get it?"]), WT(), 2.4); }],
+      [T1 + 27, function(){ sayLater(a0, choose(["Better. But let's do a funny one.", "Good one! Now a silly one.", "Nice. One more, make a face!"]), WT(), 2.6); }],
+      [T1 + 30.5, function(){ startAct(a0, "selfie", WT() + 0.6, 6.5); startAct(b0, "fist", WT() + 1, 2.4); a0.smileUntil = b0.smileUntil = WT() + 9; sayLater(b0, choose(["Silly face!", "Ha! Okay, go!", "Peace out!"]), WT() + 1.2, 2.2); }],
+      [T1 + 39, function(){ C.ph = "done0"; }]];
+  }
+  if (C.rs) while (C.rs.length && C.rs[0][0] <= t) C.rs.shift()[1]();
+  if (C.ph === "done0") {
     C.ph = "done";
     sayLater(C.team[1], choose(["Let me see it!", "Send it to me!", "Okay, that one's a keeper."]), t, 2.6);
     sayLater(C.team[0], choose(["Sent for review!", "Perfect, uploading it now.", "Points incoming lol"]), t + 3, 2.6);
@@ -7585,7 +7598,7 @@ function selfieTick(t, dk){
 function selfieDue(T, next){
   if (SELFIE.day !== dayKey()) return next;
   var C = SELFIE.cur;
-  if (C) return C.ph === "pose" ? Math.max(next, C.t1 + 8.001) : next;
+  if (C) return C.rs && C.rs.length ? Math.max(next, C.rs[0][0]) : C.ph === "pose" ? Math.max(next, C.t1 + 8.001) : C.ph === "done0" ? Math.max(next, T) : next;
   var at = SELFIE.slots[SELFIE.k];
   return at === undefined ? Infinity : T < at ? at : next;
 }
@@ -7796,7 +7809,9 @@ function flyTick(t, dk){
     C.D1 = new V3(S.x + sd * 0.42, 0.785, S.z - 0.08);
     C.D2 = new V3(S.x + sd * 0.4, 0.785, S.z + 0.12);
     C.pos = new V3().copy(C.E); C.target = { root:{ position:C.pos } };
-    V.typeOn = false; V.decideAt = Math.max(V.decideAt || 0, T0 + 23); V.busyUntil = T0 + 23; NAPS[V.idx] = 0;
+    /* 3 Dec (Luis): at least a minute. The fly comes back twice (three rounds of 21 s with a short break) */
+    C.round = 1;
+    V.typeOn = false; V.decideAt = Math.max(V.decideAt || 0, T0 + 81); V.busyUntil = T0 + 81; NAPS[V.idx] = 0;
     /* the world steps in whole seconds, so the swat is set up a second early with its exact start time; otherwise it
        starts late and the slam is gone before anyone sees it */
     var swat = function(s){ return [s - 2.5, function(){ startAct(V, "swat", s - 1.5, 2.2); }]; };
@@ -7810,7 +7825,28 @@ function flyTick(t, dk){
     return;
   }
   while (C.script.length && C.script[0][0] <= t) C.script.shift()[1]();
-  if (t > C.end) FLY.cur = null;
+  if (t > C.end) {
+    if (C.round < 3) {
+      var D = 30, V2 = C.v, N2 = C.n;
+      C.round++; C.t0 += D; C.end += D; C.s1 += D; C.s2 += D;
+      var swat2 = function(s){ return [s - 2.5, function(){ startAct(V2, "swat", s - 1.5, 2.2); }]; };
+      var look2 = function(a, d){ return [a, function(){ startAct(V2, "turn", a, d, C.target); }]; };
+      C.script = [look2(C.t0 + 0.6, 5.5), swat2(C.s1), look2(C.s1 + 0.8, 3.5), swat2(C.s2), look2(C.s2 + 0.8, 6.9)];
+      if (C.round === 2) {
+        sayLater(V2, choose(["Oh no. It's back.", "Nope. Not again.", "You've got to be kidding me."]), C.t0 + 1.6, 2.6);
+        if (N2) sayLater(N2, choose(["It likes you lol", "It's your new pet now.", "Name it, it's family now."]), C.t0 + 4.4, 2.4);
+        sayLater(V2, choose(["Missed AGAIN.", "How is it so fast?!", "This is personal now."]), C.s1 + 0.5, 2.2);
+        if (N2) sayLater(N2, choose(["Use the stapler!", "Roll up a sell sheet!", "Try the other folder."]), C.s1 + 2.6, 2.2);
+        sayLater(V2, choose(["Ugh. Gone again.", "Where did it go now?", "I need a bigger folder."]), C.t0 + 18.2, 2.4);
+      } else {
+        sayLater(V2, choose(["Round three. Let's go.", "It's back for revenge.", "Okay, this time for real."]), C.t0 + 1.6, 2.6);
+        if (N2) sayLater(N2, choose(["I'm betting on the fly lol", "Fly 2, you 0.", "I'm filming this."]), C.t0 + 4.4, 2.4);
+        sayLater(V2, choose(["So close!!", "It dodged me!", "Unbelievable."]), C.s1 + 0.5, 2.2);
+        sayLater(V2, choose(["Okay, I give up. You win, fly.", "Fine, you can have the desk.", "I'm opening the window."]), C.s2 + 0.6, 2.4);
+        if (N2) sayLater(N2, choose(["Best show of the day lol", "The fly wins the match.", "That fly deserves a desk."]), C.t0 + 18.4, 2.6);
+      }
+    } else FLY.cur = null;
+  }
 }
 function flyDue(T, next){
   if (FLY.day !== dayKey()) return next;
