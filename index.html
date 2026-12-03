@@ -8170,7 +8170,8 @@ function blkTick(t, dk){
   var inn = PEOPLE.filter(function(q){ return !q.remote && !q.guest && q.state === "sit" && visAt(q, t) && !q.chatWith && !q.visitor; });
   if (inn.length < 2) return;
   BLK.k++;
-  var T0 = Math.ceil(t) + 1, ON = T0 + 30, C = BLK.cur = { t0:T0, on:ON, end:ON + 6, script:[] };
+  /* 3 Dec (Luis): at least a minute. 50 s dark, then a short talk once the lights are back */
+  var T0 = Math.ceil(t) + 1, ON = T0 + 50, C = BLK.cur = { t0:T0, on:ON, end:ON + 14, script:[] };
   /* who talks: shuffled with the world dice, at most four voices while it is dark, two when it comes back */
   var who = evShuffle(inn.slice());
   inn.forEach(function(q, i){
@@ -8182,7 +8183,15 @@ function blkTick(t, dk){
     if (i % 2 === 0) C.script.push([T0 + 10 + (i % 3) * 0.6, function(){ if (q.state === "sit") startAct(q, "phone", WT(), 10); }]);
     else C.script.push([T0 + 12 + (i % 3) * 0.5, function(){ if (q.state === "sit") startAct(q, "gazeup", WT(), 3.5); }]);
     if (nb) C.script.push([T0 + 21.5 + (i % 3) * 0.4, function(){ if (q.state === "sit") { startAct(q, "turn", WT(), 7, nb); q.act.casual = true; } }]);
+    if (i % 2 === 1) C.script.push([T0 + 30 + (i % 3) * 0.6, function(){ if (q.state === "sit") startAct(q, "phone", WT(), 9); }]);
+    if (nb) C.script.push([T0 + 40 + (i % 3) * 0.4, function(){ if (q.state === "sit") { startAct(q, "turn", WT(), 8, nb); q.act.casual = true; } }]);
   });
+  var L4 = [["Facilities says ten minutes. Maybe.", "The whole street is out, apparently.", "My phone says the hydro is down in the area."],
+            ["So... anyone want to play cards?", "Story time while we wait?", "Okay, who has snacks?"],
+            ["The fridge better stay cold lol", "My lunch is in that fridge!", "Somebody save the milk."],
+            ["Honestly, best meeting of the week.", "This is the quietest the office has ever been.", "I can hear myself think for once lol"]];
+  who.slice(0, 4).forEach(function(q, i){ sayLater(q, choose(L4[i]), T0 + 29 + i * 4.6, 2.8); });
+  sayLater(who[0], choose(["Wait, I think I heard something...", "Is that the fridge? I hear something.", "Oh, something just clicked."]), ON - 3.5, 2.4);
   var L2 = [["Anyone have a flashlight?", "Should we call facilities?", "Phone at 12%, perfect timing lol"],
             ["Still nothing...", "It's so quiet without the computers.", "I guess this is my break now lol"],
             ["How long is this going to take?", "My coffee is getting cold.", "At least the windows still work lol"],
@@ -8214,6 +8223,8 @@ function blkTick(t, dk){
   sayLater(who[0], choose(["And we're back!", "There it is!", "Phew!", "Lights!! Yay!"]), ON + 1.0, 2.4);
   if (who[2] || who[1]) sayLater(who[2] || who[1], choose(["Please tell me it autosaved...", "Okay, back to work lol", "That was weird.", "Ha, that woke me up."]), ON + 2.8, 2.6);
   C.script.push([ON + 1.0, function(){ if (who[0].state === "sit") startAct(who[0], "fist", WT(), 1.6); }]);
+  if (who[3]) sayLater(who[3], choose(["Everyone save your work now!", "Ctrl S, everybody. Ctrl S!", "Restarting everything, give me a minute."]), ON + 5.6, 2.6);
+  if (who[1]) sayLater(who[1], choose(["Best break of the day lol", "That was kind of fun, not gonna lie.", "Let's never do that again."]), ON + 9, 2.6);
   evSort(C);
 }
 /* how far the office lights are cut right now: a short flicker as it dies, dark, then a flicker back on */
