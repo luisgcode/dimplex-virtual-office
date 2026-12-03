@@ -8430,6 +8430,8 @@ function itfixDue(T, next){
    Visitors never speak (no permission to portray them): what they say is told by someone from the team.
    ?ep=printer runs that episode on any date (this screen only). */
 var EP = { day:-1, id:null, beats:[], k:0, cur:null, flood:0, taken:0, stack:null };
+/* the office thermostat, on the left wall near the entrance (the Dec 4 episode is about it) */
+var THERMO = { pos:new V3(-2.77, 1.42, 6.2), spot:new V3(-2.3, 0, 6.2), g:null };
 var EP_DATES = { 20261203:"printer", 20261204:"thermo" };
 var EP_TEST = ((location.search || "").match(/[?&]ep=(\w+)/) || [])[1];
 window.__ep = function(){ var C = EP.cur; return { id:EP.id, k:EP.k, n:EP.beats.length, cur:C ? fmtH(C.b.h) + " step " + C.i : null, flood:!!EP.flood, taken:!!EP.taken, h:+DAY.h.toFixed(3), says:SAYS.slice(-6).map(function(x){ return (x.p && x.p.id) + ": " + x.text; }), carla:BY.carla && BY.carla.state, sam:BY.itsam && BY.itsam.state }; };
@@ -8500,7 +8502,16 @@ function epDue(T, next){
   return T < b.h * 3600 ? b.h * 3600 : next;
 }
 /* drawing: the printers blink amber all day ("warming up"), then print everything at once and a stack grows */
+function thermoBuild(){
+  var g = new T.Group(); g.position.copy(THERMO.pos); g.rotation.y = Math.PI / 2; scene.add(g);
+  add(G.box, M("#ecebe6", { roughness:0.55 }), 0.11, 0.13, 0.025, 0, 0, 0, g, false);
+  var scr = add(G.box, new T.MeshBasicMaterial({ color:0x9fd3ff, toneMapped:false }), 0.06, 0.035, 0.004, 0, 0.022, 0.014, g, false);
+  add(G.cyl, M("#cfcdc6", { roughness:0.4 }), 0.022, 0.008, 0.022, 0, -0.035, 0.016, g, false).rotation.x = Math.PI / 2;
+  elecReg(scr.material, 0.1);
+  THERMO.g = g;
+}
 function epDraw(t){
+  if (!THERMO.g && typeof scene !== "undefined") thermoBuild();
   if (EP.id !== "printer" || !LIFE.printers.length) { if (EP.stack) EP.stack.visible = false; return; }
   var pr1 = LIFE.printers[1];
   if (!EP.stack) { EP.stack = add(G.box, M("#f4f3ee", { roughness:0.75 }), 0.21, 0.1, 0.28, 0, 0.7, -0.3, pr1.g, false); EP.stack.userData.dyn = true; EP.stack.visible = false; }
@@ -8536,6 +8547,26 @@ EP_SCRIPTS.printer = [
        ["say", "carla", "Two hundred brochures!"], ["say", "olivia", "Anything else in there?"], ["say", "carla", "Everything else too. Twice lol"]] },
   { h:16.0, who:["carla", "olivia"], s:[["do", function(){ BY.carla.carryPaper = true; }], ["walk", "carla", "olivia", 7, "Handing out printouts"], ["arrive", "carla"], ["say", "carla", "Here's yours. And here's yours again lol"], ["say", "olivia", "Thank you! Both of them lol"], ["back", "carla"]] },
   { h:16.33, who:["erica", "allyson"], s:[["walk", "erica", "printer", 5, "Picking up a printout"], ["arrive", "erica"], ["say", "erica", "My agenda! Perfect timing."], ["do", function(){ BY.erica.carryPaper = true; }], ["back", "erica"], ["say", "allyson", "For the ten o'clock? lol"], ["say", "erica", "Better late than never lol"]] }
+];
+EP_SCRIPTS.thermo = [
+  { h:8.58, who:["debbie", "olivia"], s:[["say", "debbie", "Is it cold in here, or is it just me?"], ["say", "olivia", "It's a little chilly!"], ["say", "debbie", "Okay good, it's not just me lol"]] },
+  { h:9.0, who:["debbie"], s:[["walk", "debbie", "thermo", 6, "Turning up the heat", "point"], ["back", "debbie"], ["say", "debbie", "Twenty three. You're welcome, everyone lol"]] },
+  { h:9.42, who:["stephanie"], s:[["walk", "stephanie", "thermo", 6, "Turning down the heat", "point"], ["back", "stephanie"], ["say", "stephanie", "Twenty. Much better."]] },
+  { h:9.92, who:["olivia", "carla"], s:[["say", "olivia", "Is it warmer in here?"], ["say", "carla", "Hmm, not really."], ["say", "olivia", "Colder?"], ["say", "carla", "Also not really."], ["say", "olivia", "Perfect then lol"]] },
+  { h:10.33, who:["erica", "allyson"], s:[["walk", "erica", "thermo", 4, "Adjusting the thermostat on the way to a meeting", "point"], ["arrive", "erica"], ["say", "erica", "Just a little!"], ["back", "erica"], ["say", "allyson", "Up or down?"], ["say", "erica", "Yes lol"]] },
+  { h:10.83, who:["carla", "debbie"], s:[["walk", "carla", "thermo", 6, "Turning down the heat", "point"], ["back", "carla"], ["say", "carla", "Twenty one. It feels like summer in here!"], ["say", "debbie", "Summer where? lol"]] },
+  { h:11.33, who:["debbie", "stephanie"], s:[["say", "debbie", "I'm still wearing my coat."], ["say", "stephanie", "I'm in short sleeves."], ["say", "debbie", "Same office!"], ["say", "stephanie", "Same office lol"]] },
+  { h:11.75, who:["debbie", "luis"], s:[["say", "debbie", "Luis, hot or cold?"], ["say", "luis", "Honestly? I hadn't noticed. Feels nice lol", 3.2], ["say", "debbie", "Lucky you!"]] },
+  { h:12.5, who:["stephanie", "debbie"], s:[["say", "stephanie", "Hana stopped by and said it felt warm in here."], ["say", "debbie", "Warm?? lol"], ["say", "stephanie", "I'm on Hana's team now lol"]] },
+  { h:13.08, who:["debbie", "stephanie"], s:[["walk", "debbie", "thermo", 4, "Turning up the heat", "point"], ["arrive", "debbie"], ["say", "debbie", "Twenty five."], ["walk", "stephanie", "thermo", 5, "Turning down the heat", "point", 0.55], ["wait", 4], ["say", "debbie", "Hi!"], ["say", "stephanie", "Hi! lol"], ["arrive", "stephanie"], ["say", "stephanie", "Nineteen."], ["back", "stephanie"], ["back", "debbie"]] },
+  { h:13.58, who:["erica", "debbie"], s:[["say", "erica", "Tessa says she can bring us a heater from the showroom."], ["say", "debbie", "Yes please!"], ["say", "erica", "We do make heaters, after all lol"]] },
+  { h:14.0, who:["erica", "debbie", "stephanie"], s:[["say", "erica", "Okay team, twenty two for everyone?"], ["say", "debbie", "Deal!"], ["say", "stephanie", "Deal!"]] },
+  { h:14.33, who:["debbie", "stephanie"], s:[["walk", "debbie", "thermo", 3, "Turning up the heat, just a little", "point"], ["back", "debbie"], ["say", "stephanie", "Debbieee lol"], ["say", "debbie", "Just half a degree! lol"]] },
+  { h:14.75, who:["debbie", "stephanie"], guest:"itsam", s:[["walk", "itsam", "thermo", 28, "Checking the thermostat", "fixprinter"], ["arrive", "itsam"], ["walk", "debbie", "thermo", 16, "Watching Sam check the thermostat", null, 0.6], ["arrive", "debbie"], ["wait", 8], ["say", "debbie", "Wait, really? Thanks Sam!"], ["back", "debbie"],
+     ["say", "debbie", "Sam says it was never connected to anything lol", 3.2], ["say", "stephanie", "Wait, all day?"], ["say", "debbie", "All day lol"]] },
+  { h:15.25, who:["stephanie", "debbie"], s:[["say", "stephanie", "I really felt it go down though."], ["say", "debbie", "And I felt it go up lol"]] },
+  { h:15.75, who:["olivia", "carla"], s:[["say", "olivia", "Should we tell Erica?"], ["say", "carla", "She's in a meeting. Let's tell her Monday lol"]] },
+  { h:16.25, who:["debbie", "stephanie"], s:[["walk", "debbie", "thermo", 4, "Turning up the heat for Monday", "point"], ["back", "debbie"], ["say", "stephanie", "You know it's not connected, right? lol"], ["say", "debbie", "I know. It's for Monday lol"]] }
 ];
 var NEWS = [
   { id:"pizza", until:new Date(2026, 10, 24, 18).getTime(),
