@@ -1129,7 +1129,8 @@ var WX_FIRST = wxFetch(); setInterval(wxFetch, 15 * 60 * 1000);
    each), written every morning by the GitHub Action in tools/world-news.mjs into world-news.json.
    Four news chats an hour: slot k opens at 9:00 + k * 15 min (32 slots, to 16:45), one story per slot (if a day has
    fewer stories, their extra chats, when there are any, fill the rest). Each chat is told once, and the five tellers take equal turns */
-var WNEWS = null, WNEWS_USED = {}, WNEWS_SLOT0 = 9 * 3600, WNEWS_GAP = 15 * 60, WNEWS_SLOTS = 32, WNEWS_END = 17 * 3600;
+/* 3 Dec (Luis): the news has to be talked about a lot. One news chat every 5 minutes (up to 96 a day: 32 stories with 3 chats each) */
+var WNEWS = null, WNEWS_USED = {}, WNEWS_SLOT0 = 9 * 3600, WNEWS_GAP = 5 * 60, WNEWS_SLOTS = 96, WNEWS_END = 17 * 3600;
 var WNEWS_TELLERS = ["carla", "erica", "olivia", "stephanie", "debbie"];
 function wnewsToday(){
   if (!WNEWS || !SIM.day) return null;
@@ -1154,7 +1155,7 @@ function wnewsDue(t){
 /* is a news chat waiting? (a desk visit then lasts long enough for its 3 lines) */
 function wnewsPending(t){ return wnewsDue(t).length > 0; }
 /* is it p's turn to tell one? Then p feels like talking to someone */
-function wnewsMine(p, t){ return WNEWS_TELLERS.indexOf(p.id) >= 0 && wnewsDue(t).some(function(d){ return d.teller === p.id || t >= d.open + 600; }); }
+function wnewsMine(p, t){ return p.id !== "luis" && p.id !== "allyson" && !p.guest && wnewsDue(t).some(function(d){ return d.teller === p.id || t >= d.open + 120; }); }
 var WNEWS_FIRST = fetch("world-news.json?d=" + Math.floor(Date.now() / 3600000), { cache:"no-store" })
   .then(function(r){ return r.ok ? r.json() : null; })
   .then(function(j){
@@ -6279,8 +6280,10 @@ function chatter(a, b, t, casualOnly){
   });
   /* the news of the day: Carla, Erica, Olivia, Stephanie and Debbie bring it up in equal turns (each chat has its
      teller; 10 minutes after it opened any of the five can). Luis and Allyson never start it, others tell them */
-  if (!a.guest && !b.guest && WNEWS_TELLERS.indexOf(a.id) >= 0) wnewsDue(t).forEach(function(d){
-    if ((d.teller === a.id || t >= d.open + 600) && (chatter.room || 0) >= d.lines.length) C.push({ w:3.5, key:"wn" + d.wk, lines:d.lines, wn:d.wk });
+  /* 3 Dec (Luis): the news has to be talked about a lot. A due story beats every other topic, and after 2 minutes
+     anyone in the office (not Luis or Allyson) can bring it up */
+  if (!a.guest && !b.guest && a.id !== "luis" && a.id !== "allyson") wnewsDue(t).forEach(function(d){
+    if ((d.teller === a.id || t >= d.open + 120) && (chatter.room || 0) >= d.lines.length) C.push({ w:1000, key:"wn" + d.wk, lines:d.lines, wn:d.wk });
   });
   /* the missions table: whoever is first brags a little, the ones close behind promise a comeback, whoever climbed
      yesterday celebrates. Friendly only, never teasing anyone (Luis and Allyson don't start these) */
@@ -6630,7 +6633,7 @@ function decide(p, t){
     if (q.id === "luis" && p.walker) sc *= 0.12; /* the managers talk to Luis on Teams, they almost never walk over */
     if (sc > bs) { bs = sc; best = q; }
   }
-  var newsy = !withdrawn && wnewsMine(p, t) ? 1.3 : 0;
+  var newsy = !withdrawn && wnewsMine(p, t) ? 3 : 0;
   if (best && !withdrawn) opts.push({ k:"visit", s:bs * 0.45 + newsy * 0.5, q:best });
   if (nbs.length && !withdrawn) { var tq = pickByAff(p, nbs); opts.push({ k:"talk", s:n.social * w.shop * 1.1 * sociable * (0.7 + 0.3 * aff(p, tq)) + rand(0, 0.3) + newsy, q:tq }); }
   /* Carla checks on anyone who seems down */
