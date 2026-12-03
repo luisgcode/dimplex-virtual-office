@@ -7369,8 +7369,14 @@ function gameScript(G2, t){
     var L = choose(GAME_CHAT);
     S.push([1, function(t2){ sayLater(host, L[0], t2, 3.2); }]);
     for (var i = 1; i < L.length; i++) (function(line, at){ S.push([at, function(t2){ var q = gamePick(G2, host); if (q) sayLater(q, line, t2, 3); }]); })(L[i], 1 + i * 4.5);
-    S.push([20, laugh]); S.push([30, function(t2){ sayLater(host, "Okay, back to it. Good chat, team!", t2, 3); }]);
-    S.push([35, null]);
+    S.push([20, laugh]);
+    var L2 = GAME_CHAT.filter(function(x){ return x !== L; }), M = L2.length ? choose(L2) : L;
+    S.push([24, function(t2){ var q = gamePick(G2, host); if (q) sayLater(q, M[0], t2, 3.2); }]);
+    for (var i2 = 1; i2 < M.length; i2++) (function(line, at){ S.push([at, function(t2){ var q = gamePick(G2, host); if (q) sayLater(q, line, t2, 3); }]); })(M[i2], 24 + i2 * 4.5);
+    S.push([44, laugh]);
+    S.push([47, function(t2){ var q = gamePick(G2, host); if (q) sayLater(q, choose(["We should do this more often.", "Okay, that was fun.", "Same time tomorrow?"]), t2, 3); }]);
+    S.push([51, function(t2){ sayLater(host, "Okay, back to it. Good chat, team!", t2, 3); }]);
+    S.push([55, null]);
   } else if (k === "trivia") {
     var Q = GAME_TRIVIA.slice(); Q.splice(Math.floor(R() * Q.length), 1);
     Q.forEach(function(qa, n){
@@ -7379,7 +7385,11 @@ function gameScript(G2, t){
       S.push([b + 4.6, function(t2){ var q = gamePick(G2, host); if (q) { sayLater(q, qa[1], t2, 2.6); startAct(q, "fist", t2 + 0.2, 1.8); } }]);
       S.push([b + 8, function(t2){ sayLater(host, qa[2], t2, 2.8); laugh(t2); }]);
     });
-    S.push([40, null]);
+    var TE = Math.max(40, 1 + Q.length * 12);
+    S.push([TE, function(t2){ sayLater(host, "And that's the trivia! You all know your products.", t2, 3); laugh(t2); }]);
+    S.push([TE + 4, function(t2){ var q = gamePick(G2, host); if (q) sayLater(q, choose(["Who's keeping score?", "I want a prize lol", "Harder questions next time!"]), t2, 2.8); }]);
+    S.push([TE + 8, function(t2){ sayLater(host, choose(["Next week, harder ones. Promise.", "Prize is bragging rights.", "Okay, back to work, product experts."]), t2, 3); }]);
+    S.push([Math.max(55, TE + 12), null]);
   } else if (k === "stretch") {
     S.push([1, function(t2){ sayLater(host, "Okay, everyone. Stretch break! Arms up.", t2, 3.2); }]);
     S.push([3.5, function(t2){ all(function(q){ startAct(q, "stretch", t2, 5); }); }]);
@@ -7391,8 +7401,13 @@ function gameScript(G2, t){
     S.push([26.5, function(t2){ sayLater(host, "Last one, march on the spot!", t2, 2.6); }]);
     S.push([27.5, function(t2){ all(function(q){ startAct(q, "march", t2, 7); }); }]);
     S.push([31, function(t2){ var q = gamePick(G2, host); if (q) sayLater(q, "Okay, I'm awake now lol", t2, 2.6); laugh(t2); }]);
-    S.push([36, function(t2){ var q = gamePick(G2, host); if (q) sayLater(q, "We should do this every day.", t2, 2.8); }]);
-    S.push([39, null]);
+    S.push([36, function(t2){ sayLater(host, "Bonus round! Arms up one more time.", t2, 2.8); }]);
+    S.push([37, function(t2){ all(function(q){ startAct(q, "stretch", t2, 5); }); }]);
+    S.push([43, function(t2){ sayLater(host, "And twist, slowly.", t2, 2.6); }]);
+    S.push([44, function(t2){ all(function(q){ startAct(q, "twist", t2, 6); }); }]);
+    S.push([48, function(t2){ var q = gamePick(G2, host); if (q) sayLater(q, "We should do this every day.", t2, 2.8); laugh(t2); }]);
+    S.push([52, function(t2){ sayLater(host, "Great job, everyone. Back to the desks!", t2, 2.8); }]);
+    S.push([55, null]);
   } else {
     S.push([1, function(t2){ sayLater(host, "Coffee toast! Everyone grab your cup.", t2, 3); }]);
     S.push([5, function(t2){ sayLater(host, choose(GAME_TOAST), t2, 3); }]);
@@ -7400,7 +7415,15 @@ function gameScript(G2, t){
     S.push([7.6, function(t2){ var q = gamePick(G2, host); if (q) sayLater(q, "Cheers!", t2, 2); }]);
     S.push([8.4, function(t2){ var q = gamePick(G2, host); if (q) sayLater(q, "Cheers!!", t2, 2); laugh(t2); }]);
     S.push([14, function(t2){ var q = gamePick(G2, host); if (q) sayLater(q, "Best coffee break of the week.", t2, 2.8); }]);
-    S.push([22, null]);
+    S.push([19, function(t2){ var q = gamePick(G2, host); if (q) sayLater(q, choose(["What's everyone drinking?", "Who made this coffee? It's good.", "Is this decaf? Be honest."]), t2, 2.8); }]);
+    S.push([23, function(t2){ var q = gamePick(G2, host); if (q) sayLater(q, choose(["Hazelnut, don't judge.", "Black, like my mood on Mondays lol", "Tea, actually. Shh."]), t2, 2.8); laugh(t2); }]);
+    S.push([28, function(t2){ var q = gamePick(G2, host); if (q) sayLater(q, choose(["Any good news this week?", "Who has weekend plans?", "Did anyone see the game last night?"]), t2, 2.8); }]);
+    S.push([32, function(t2){ var q = gamePick(G2, host); if (q) sayLater(q, choose(["The new PDPs are live!", "Hockey, all weekend.", "Yes! What a finish."]), t2, 2.8); }]);
+    S.push([37, function(t2){ sayLater(host, "One more! To Friday, wherever it is.", t2, 3); }]);
+    S.push([38, function(t2){ all(function(q){ startAct(q, "toast", t2 + R() * 0.5, 8); }); }]);
+    S.push([41, function(t2){ var q = gamePick(G2, host); if (q) sayLater(q, "Cheers!", t2, 2); laugh(t2); }]);
+    S.push([47, function(t2){ sayLater(host, "Okay team, back to it!", t2, 2.6); }]);
+    S.push([50, null]);
   }
   G2.script = S.map(function(e){ return { at:t + e[0], fn:e[1] }; });
 }
@@ -8054,8 +8077,12 @@ function tossTick(t, dk){
     if (!there && t - C.t0 < 90) return;
     if (!there) { tossEnd(C, t); return; }
     /* who makes what: one winner sinks both, everyone else sinks at most one, so there is never a tie */
-    var n = C.team.length, w = Math.floor(R() * n), T = Math.ceil(t) + 2, P = BINS[0].pos;
+    /* 3 Dec (Luis): at least a minute. 10 s of trash talk before the first shot and a longer wrap-up */
+    var n = C.team.length, w = Math.floor(R() * n), T = Math.ceil(t) + 10, P = BINS[0].pos;
     C.ph = "play"; C.T = T; C.w = C.team[w]; C.shots = [];
+    sayLater(C.team[0], choose(["Okay, rules: two shots each, from this line.", "Two shots each. No stepping over the line.", "Line is right here. Two each."]), T - 9, 2.8);
+    sayLater(C.team[1], choose(["I've been practicing all week.", "Prepare to lose lol", "Can I get a warm-up shot?"]), T - 6, 2.6);
+    sayLater(C.team[n - 1 > 1 ? 2 : 0], choose(["No warm-ups! Let's go.", "Loser buys coffee, right?", "Winner gets the golden bin lol"]), T - 3, 2.6);
     var made = C.team.map(function(q, i){ return i === w ? [true, true] : R() < 0.5 ? [false, false] : (R() < 0.5 ? [true, false] : [false, true]); });
     C.script = [];
     [0, 1].forEach(function(r){ C.team.forEach(function(q, i){
@@ -8077,8 +8104,12 @@ function tossTick(t, dk){
     var losers = C.team.filter(function(q){ return q !== C.w; });
     sayLater(C.w, choose(["Champion! Coffee's on you.", "Undefeated. Write it down.", "And that's the tournament."]), E + 0.2, 2.8);
     sayLater(losers[0], choose(["Rematch tomorrow.", "The light was in my eyes.", "Best of five?"]), E + 3.2, 2.6);
-    C.end = E + 6;
-    C.team.forEach(function(q){ q.smileUntil = E + 6; });
+    sayLater(C.w, choose(["Nope. The record stands.", "Tomorrow, same line. Bring your A game.", "Anytime, anywhere."]), E + 6.6, 2.6);
+    sayLater(losers[losers.length - 1], choose(["Did anyone film that? I want a review.", "I demand an instant replay.", "That last shot was a foul lol"]), E + 10, 2.8);
+    sayLater(C.w, choose(["Okay, someone pick up the paper lol", "Who's cleaning up the misses?", "Paper on the floor goes to the losers."]), E + 13.6, 2.6);
+    sayLater(losers[0], choose(["Fine. Back to work, champ.", "Okay okay. Desks, everyone.", "Alright, emails are calling."]), E + 17, 2.6);
+    C.end = E + 21;
+    C.team.forEach(function(q){ q.smileUntil = E + 21; });
     return;
   }
   if (C.ph === "play") {
