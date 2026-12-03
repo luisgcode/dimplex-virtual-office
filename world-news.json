@@ -1,113 +1,234 @@
 {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "items": [
     {
-      "title": "Grand Theft Auto VI: The Album becomes 1st video game soundtrack to top Billboard chart",
+      "title": "‘Dune 3’ First Reactions: Denis Villeneuve Delivers ‘Show-Stopping Spectacle’; Timothée Chalamet and Zendaya are ‘Oscar-Worthy’ While Robert Pattinson ‘Steals the Show’",
+      "source": "variety.com",
+      "chats": [
+        [
+          "Did you see the first reactions to Dune Part Three are out?",
+          "Yes, critics are calling it a show stopping spectacle. I'm so in.",
+          "And apparently Robert Pattinson steals the show as the villain."
+        ]
+      ]
+    },
+    {
+      "title": "Robert Pattinson Says His ‘Dune 3’ Villain’s Voice Is ‘Lawrence of Arabia’ Mixed With ‘Mrs. Doubtfire’",
+      "source": "variety.com",
+      "chats": [
+        [
+          "Apparently Robert Pattinson based his Dune villain voice on Mrs. Doubtfire.",
+          "Mixed with Lawrence of Arabia? That's the wildest combo ever.",
+          "Plus his character has no eyebrows. I need to hear this."
+        ]
+      ]
+    },
+    {
+      "title": "Spotify Wrapped 2026: Bad Bunny reigns but Drake, Bieber, The Weeknd chart globally",
       "source": "cbc.ca",
       "chats": [
         [
-          "Did you see the GTA VI soundtrack hit No. 1 on the Billboard 200?",
-          "No way, a video game album at the top? That's a first, right?",
-          "Yep, first game soundtrack ever to even crack the top 20."
+          "Okay, did you check your Spotify Wrapped yet?",
+          "Not yet, but I saw Bad Bunny was top artist again.",
+          "A record fifth time! And Drake, Bieber and The Weeknd charted too. Go Canada."
         ]
       ]
     },
     {
-      "title": "Olivia Colman “Begging” To Be “M” In Robert Pattinson’s James Bond Movie",
-      "source": "deadline.com",
-      "chats": [
-        [
-          "Apparently Olivia Colman is begging to play M in the new Bond movie.",
-          "Honestly she'd be perfect. Give her the part already.",
-          "She says she's asked in every interview lately. Robert Pattinson is Bond, too."
-        ]
-      ]
-    },
-    {
-      "title": "Ohio 'Ghostbusters' fan's collection reclaims world record - upi",
+      "title": "'Slopaganda' chosen as Oxford's World of the Year 2026 - upi",
       "source": "google.com",
       "chats": [
         [
-          "Okay, did you hear an Ohio Ghostbusters fan got his world record back?",
-          "For the biggest collection? I love that kind of dedication.",
-          "Who you gonna call for storage space, right?"
+          "Did you hear Oxford picked slopaganda as word of the year?",
+          "Slopaganda? That sounds like something you'd feed a pig.",
+          "It means junky AI made propaganda online. Fitting name, honestly."
         ]
       ]
     },
     {
-      "title": "Slopaganda is Oxford's 2026 word of the year",
+      "title": "‘Pride and Prejudice’ Review: Netflix’s Jane Austen Adaptation Is a Delectable Holiday Treat",
+      "source": "variety.com",
+      "chats": [
+        [
+          "Apparently Netflix has a new Pride and Prejudice out.",
+          "Another one? I still love the old Colin Firth version.",
+          "Variety called it a delectable holiday treat, so maybe a cozy watch."
+        ]
+      ]
+    },
+    {
+      "title": "Snoop Dogg Checks In For Christmas With All-Star Special",
+      "source": "billboard.com",
+      "chats": [
+        [
+          "Did you catch Snoop Dogg's Christmas special on NBC?",
+          "Snoop doing Christmas? I'm here for it.",
+          "Gwen Stefani and Jamie Foxx showed up too. Quite the lineup."
+        ]
+      ]
+    },
+    {
+      "title": "Kelly Clarkson, Ejae Ring In NBC’s All-Star Rockefeller Center Special",
+      "source": "billboard.com",
+      "chats": [
+        [
+          "Kelly Clarkson hosted the Rockefeller Center tree special.",
+          "Love her. Her Christmas songs are always a vibe.",
+          "Alanis Morissette and Brad Paisley were there too. Very festive."
+        ]
+      ]
+    },
+    {
+      "title": "Haida Nation aunty from B.C. wins Season 9 of MasterChef Canada",
       "source": "cbc.ca",
       "chats": [
         [
-          "Oxford picked slopaganda as word of the year.",
-          "Slopaganda? What does that even mean?",
-          "Low quality AI stuff spread online. Pretty fitting word, honestly."
+          "Did you hear who won MasterChef Canada this season?",
+          "No, who took it?",
+          "A Haida Nation mom of 13 with big aunty energy. She won $100,000!"
         ]
       ]
     },
     {
-      "title": "Alicia Keys to Kick Off 2027 Super Bowl With Pre-Game Performance: ‘There’s No Stage in the World Like the Super Bowl’",
+      "title": "Elle Fanning Is Engaged to Gus Wenner After 3 Years of Dating",
+      "source": "eonline.com",
+      "chats": [
+        [
+          "Elle Fanning just got engaged to Gus Wenner.",
+          "Oh that's lovely, how long were they together?",
+          "About three years. Very sweet news to start the day."
+        ]
+      ]
+    },
+    {
+      "title": "Ashley Tisdale s Daughter, 5, Makes Acting Debut on Phineas & Ferb",
+      "source": "eonline.com",
+      "chats": [
+        [
+          "Ashley Tisdale's daughter just made her acting debut on Phineas and Ferb.",
+          "No way, how old is she?",
+          "Only five! Following right in mom's footsteps."
+        ]
+      ]
+    },
+    {
+      "title": "Stanley Tucci Eyeing Role in ‘MobLand’ Season 3",
+      "source": "variety.com",
+      "chats": [
+        [
+          "Apparently Stanley Tucci is joining MobLand for season three.",
+          "With Tom Hardy and Helen Mirren? That cast is stacked.",
+          "And word is he'll be playing a villain. Love a dapper bad guy."
+        ]
+      ]
+    },
+    {
+      "title": "‘Ted Lasso’ Star Phil Dunster to Play Bolingbroke Opposite Elizabeth Debicki in Royal Shakespeare Company’s ‘Richard II’",
+      "source": "variety.com",
+      "chats": [
+        [
+          "Jamie Tartt from Ted Lasso is doing Shakespeare now.",
+          "Phil Dunster? That's a fun switch.",
+          "He's in Richard II with Elizabeth Debicki from The Crown."
+        ]
+      ]
+    },
+    {
+      "title": "Mira Sorvino Says ‘Romy and Michele’ Sequel Asks the Question, ‘Do I Have Any Value if I’m Not in a Relationship?’",
+      "source": "variety.com",
+      "chats": [
+        [
+          "Did you hear there's a Romy and Michele sequel coming?",
+          "I loved that movie! Totally a 90s classic.",
+          "Mira Sorvino says it explores who you are outside a relationship."
+        ]
+      ]
+    },
+    {
+      "title": "Yo, Adrian! 'Rocky' turns 50 and his blue-collar symbol of spirit has never been greater in Philly - Bedford Gazette",
+      "source": "google.com",
+      "chats": [
+        [
+          "Rocky turns 50 this year, can you believe it?",
+          "Wow. Those steps in Philly are still famous.",
+          "Apparently he's a bigger blue collar symbol there than ever."
+        ]
+      ]
+    },
+    {
+      "title": "She won Drag Race and she's headed to Heated Rivalry — but first, Priyanka's releasing a documentary",
+      "source": "cbc.ca",
+      "chats": [
+        [
+          "Priyanka from Drag Race has a new doc on CBC Gem.",
+          "Oh nice, she's from Canada right?",
+          "Yep, and next she's headed to Heated Rivalry. Busy year."
+        ]
+      ]
+    },
+    {
+      "title": "Shreya Ghoshal Sings Mere Dholna With Air India Crew Member Mid-Flight, Video Goes Viral - NDTV",
+      "source": "google.com",
+      "chats": [
+        [
+          "Shreya Ghoshal sang with a flight attendant mid flight!",
+          "That's adorable. Free concert at 30,000 feet.",
+          "The video went viral. Best in flight entertainment ever."
+        ]
+      ]
+    },
+    {
+      "title": "Alec Baldwin Crashes Inde Navarrette s Interview in Must-See Moment",
+      "source": "eonline.com",
+      "chats": [
+        [
+          "Alec Baldwin crashed Inde Navarrette's interview.",
+          "Was it awkward or cute?",
+          "Apparently super sweet. People are loving the moment."
+        ]
+      ]
+    },
+    {
+      "title": "Julia Roberts Reveals the Sweet Advice Son Henry Once Gave Her",
+      "source": "eonline.com",
+      "chats": [
+        [
+          "Julia Roberts shared some advice her son Henry gave her.",
+          "Aw, kids can be so wise sometimes.",
+          "Apparently it was a really sweet moment for her."
+        ]
+      ]
+    },
+    {
+      "title": "Prince William Shows Off Salt-and-Pepper Facial Hair at Windsor Castle",
+      "source": "eonline.com",
+      "chats": [
+        [
+          "Prince William is rocking salt and pepper facial hair now.",
+          "Silver fox era! Did it suit him?",
+          "He showed it off at Windsor Castle. Very distinguished."
+        ]
+      ]
+    },
+    {
+      "title": "Backstreet Boys Expand Residency at The O2 Arena’s 20th Anniversary Celebrations: See Full Lineup",
       "source": "billboard.com",
       "chats": [
         [
-          "Did you hear Alicia Keys is kicking off the 2027 Super Bowl?",
-          "Oh nice, she always sounds amazing live.",
-          "She's teaming up with Swizz Beatz, their album drops Feb. 5 too."
+          "Backstreet Boys are expanding their residency at The O2.",
+          "Backstreet's back, again!",
+          "It's part of The O2's 20th anniversary celebrations next year."
         ]
       ]
     },
     {
-      "title": "Dolly Parton Looms Large Over Thanksgiving Weekend, Thanks to U2 Halftime & Soul Train Awards Duet",
+      "title": "Calvin Harris and Dua Lipa’s ‘One Kiss’ Passes 1 Billion Views on YouTube",
       "source": "billboard.com",
       "chats": [
         [
-          "Apparently Dolly Parton was everywhere over Thanksgiving weekend.",
-          "Of course she was. Dolly makes every holiday better.",
-          "U2 halftime and a Soul Train Awards duet. Busy weekend for her."
-        ]
-      ]
-    },
-    {
-      "title": "Two California friends set Guinness World Records title by assembling the 11,695-piece LEGO World Map in - The Times of India",
-      "source": "google.com",
-      "chats": [
-        [
-          "Two friends in California built the 11,695 piece LEGO World Map.",
-          "And it got them a Guinness record? That's amazing.",
-          "Turned their childhood LEGO love into a world record. Goals."
-        ]
-      ]
-    },
-    {
-      "title": "11-year-old Ludhiana girl sets Guinness World Record with 86 hula hoop spins on hair bun - Gulf News",
-      "source": "google.com",
-      "chats": [
-        [
-          "Did you see the 11 year old who hula hoops with her hair bun?",
-          "With her hair? How is that even possible?",
-          "86 spins on her bun, and it's a Guinness World Record."
-        ]
-      ]
-    },
-    {
-      "title": "Caracas parade breaks Guinness record as 13,919 join world’s largest band - Yahoo",
-      "source": "google.com",
-      "chats": [
-        [
-          "Caracas just set a record for the world's largest marching band.",
-          "How many people are we talking?",
-          "13,919 musicians. Imagine trying to tune all those."
-        ]
-      ]
-    },
-    {
-      "title": "At 97, Habima theater’s Lea Koenig is Guinness World Records’ oldest active stage actress - The Jerusalem Post",
-      "source": "google.com",
-      "chats": [
-        [
-          "Apparently a 97 year old actress is the oldest active stage actress.",
-          "That's incredible. Still taking bows at 97!",
-          "Lea Koenig, and Guinness made it official. Total legend."
+          "One Kiss by Calvin Harris and Dua Lipa just hit a billion YouTube views.",
+          "That song never gets old.",
+          "A billion! Instant summer vibes even in December."
         ]
       ]
     },
@@ -116,97 +237,64 @@
       "source": "google.com",
       "chats": [
         [
-          "Did you hear a Lucid electric SUV went 623 miles on one charge?",
-          "Zero charging stops? That's a world record for sure.",
-          "Drove right across France. My phone can't last a day."
+          "Did you hear an electric SUV went 623 miles on one charge?",
+          "No way, without stopping to charge at all?",
+          "The Lucid Gravity did it across France. Guinness record, too."
         ]
       ]
     },
     {
-      "title": "Wigan man starts 144-hour piano marathon in world record attempt - BBC",
+      "title": "World’s largest marching band features 13,919 musicians - Egyptian Gazette",
       "source": "google.com",
       "chats": [
         [
-          "A man in Wigan started a 144 hour piano marathon.",
-          "Six days of piano? His fingers must be so tired.",
-          "It's a world record attempt. Hope he takes requests."
+          "Venezuela just set a record for the world's largest marching band.",
+          "How many people are we talking?",
+          "13,919 musicians! Imagine the noise."
         ]
       ]
     },
     {
-      "title": "Two men scale Ecuador mountain for record-breaking chess game - AccuWeather",
+      "title": "Gurugram man juggles golf ball between two clubs for 8 km, sets Guinness World Record - India Today",
       "source": "google.com",
       "chats": [
         [
-          "Two guys climbed a mountain in Ecuador just to play chess.",
-          "That's one way to get some peace and quiet for a game.",
-          "And it was a record breaking chess game, apparently."
+          "A guy juggled a golf ball on two clubs for 8 km.",
+          "Eight km? I can't juggle for eight seconds.",
+          "He got a Guinness World Record for it. Seriously impressive."
         ]
       ]
     },
     {
-      "title": "‘The Voice’ live show recap: Top 8 goes viral for TikTok Night - Gold Derby",
+      "title": "Cat stows away in Amazon return package for 600-mile adventure - upi",
       "source": "google.com",
       "chats": [
         [
-          "Did you catch The Voice Top 8 on TikTok Night?",
-          "I heard it went viral. Fun theme for the live show.",
-          "Sounds like TikTok songs did great on the big stage."
+          "A cat stowed away in an Amazon return box!",
+          "Oh no, where did it end up?",
+          "It went on a 600 mile adventure. Talk about express shipping."
         ]
       ]
     },
     {
-      "title": "'Pureungil' Goes Viral by Word of Mouth... No. 1 on Netflix Global Top 10 Non-English Shows - 스포츠조선",
+      "title": "AI avatar Emma goes viral after creepy meltdown when asked to repeat letter ‘A’ 100 times - Moneycontrol.com",
       "source": "google.com",
       "chats": [
         [
-          "Okay, Pureungil hit No. 1 on Netflix's global non English list.",
-          "Just from word of mouth? That's how you know it's good.",
-          "Adding it to the watch list for the weekend."
+          "Did you see that AI avatar Emma glitch out?",
+          "What happened to it?",
+          "Someone asked it to say the letter A 100 times and it melted down."
         ]
       ]
     },
     {
-      "title": "Shah Rukh Khan Named India’s Top Star In Annual IMDb Ranking",
-      "source": "deadline.com",
-      "chats": [
-        [
-          "Shah Rukh Khan topped IMDb's Indian star ranking again.",
-          "He's always number one. People love him.",
-          "His movie King comes out Dec. 24, so the hype is real."
-        ]
-      ]
-    },
-    {
-      "title": "‘Inter Alia’ Broadway Review: Rosamund Pike Energizes Tale Of Conflicted Allegiances To Toxic Boys",
-      "source": "deadline.com",
-      "chats": [
-        [
-          "Rosamund Pike is on Broadway in a play called Inter Alia.",
-          "Oh, I'd love to see her live on stage.",
-          "The review says she's playful and energetic. Sounds great."
-        ]
-      ]
-    },
-    {
-      "title": "How to Make an Aqua Splash with Pantone s 2027 Color of the Year",
-      "source": "eonline.com",
-      "chats": [
-        [
-          "Pantone picked an aqua shade for 2027 color of the year.",
-          "Aqua feels fresh after Cloud Dancer this year.",
-          "Maybe our showroom needs an aqua splash somewhere."
-        ]
-      ]
-    },
-    {
-      "title": "Middleton Ford goes viral with its videos of costumed chaos - In Business Madison",
+      "title": "Hungover dad goes viral after accidentally appearing in Gal Gadot film at McDonald’s - Discover SWNS",
       "source": "google.com",
       "chats": [
         [
-          "Did you see the Middleton Ford costumed chaos videos?",
-          "A car dealer going viral with costumes? I'm in.",
-          "Way more fun than the usual car commercial."
+          "A dad accidentally ended up in a Gal Gadot movie at McDonald's.",
+          "Wait, just by grabbing food?",
+          "Yep, and he was hungover. Now he's gone viral."
         ]
       ]
     },
@@ -215,31 +303,53 @@
       "source": "google.com",
       "chats": [
         [
-          "Apparently a sea lion wandered up to a California fire station.",
-          "Just showed up for a visit? That's adorable.",
-          "Maybe he wanted a tour of the trucks."
+          "A sea lion wandered into a California fire station.",
+          "Ha, was it reporting for duty?",
+          "Just stopping by for a visit, apparently. Cutest recruit ever."
         ]
       ]
     },
     {
-      "title": "Mall of America bags a Guinness world record on Black Friday - Chain Store Age",
+      "title": "Loose zebra caught on camera in Oklahoma City - Egyptian Gazette",
       "source": "google.com",
       "chats": [
         [
-          "Mall of America set a Guinness record on Black Friday.",
-          "Of course it happened at the biggest mall around.",
-          "Minnesotans really made Black Friday count this year."
+          "Someone filmed a loose zebra in Oklahoma City.",
+          "A zebra? Just strolling around town?",
+          "Caught right on camera. Not your usual traffic stripes."
         ]
       ]
     },
     {
-      "title": "‘The Muppet Christmas Carol’ Director Brian Henson Pays Tribute to Michael Caine, His ‘Delightful’ Ebenezer Scrooge",
-      "source": "variety.com",
+      "title": "Watch: IIT Bombay Student's Hostel Room Tour Goes Viral Over Stunning Lake View - NDTV",
+      "source": "google.com",
       "chats": [
         [
-          "Brian Henson shared memories of making The Muppet Christmas Carol.",
-          "That movie is a holiday must in my house.",
-          "He called Scrooge delightful. Time for a rewatch this month."
+          "A student's hostel room tour went viral for its lake view.",
+          "Dorm with a view? Mine faced a parking lot.",
+          "It overlooks Powai Lake at IIT Bombay. Gorgeous."
+        ]
+      ]
+    },
+    {
+      "title": "Middleton Ford goes viral with its videos of costumed chaos - In Business Madison",
+      "source": "google.com",
+      "chats": [
+        [
+          "A Ford dealership is going viral with costumed chaos videos.",
+          "Car ads in costumes? I'd watch that.",
+          "Middleton Ford in Wisconsin. Way more fun than a regular ad."
+        ]
+      ]
+    },
+    {
+      "title": "Bath & Body Works’ 15th Annual Candle Day Is Back With New TikTok-Inspired Scents at the Year’s Lowest Prices",
+      "source": "billboard.com",
+      "chats": [
+        [
+          "Bath and Body Works Candle Day starts December 3.",
+          "Oh, I always stock up on those 3 wick candles.",
+          "They've got new TikTok inspired scents this year too."
         ]
       ]
     }
