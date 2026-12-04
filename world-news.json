@@ -1,213 +1,150 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "items": [
     {
-      "title": "Spotify Wrapped 2026: Bad Bunny reigns but Drake, Bieber, The Weeknd chart globally",
+      "title": "Timothée Chalamet Reveals It Was His Idea to Sing in Dune 3",
+      "source": "eonline.com",
+      "chats": [
+        [
+          "Did you see Timothee Chalamet sings in Dune 3?",
+          "Wait, really? In the desert epic?",
+          "He says it was his own idea too. Bold move."
+        ],
+        [
+          "Still thinking about Chalamet singing in Dune.",
+          "Honestly I want to hear it before I judge.",
+          "Same. Maybe he serenades a sandworm."
+        ],
+        [
+          "Would you ever pitch singing in a serious movie?",
+          "Only if nobody could hear me in the theatre.",
+          "Ha, he pitched it and they actually said yes."
+        ]
+      ]
+    },
+    {
+      "title": "Critics Choice Awards 2027 Nominations: See the Complete List",
+      "source": "eonline.com",
+      "chats": [
+        [
+          "The Critics Choice nominations are out today.",
+          "Oh nice, awards season is officially here.",
+          "Matt Damon was on the main photo for the list."
+        ],
+        [
+          "Apparently this is the 32nd Critics Choice Awards.",
+          "Thirty two years already? Wow.",
+          "Feels like awards season starts earlier every year."
+        ],
+        [
+          "Do you ever watch the nominees before the show?",
+          "I try, then I watch one and give up.",
+          "Same, I mostly just watch for the outfits."
+        ]
+      ]
+    },
+    {
+      "title": "‘Spider-Man: Brand New Day’ Adds New Scenes Ahead of ‘Doomsday’: Doctor Doom Captures [SPOILER] and an ‘X-Men’ Villain Emerges",
+      "source": "variety.com",
+      "chats": [
+        [
+          "Did you hear Spider-Man Brand New Day is back with new scenes?",
+          "A re-release with extra footage? Fun.",
+          "They call it Brand New Brand New Day. Love it."
+        ],
+        [
+          "Apparently the new Spider-Man scenes set up Doomsday.",
+          "Doctor Doom shows up?",
+          "Yep, and an X-Men villain too. No spoilers though."
+        ],
+        [
+          "Would you go see a movie again just for new scenes?",
+          "For Spider-Man? Probably, with popcorn.",
+          "Same, any excuse for a theatre night."
+        ]
+      ]
+    },
+    {
+      "title": "Barry Manilow Returns to Las Vegas Stage To Kick Off Holiday Season With His Swinging Cover of Record-Breaking Christmas Classic",
+      "source": "billboard.com",
+      "chats": [
+        [
+          "Barry Manilow is back on stage in Las Vegas.",
+          "Kicking off the holidays? Classic.",
+          "He did a swinging cover of a big Christmas hit."
+        ],
+        [
+          "Okay, Barry Manilow opened his Vegas holiday run Thursday.",
+          "He just never stops, does he?",
+          "He also paid tribute to another chart icon."
+        ],
+        [
+          "Would you see Barry Manilow in Vegas for Christmas?",
+          "Honestly yes, that sounds so cozy.",
+          "Fireplace at home after? Perfect night."
+        ]
+      ]
+    },
+    {
+      "title": "Céline Dion announces 2 new concerts — but they're not in Canada",
       "source": "cbc.ca",
       "chats": [
         [
-          "Did you see Spotify Wrapped dropped? Bad Bunny is top artist again.",
-          "That makes five times now, right? That is wild.",
-          "A record fifth time. The man basically owns everyone's headphones."
+          "Celine Dion announced two new concerts.",
+          "Amazing! Where?",
+          "London, Hyde Park, July 2027. Not Canada sadly."
         ],
         [
-          "Apparently three of the most streamed artists on Spotify are Canadian.",
-          "Let me guess, Drake, Bieber and The Weeknd?",
-          "Yep, all three charting globally. Not bad for us up here."
+          "Apparently Celine is headlining British Summer Time.",
+          "That is a huge festival.",
+          "Two nights, July 8 and 9. Lineup still coming."
         ],
         [
-          "Still thinking about my Wrapped. Would you post yours or keep it private?",
-          "I'd post it, even the embarrassing songs.",
-          "Same. If Bad Bunny can top it five times, I can share my weird picks."
+          "Would you fly to London to see Celine?",
+          "For Celine? I might start saving now.",
+          "My heart will go on... to Hyde Park."
         ]
       ]
     },
     {
-      "title": "'Audio twin' addition to Spotify's annual Wrapped year-in-review stirs excitement and unease",
-      "source": "cbc.ca",
+      "title": "Bruno Mars Wins Hearts in Spanish During Triumphant Return to Estadio GNP Seguros: ‘¡Te Quiero Mucho México!’",
+      "source": "billboard.com",
       "chats": [
         [
-          "Okay, did you hear Spotify Wrapped added an audio twin this year?",
-          "Like someone out there with the same taste as you?",
-          "Exactly. Some people love it and some find it a little unsettling."
+          "Did you see Bruno Mars in Mexico City?",
+          "He always puts on a great show.",
+          "He spoke Spanish to the crowd. They loved it."
         ],
         [
-          "Apparently the audio twin thing is stirring up mixed feelings.",
-          "I get it, it's fun but also kind of strange.",
-          "Excitement and unease at once, which is very on brand for the internet."
+          "Apparently Bruno Mars is doing five nights at one stadium.",
+          "Five nights? That is wild.",
+          "Same venue he opened two years ago, too."
         ],
         [
-          "Would you want to meet your Spotify audio twin?",
-          "Maybe for coffee, if they like good music.",
-          "Imagine you both just sit there humming the same songs."
+          "Would you learn a language for a concert?",
+          "I'd at least learn thank you.",
+          "He said te quiero mucho Mexico. Sweet."
         ]
       ]
     },
     {
-      "title": "HBO’s Harry Potter Reboot Unveils Its First Official Photos, But Not Everyone Is Impressed",
-      "source": "boredpanda.com",
+      "title": "Cynthia Erivo Continues Her Bond Theme Campaign & Clarifies One Important Detail: ‘I’m Not Interested in Playing Bond’",
+      "source": "billboard.com",
       "chats": [
         [
-          "Did you see HBO dropped the first photos from the Harry Potter series?",
-          "I did! Big deal for anyone who grew up on the books.",
-          "And not everyone is impressed, so the comments are lively."
+          "Cynthia Erivo still wants to sing a Bond theme.",
+          "She would crush a Bond song.",
+          "She told Fallon she is not trying to play Bond."
         ],
         [
-          "Apparently some fans are excited the show can include book details.",
-          "That's the best part, the movies had to skip so much.",
-          "Exactly, a series has way more room for the little stuff."
+          "Apparently people thought Cynthia Erivo wanted to be 007.",
+          "Ha, how did that happen?",
+          "She cleared it up. She just wants the theme song."
         ],
         [
-          "Are you watching the new Harry Potter show or sticking with the movies?",
-          "I'll give it a shot, nostalgia wins every time.",
-          "Same. I'll judge it from the couch with a blanket and tea."
-        ]
-      ]
-    },
-    {
-      "title": "‘The Morning Show’ Season 5: Apple Drops First Look at Jennifer Aniston and Reese Witherspoon in Final Episodes and Sets Spring Release Date",
-      "source": "variety.com",
-      "chats": [
-        [
-          "Did you hear The Morning Show final season comes March 31?",
-          "Already? I'm not ready for it to end.",
-          "Apple dropped a first look at Aniston and Witherspoon too."
-        ],
-        [
-          "Apparently The Morning Show starts with two episodes, then weekly.",
-          "Weekly drops, so no binging this time.",
-          "Finale lands May 26, so it's a whole spring thing."
-        ],
-        [
-          "Do you like weekly episodes or would you rather binge the whole season?",
-          "Weekly is nice, gives you something to look forward to.",
-          "Plus more time to chat about it here on Wednesdays."
-        ]
-      ]
-    },
-    {
-      "title": "Hans Zimmer on Scoring ‘Dune: Part Three,’ ‘Harry Potter’ and Why His Emotional Journey Is Just Getting Started",
-      "source": "variety.com",
-      "chats": [
-        [
-          "Did you see Hans Zimmer is scoring Dune Part Three and Harry Potter?",
-          "That man is everywhere. Love his music though.",
-          "He's on a world tour right now too, with fireworks and drones."
-        ],
-        [
-          "Apparently Hans Zimmer just played an outdoor show in Qatar.",
-          "Fireworks and a drone show? That sounds epic.",
-          "He was showing off the desert view on his laptop after the show."
-        ],
-        [
-          "Would you go see a Hans Zimmer concert?",
-          "Absolutely, movie music live must give you chills.",
-          "I'd just sit there pretending I'm in a desert epic."
-        ]
-      ]
-    },
-    {
-      "title": "Olivia Rodrigo on Internet Boundaries, Taking a Break, Wanting Her Music in the ‘Glee’ Reboot and More: ‘I Have a Few Inklings’ About the Next Album",
-      "source": "variety.com",
-      "chats": [
-        [
-          "Did you see Olivia Rodrigo is mid world tour right now?",
-          "Yeah, the Unraveled tour, totally sold out.",
-          "86 dates and she's playing to 20,000 fans a night."
-        ],
-        [
-          "Apparently Olivia Rodrigo wants her music in the Glee reboot.",
-          "Oh, that would actually be perfect for Glee.",
-          "She also says she has a few inklings about the next album."
-        ],
-        [
-          "How would you handle 86 tour dates?",
-          "I'd need a nap after every single show.",
-          "She did her interview in pajamas, so I think she agrees."
-        ]
-      ]
-    },
-    {
-      "title": "Ella Langley and Olivia Dean Dominate Variety’s Hitmakers’ Top 25 Songs of 2026",
-      "source": "variety.com",
-      "chats": [
-        [
-          "Did you see Variety's top songs of 2026 list?",
-          "Let me guess, Ella Langley and Olivia Dean everywhere?",
-          "Yep. Langley alone has four songs on the list."
-        ],
-        [
-          "Apparently two years ago Olivia Dean was still up and coming.",
-          "And now she has two songs in the top 10?",
-          "Superstar status. Women totally dominated this year."
-        ],
-        [
-          "Do you have a favourite song from this year?",
-          "Hard to pick, but something by Ella Langley for sure.",
-          "Good choice, four songs on one list is no fluke."
-        ]
-      ]
-    },
-    {
-      "title": "Marvel Unveils Ultra-Rare ‘Avengers: Doomsday’ Trading Cards Featuring Autographed Cards From Chris Evans, Florence Pugh and Pedro Pascal",
-      "source": "variety.com",
-      "chats": [
-        [
-          "Did you see Marvel has Avengers Doomsday trading cards coming?",
-          "Trading cards? Like the ones we had as kids?",
-          "Ultra rare ones, with autographs from Chris Evans and Pedro Pascal."
-        ],
-        [
-          "Apparently it's the first card ever of Robert Downey Jr as Doctor Doom.",
-          "Still can't get over him playing Doom.",
-          "Florence Pugh has autographed cards in there too."
-        ],
-        [
-          "Would you hunt for a rare signed Marvel card?",
-          "Only if I found one by luck in a pack.",
-          "Imagine pulling a Pedro Pascal autograph on a coffee break."
-        ]
-      ]
-    },
-    {
-      "title": "Netflix House In Las Vegas To Feature Willy Wonka Chocolate Factory Tour, ‘Squid Game’ Challenge",
-      "source": "deadline.com",
-      "chats": [
-        [
-          "Did you hear Netflix House is opening in Las Vegas?",
-          "Netflix has its own house now?",
-          "Third one, and you can tour Willy Wonka's chocolate factory."
-        ],
-        [
-          "Apparently Netflix House Vegas will have a Squid Game challenge.",
-          "A fun version, I hope.",
-          "It ties into a new animated Charlie vs. the Chocolate Factory."
-        ],
-        [
-          "Would you rather do the Wonka tour or the Squid Game challenge?",
-          "Wonka for sure, I'm there for the chocolate.",
-          "Same. Opening next summer, so maybe a road trip idea."
-        ]
-      ]
-    },
-    {
-      "title": "‘MobLand’ Adds Stanley Tucci As Series Regular, Confirms Season 3 Returning Cast",
-      "source": "deadline.com",
-      "chats": [
-        [
-          "Did you see Stanley Tucci joined MobLand season 3?",
-          "Oh, he's great in everything.",
-          "He's going up against Tom Hardy and Pierce Brosnan."
-        ],
-        [
-          "Apparently Tucci is playing a new opponent for the Harrigans.",
-          "That's going to be a fun showdown.",
-          "And the main cast is confirmed returning for season 3."
-        ],
-        [
-          "Would you watch a show just because Stanley Tucci is in it?",
-          "Honestly yes, the Devil Wears Prada guy can do no wrong.",
-          "Big Night fans unite. Paramount+ just got my attention."
+          "Who would you pick to sing the next Bond theme?",
+          "Honestly her voice fits it perfectly.",
+          "Agreed. Big dramatic notes, very Bond."
         ]
       ]
     },
@@ -216,439 +153,460 @@
       "source": "cbc.ca",
       "chats": [
         [
-          "Did you hear who won MasterChef Canada season 9?",
-          "No, who took it?",
-          "A Haida Nation aunty from B.C., mom of 13 with big aunty energy."
+          "MasterChef Canada has a winner for Season 9.",
+          "Oh, who won?",
+          "A Haida Nation aunty from B.C. Mom of 13!"
         ],
         [
-          "Apparently the MasterChef Canada winner gets $100,000.",
-          "Plus the title of top home cook, nice.",
-          "Cooking for 13 kids is great training, I'd say."
+          "Apparently the MasterChef Canada winner had big aunty energy.",
+          "That is the best kind of energy.",
+          "She takes home 100 thousand dollars too."
         ],
         [
-          "Could you ever do a show like MasterChef Canada?",
-          "Not with those judges watching me plate things.",
-          "I'd bring big aunty energy and hope for the best."
+          "Could you cook on MasterChef under pressure?",
+          "I'd panic over the toast.",
+          "Imagine cooking for 13 kids. Pressure is easy."
         ]
       ]
     },
     {
-      "title": "Snoop Dogg Checks In For Christmas With All-Star Special",
-      "source": "billboard.com",
-      "chats": [
-        [
-          "Did you catch Snoop Dogg's Christmas special on NBC?",
-          "Snoop doing Christmas? That's a mood.",
-          "It's called Christmas Music Snoop, with Gwen Stefani and Jamie Foxx."
-        ],
-        [
-          "Apparently Kristin Chenoweth was on the Snoop Christmas special too.",
-          "That's quite a lineup mix.",
-          "Nicole Scherzinger and October London were in it as well."
-        ],
-        [
-          "Would you put Snoop on the office holiday playlist?",
-          "Why not, it's festive and laid back.",
-          "Perfect for sitting by a fireplace, honestly."
-        ]
-      ]
-    },
-    {
-      "title": "Elle Fanning Is Engaged to Gus Wenner After 3 Years of Dating",
-      "source": "eonline.com",
-      "chats": [
-        [
-          "Did you see Elle Fanning got engaged?",
-          "Oh nice, to who?",
-          "Gus Wenner, after three years of dating."
-        ],
-        [
-          "Apparently Elle Fanning and Gus Wenner have been together three years.",
-          "That's a sweet timeline for an engagement.",
-          "Holiday season engagements always feel extra cozy."
-        ],
-        [
-          "Do you think celebrity weddings are fun to follow?",
-          "Totally, I love seeing the dresses.",
-          "Elle Fanning's style is great, it'll be gorgeous."
-        ]
-      ]
-    },
-    {
-      "title": "Zendaya Reveals What She’s Most Grateful for After a Milestone Year",
-      "source": "eonline.com",
-      "chats": [
-        [
-          "Did you see Zendaya talking about what she's grateful for?",
-          "After the year she had? Must be a lot.",
-          "She called 2026 a milestone year."
-        ],
-        [
-          "Apparently Zendaya has been reflecting on her big 2026.",
-          "The Euphoria star always seems so grounded.",
-          "Feeling euphoric, as the headline put it."
-        ],
-        [
-          "What's one thing you're grateful for this year?",
-          "Honestly, good coffee and a warm office.",
-          "Same. Simple wins count too."
-        ]
-      ]
-    },
-    {
-      "title": "In Rare Interview, Britney Spears Calls Her 45th Birthday ‘Forever’ Zine a ‘Trip Down Memory Lane’",
-      "source": "billboard.com",
-      "chats": [
-        [
-          "Did you hear Britney Spears made a zine for her 45th birthday?",
-          "A zine? That's so retro.",
-          "It's called Forever, full of throwback pics."
-        ],
-        [
-          "Apparently Britney says her old photos are from before social media.",
-          "When people told a story with outfits instead.",
-          "She called it a trip down memory lane."
-        ],
-        [
-          "Would you make a zine of your old photos?",
-          "Maybe, if I can find the ones that aren't blurry.",
-          "Bring back the disposable camera era, I say."
-        ]
-      ]
-    },
-    {
-      "title": "Does Taylor Swift Plan to Tour Again in 2028? She Says...",
-      "source": "eonline.com",
-      "chats": [
-        [
-          "Okay, did you hear Taylor Swift is asked about touring in 2028?",
-          "Please tell me she's going back out.",
-          "She says she isn't in her touring era just yet."
-        ],
-        [
-          "Apparently there were rumors about another Taylor Swift tour.",
-          "The fans never stop hoping.",
-          "She's taking her time, which seems fair after the last one."
-        ],
-        [
-          "If Taylor toured again, would you try for tickets?",
-          "Only if I could survive the online queue.",
-          "I'd set ten alarms and bring snacks."
-        ]
-      ]
-    },
-    {
-      "title": "Ashley Tisdale s Daughter, 5, Makes Acting Debut on Phineas & Ferb",
-      "source": "eonline.com",
-      "chats": [
-        [
-          "Did you see Ashley Tisdale's daughter is on Phineas and Ferb?",
-          "No way, how old is she?",
-          "Just five, and it's her acting debut."
-        ],
-        [
-          "Apparently Ashley Tisdale can't believe her daughter did it.",
-          "That's adorable, Ashley voiced on that show too.",
-          "Keeping it in the family, very sweet."
-        ],
-        [
-          "Would you let your kid start acting at five?",
-          "For a cartoon voice? Sounds fun actually.",
-          "No makeup, no early calls, just a mic."
-        ]
-      ]
-    },
-    {
-      "title": "Julia Roberts Reveals the Sweet Advice Son Henry Once Gave Her",
-      "source": "eonline.com",
-      "chats": [
-        [
-          "Did you see Julia Roberts shared advice her son Henry gave her?",
-          "Aw, kids can be so wise.",
-          "She basically said she's just a mom listening to her son."
-        ],
-        [
-          "Apparently Julia Roberts loves telling stories about her kids.",
-          "She seems like such a down to earth mom.",
-          "The headline even riffed on her Notting Hill line."
-        ],
-        [
-          "What's the best advice a kid ever gave you?",
-          "Probably to stop worrying and have a snack.",
-          "Honestly solid life advice."
-        ]
-      ]
-    },
-    {
-      "title": "‘Grinch’ Child Star, 33, Goes Viral for Dressing Up as Iconic Character - The Daily Beast",
-      "source": "google.com",
-      "chats": [
-        [
-          "Did you see the Grinch child star dressed up as the Grinch?",
-          "Wait, the little Cindy Lou Who?",
-          "Yep, now 33 and going viral in the costume."
-        ],
-        [
-          "Apparently the Grinch kid flipped roles for the costume.",
-          "That's a fun twist on the holidays.",
-          "People loved it, it went totally viral."
-        ],
-        [
-          "Would you rather be the Grinch or Cindy Lou Who for a party?",
-          "The Grinch, the costume is way funnier.",
-          "Green face paint all December, sounds like commitment."
-        ]
-      ]
-    },
-    {
-      "title": "Yo, Adrian! 'Rocky' turns 50 and his blue-collar symbol of spirit has never been greater in Philly - Bedford Gazette",
-      "source": "google.com",
-      "chats": [
-        [
-          "Did you know Rocky just turned 50?",
-          "Fifty years? I need to sit down.",
-          "Philly is celebrating him as a blue collar symbol."
-        ],
-        [
-          "Apparently Rocky's spirit has never been bigger in Philadelphia.",
-          "Those museum steps must be packed.",
-          "Yo, Adrian is still the line everyone shouts."
-        ],
-        [
-          "Would you run the Rocky steps if you visited Philly?",
-          "Of course, arms up at the top.",
-          "I'd need a hot drink and a nap after."
-        ]
-      ]
-    },
-    {
-      "title": "Slopaganda is Oxford's 2026 word of the year",
+      "title": "She won Drag Race and she's headed to Heated Rivalry — but first, Priyanka's releasing a documentary",
       "source": "cbc.ca",
       "chats": [
         [
-          "Did you hear Oxford's word of the year?",
-          "No, what is it this time?",
-          "Slopaganda. Low quality AI content spread online."
+          "Priyanka has a new documentary on CBC Gem.",
+          "The Drag Race winner? Love her.",
+          "It's called Priyanka! What's My Name?"
         ],
         [
-          "Apparently slopaganda means junk made by AI on social media.",
-          "That's a pretty perfect name for it.",
-          "Oxford University Press picked it for 2026."
+          "Apparently Priyanka is headed to Heated Rivalry.",
+          "Wow, she's everywhere.",
+          "The doc also follows her trips to Guyana."
         ],
         [
-          "Do you think slopaganda will catch on as a word?",
-          "It's so fun to say, it might.",
-          "I'm using it next time I scroll something silly."
+          "Do you like short docs like Priyanka's?",
+          "Yes, perfect for one evening.",
+          "Short, fun and Canadian. Easy pick."
         ]
       ]
     },
     {
-      "title": "AI avatar Emma goes viral after creepy meltdown when asked to repeat letter ‘A’ 100 times - Moneycontrol.com",
+      "title": "Noah Cyrus Reveals Favorite Part of Sister Miley Cyrus Wedding",
+      "source": "eonline.com",
+      "chats": [
+        [
+          "Noah Cyrus talked about Miley's wedding.",
+          "Oh, what did she say?",
+          "She shared her favourite part of the day."
+        ],
+        [
+          "Still thinking about Noah Cyrus and the wedding chat.",
+          "Sisters at a wedding, so sweet.",
+          "Family weddings always have the best moments."
+        ],
+        [
+          "What's your favourite part of any wedding?",
+          "The dance floor, no question.",
+          "Cake for me. Every time."
+        ]
+      ]
+    },
+    {
+      "title": "Kim Kardashian Regrets Not Buying This “Dream” $14 Million Item",
+      "source": "eonline.com",
+      "chats": [
+        [
+          "Kim Kardashian regrets not buying something.",
+          "What could Kim not buy?",
+          "A dream item for 14 million dollars."
+        ],
+        [
+          "Apparently Kim's missed item was historic.",
+          "History at that price? Wow.",
+          "She said she's bummed she skimmed past it."
+        ],
+        [
+          "What would your dream splurge be?",
+          "A cabin with a giant fireplace.",
+          "Way cheaper than 14 million, too."
+        ]
+      ]
+    },
+    {
+      "title": "Jason Momoa, Lisa Bonet s Son Nakoa-Wolf Reveals Mom s Acting Advice",
+      "source": "eonline.com",
+      "chats": [
+        [
+          "Jason Momoa's son shared acting advice from Lisa Bonet.",
+          "Nice, what did she tell him?",
+          "He shared it at the Dune Part Three premiere."
+        ],
+        [
+          "Apparently Nakoa-Wolf Momoa is getting into acting.",
+          "Talented family, makes sense.",
+          "The acting apple didn't fall far, they said."
+        ],
+        [
+          "Would you take career advice from your parents?",
+          "Depends on the topic, honestly.",
+          "If mom was Lisa Bonet, I'd listen."
+        ]
+      ]
+    },
+    {
+      "title": "Emma Watson Tears Up Over Harry Potter During Rare Public Appearance",
+      "source": "eonline.com",
+      "chats": [
+        [
+          "Emma Watson teared up over Harry Potter.",
+          "Aw, at a public event?",
+          "A rare appearance, honouring director Chris Columbus."
+        ],
+        [
+          "Apparently Emma Watson got emotional about the films.",
+          "Those movies were her childhood.",
+          "Ours too, kind of."
+        ],
+        [
+          "Do you still rewatch Harry Potter?",
+          "Every December, by the fire.",
+          "Perfect cozy movie marathon."
+        ]
+      ]
+    },
+    {
+      "title": "Lindsay Lohan Reveals What She d Gift to Her Most Iconic Characters",
+      "source": "eonline.com",
+      "chats": [
+        [
+          "Lindsay Lohan said what gifts she'd give her characters.",
+          "That is such a fun idea.",
+          "Holiday gifts for her most iconic roles."
+        ],
+        [
+          "Still thinking about Lindsay Lohan's gift picks.",
+          "Mean Girls gifts would be fun.",
+          "Some pink, on Wednesdays, obviously."
+        ],
+        [
+          "What gift would you give your favourite movie character?",
+          "A warm blanket for anyone in a snowy film.",
+          "Spoken like a true fireplace person."
+        ]
+      ]
+    },
+    {
+      "title": "Tell Me Lies Branden Cook, Katherine Hughes Are Married",
+      "source": "eonline.com",
+      "chats": [
+        [
+          "Branden Cook and Katherine Hughes got married.",
+          "From Tell Me Lies? Aw.",
+          "No lie, the wedding happened. Congrats to them."
+        ],
+        [
+          "Apparently the Tell Me Lies stars tied the knot.",
+          "On screen to real life, cute.",
+          "Their fans must be thrilled."
+        ],
+        [
+          "Would you date a coworker from a show?",
+          "Easier to run lines together, I guess.",
+          "Ha, built in rehearsal partner."
+        ]
+      ]
+    },
+    {
+      "title": "Happy 25th Birthday, Music Streaming: A Tribute to the Service That Started It All (Guest Column)",
+      "source": "billboard.com",
+      "chats": [
+        [
+          "Music streaming just turned 25.",
+          "Twenty five years? Feels newer.",
+          "It started with Rhapsody in December 2001."
+        ],
+        [
+          "Apparently Rhapsody set the template for streaming.",
+          "I barely remember Rhapsody.",
+          "They called it little remembered. Fair."
+        ],
+        [
+          "Do you miss buying CDs?",
+          "Sometimes, I liked the cases.",
+          "Now it's all playlists in your pocket."
+        ]
+      ]
+    },
+    {
+      "title": "'Audio twin' addition to Spotify's annual Wrapped year-in-review stirs excitement and unease",
+      "source": "cbc.ca",
+      "chats": [
+        [
+          "Spotify Wrapped has a new audio twin thing.",
+          "What is that?",
+          "It matches you with someone who listens like you."
+        ],
+        [
+          "Apparently the audio twin got mixed reactions.",
+          "Some excited, some uneasy?",
+          "Yep, both. Fun and a bit strange."
+        ],
+        [
+          "Would you want to meet your audio twin?",
+          "Only if they like my road trip songs.",
+          "Imagine a whole office of twins."
+        ]
+      ]
+    },
+    {
+      "title": "PlayStation Breaks Guinness World Record Again, Retains Title as \"Best-Selling Home Video Game Console Brand Ever\" - 玩具人 TOY PEOPLE",
       "source": "google.com",
       "chats": [
         [
-          "Did you see the AI avatar Emma that glitched on camera?",
-          "No, what happened?",
-          "Someone asked her to say the letter A 100 times and she melted down."
+          "PlayStation broke a Guinness record again.",
+          "For what this time?",
+          "Best selling home console brand ever."
         ],
         [
-          "Apparently the Emma avatar is super realistic, which made it creepier.",
-          "Uncanny valley stuff, yikes.",
-          "People called the meltdown creepy and it went viral."
+          "Apparently PlayStation sold over 561 million consoles.",
+          "That's a lot of controllers too.",
+          "And a lot of late nights gaming."
         ],
         [
-          "Would you trust an AI avatar to answer your calls?",
-          "Not after seeing that clip.",
-          "I'll stick with real people saying hi on the phone."
+          "Which PlayStation was your favourite?",
+          "The first one, pure nostalgia.",
+          "Same, those memory cards were tiny."
         ]
       ]
     },
     {
-      "title": "The Lucid Gravity Just Went Over 600 Miles On One Charge. (By Driving Very Slowly) - InsideEVs",
+      "title": "GTA VI Guinness World Record: Most Critically Acclaimed Game Ever at 99 on Metacritic - stupidDOPE",
       "source": "google.com",
       "chats": [
         [
-          "Did you see the Lucid Gravity SUV set a Guinness range record?",
-          "An electric SUV? How far?",
-          "623 miles across France on one charge."
+          "GTA VI got a Guinness record.",
+          "For sales?",
+          "Most critically acclaimed game, 99 on Metacritic."
         ],
         [
-          "Apparently the Lucid record drive took 27 hours.",
-          "Because they drove really slowly, right?",
-          "Yep, slow and steady, zero charging stops."
+          "Apparently GTA VI scored a 99.",
+          "That almost never happens.",
+          "Hard to beat that, honestly."
         ],
         [
-          "Would you sit in a car 27 hours just for a record?",
-          "Only with good snacks and podcasts.",
-          "And a heated seat, obviously."
+          "Would you take a day off for a big game?",
+          "Maybe a cozy weekend instead.",
+          "Snacks, couch, fireplace on. Ideal."
         ]
       ]
     },
     {
-      "title": "World's largest marching band features 13,919 musicians - upi",
-      "source": "google.com",
-      "chats": [
-        [
-          "Did you hear Venezuela set a record for the largest marching band?",
-          "How many people are we talking?",
-          "13,919 musicians. Guinness World Record."
-        ],
-        [
-          "Apparently that marching band beat the old record by a mile.",
-          "Imagine trying to keep them in step.",
-          "Nearly fourteen thousand people, one huge parade."
-        ],
-        [
-          "Would you join a band that big?",
-          "Sure, I'd hide in the back with a triangle.",
-          "Honestly with that many, nobody would hear a wrong note."
-        ]
-      ]
-    },
-    {
-      "title": "Gurugram man juggles golf ball between two clubs for 8 km, sets Guinness World Record - India Today",
-      "source": "google.com",
-      "chats": [
-        [
-          "Did you see the guy who juggled a golf ball for 8 km?",
-          "Juggled how?",
-          "Between two golf clubs while walking. Guinness record."
-        ],
-        [
-          "Apparently the golf ball juggler is from Gurugram, India.",
-          "I can't even bounce a ball five times.",
-          "He went the full 8 km without dropping it."
-        ],
-        [
-          "What weird record would you try to set?",
-          "Longest time sipping one coffee.",
-          "I think we'd both crush that one."
-        ]
-      ]
-    },
-    {
-      "title": "Cat stows away in Amazon return package for 600-mile adventure - upi",
-      "source": "google.com",
-      "chats": [
-        [
-          "Did you hear about the cat in the Amazon return package?",
-          "No! Was it okay?",
-          "It stowed away for a 600 mile adventure."
-        ],
-        [
-          "Apparently the cat went 600 miles in a return box.",
-          "Cats really will climb into any box.",
-          "That's one well travelled kitty."
-        ],
-        [
-          "Would you check every box before mailing now?",
-          "After this story, absolutely.",
-          "Box check, then tape. New rule."
-        ]
-      ]
-    },
-    {
-      "title": "Wandering sea lion visits California fire station - upi",
-      "source": "google.com",
-      "chats": [
-        [
-          "Did you see a sea lion wandered into a California fire station?",
-          "A sea lion? Visiting firefighters?",
-          "Just showed up for a visit, apparently."
-        ],
-        [
-          "Apparently the sea lion was just roaming around near the station.",
-          "Maybe it wanted a tour.",
-          "Firefighters get the best visitors."
-        ],
-        [
-          "What would you do if a sea lion walked into our office?",
-          "Offer it a spot by the fireplace display.",
-          "It'd be the coziest sea lion in Ontario."
-        ]
-      ]
-    },
-    {
-      "title": "Middleton Ford goes viral with its videos of costumed chaos - In Business Madison",
-      "source": "google.com",
-      "chats": [
-        [
-          "Did you see Middleton Ford's viral costume videos?",
-          "A car dealership? Going viral?",
-          "Yep, videos full of costumed chaos."
-        ],
-        [
-          "Apparently people love Middleton Ford's goofy costume ads.",
-          "Way more fun than normal car ads.",
-          "Chaos sells, I guess."
-        ],
-        [
-          "Would you dress up in a costume for a company video?",
-          "Only if it was a fireplace costume.",
-          "A walking fireplace, that would go viral for sure."
-        ]
-      ]
-    },
-    {
-      "title": "44 Festive Photos Shared On Threads That Will Get You Into The Christmas Spirit",
+      "title": "14 Photos That Highlight The Cinematic Difference Between ‘Dune’ Adaptations As Fans Argue Which Is Better",
       "source": "boredpanda.com",
       "chats": [
         [
-          "Did you see those festive photos going around on Threads?",
-          "The Christmas ones? So cozy.",
-          "String lights, candles in windows, paper stars."
+          "Fans are comparing the two Dune movies again.",
+          "Lynch versus Villeneuve, classic debate.",
+          "There are photos showing the differences side by side."
         ],
         [
-          "Apparently the post says ordinary places look magical this time of year.",
-          "It's true, the lights change everything.",
-          "Pine and cinnamon in the cold air, yes please."
+          "Apparently one fan said both look marvelous.",
+          "That's the friendliest take.",
+          "Lots of people are still divided though."
         ],
         [
-          "What's your favourite holiday decoration?",
-          "Honestly a crackling fireplace beats everything.",
-          "Can't argue with that, we're in the right business."
+          "Which Dune do you prefer?",
+          "The new ones, the sound is huge.",
+          "The old one has its charm too."
         ]
       ]
     },
     {
-      "title": "Bath & Body Works Candle Day Is Coming Soon: $9.95 3-Wick Candles Deal",
-      "source": "eonline.com",
+      "title": "Man uses golf clubs to juggle a golf ball for nearly 5 miles - upi",
+      "source": "google.com",
       "chats": [
         [
-          "Did you hear Bath and Body Works Candle Day is coming?",
-          "The big 3 wick sale?",
-          "Yep, $9.95 for the 3 wick candles."
+          "A man juggled a golf ball on clubs for nearly 5 miles.",
+          "Wait, juggled the whole way?",
+          "Yep, walking and keeping it up. Guinness record."
         ],
         [
-          "Apparently Candle Day is the best candle sale of the year.",
-          "I always end up buying way too many.",
-          "Stock up season is officially here."
+          "Apparently the golf juggler is from India.",
+          "How do you even practise that?",
+          "Lots of patience and lost balls, I'd guess."
         ],
         [
-          "What candle scent would you grab first?",
-          "Something like pine or fireside.",
-          "Fireside, naturally. Very on brand."
+          "Could you juggle a golf ball for one minute?",
+          "I couldn't do five seconds.",
+          "Five miles is pure focus."
         ]
       ]
     },
     {
-      "title": "JoJo Siwa s Next Career Move Revealed",
-      "source": "eonline.com",
+      "title": "The Lucid Gravity set a Guinness World Record by travelling 623 miles on one charge - Top Gear",
+      "source": "google.com",
       "chats": [
         [
-          "Did you see JoJo Siwa is back with Dance Moms?",
-          "Really? After all this time?",
-          "A decade later, in the New Era season 3 trailer."
+          "An electric SUV went 623 miles on one charge.",
+          "That's huge for an EV.",
+          "The Lucid Gravity. It's a Guinness record."
         ],
         [
-          "Apparently JoJo Siwa says welcome to California in the trailer.",
-          "Ha, she got her start there as a kid.",
-          "The spin off debuts on Thursday."
+          "Apparently the Lucid record was ahead of a French launch.",
+          "So it's heading to France?",
+          "Yep, nice way to make an entrance."
         ],
         [
-          "Would you ever go back to your first job for fun?",
-          "Maybe for a day, just for the memories.",
-          "Like a reunion episode, minus the cameras."
+          "Would 623 miles make you go electric?",
+          "That covers a lot of road trips.",
+          "Toronto to way past Ottawa and back."
+        ]
+      ]
+    },
+    {
+      "title": "Bombardier Global 8000 becomes fastest civilian aircraft in service since Concorde - ET Infra",
+      "source": "google.com",
+      "chats": [
+        [
+          "A business jet is the fastest since Concorde.",
+          "Which one?",
+          "Bombardier's Global 8000. Two world records."
+        ],
+        [
+          "Apparently the Global 8000 went supersonic in testing.",
+          "A business jet? That's wild.",
+          "Fastest civilian plane in service now."
+        ],
+        [
+          "Would you fly on a jet that fast?",
+          "Only if snacks come quick too.",
+          "Lunch over before takeoff ends."
+        ]
+      ]
+    },
+    {
+      "title": "MSC World Asia Sets Guinness World Record for Most Nationalities on a Slide - Cruise Critic",
+      "source": "google.com",
+      "chats": [
+        [
+          "A cruise ship set a record for a water slide.",
+          "A slide record? How?",
+          "Most nationalities on a slide. MSC World Asia."
+        ],
+        [
+          "Apparently they set the record before any passengers boarded.",
+          "So the crew did it?",
+          "Seems so. Fun first week on the job."
+        ],
+        [
+          "Would you go on a cruise with a giant slide?",
+          "Yes, I'd ride it all day.",
+          "Count me in. Sunscreen too."
+        ]
+      ]
+    },
+    {
+      "title": "Couple Goes Viral For Turning A 'Rage Room' Into A Cleaning Session - Yahoo",
+      "source": "google.com",
+      "chats": [
+        [
+          "A couple turned a rage room into a cleaning session.",
+          "They cleaned instead of smashing?",
+          "Yep, and it went viral."
+        ],
+        [
+          "Apparently people loved the rage room cleaning video.",
+          "That's so wholesome.",
+          "Most relaxing rage room ever."
+        ],
+        [
+          "Would you smash things or tidy up?",
+          "Honestly, tidying sounds calming.",
+          "Same, I'd organize the plates."
+        ]
+      ]
+    },
+    {
+      "title": "South Carolina baker's sourdough takes over refrigerator: See video - USA Today",
+      "source": "google.com",
+      "chats": [
+        [
+          "A baker's sourdough took over her fridge.",
+          "Took over how?",
+          "It grew so big there's video of it."
+        ],
+        [
+          "Apparently the sourdough video is all over the internet.",
+          "Bread with ambition.",
+          "South Carolina baker, very active starter."
+        ],
+        [
+          "Have you ever tried sourdough?",
+          "Once. Mine never rose like that.",
+          "Maybe ours needs a warmer spot by the fire."
+        ]
+      ]
+    },
+    {
+      "title": "World's smallest film camera is under an inch tall - upi",
+      "source": "google.com",
+      "chats": [
+        [
+          "Someone made the world's smallest film camera.",
+          "How small?",
+          "Under an inch tall!"
+        ],
+        [
+          "Apparently the tiny camera actually uses film.",
+          "That's adorable and clever.",
+          "Imagine loading film into that."
+        ],
+        [
+          "Would you buy a mini film camera?",
+          "For fun photos, sure.",
+          "Just don't lose it in your pocket."
+        ]
+      ]
+    },
+    {
+      "title": "This Ohio city holds a world record for its Christmas light display - The Statehouse News Bureau",
+      "source": "google.com",
+      "chats": [
+        [
+          "An Ohio city holds a record for Christmas lights.",
+          "A whole city? Wow.",
+          "It's a world record light display."
+        ],
+        [
+          "Apparently people travel just to see the Ohio lights.",
+          "I believe it, that's a road trip.",
+          "Bring cocoa for the drive."
+        ],
+        [
+          "Do you go big on Christmas lights at home?",
+          "A few strands, nothing record level.",
+          "Nice and cozy counts too."
+        ]
+      ]
+    },
+    {
+      "title": "Childhood friends' toy car journey to Boston sets world record - Worcester Telegram",
+      "source": "google.com",
+      "chats": [
+        [
+          "Childhood friends drove a toy car to Boston.",
+          "A toy car? All that way?",
+          "And it set a world record."
+        ],
+        [
+          "Apparently the toy car trip was by old school friends.",
+          "That's a fun friendship goal.",
+          "Best road trip story ever."
+        ],
+        [
+          "Would you do a silly trip with old friends?",
+          "Yes, as long as there's heat in the car.",
+          "Toy cars probably don't have heaters."
         ]
       ]
     }
