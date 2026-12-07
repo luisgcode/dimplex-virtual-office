@@ -11370,7 +11370,9 @@ function awLight(x, anon){
    A burst of confetti from the photo you picked, a gold "VOTED!" stamp lands on it, and after a moment the next
    category slides in. Finishing all of them gets a confetti rain. Only on this screen, it changes nothing in the world. */
 var AW_FX_COL = ["#d4a72c", "#c8202f", "#1f7a45", "#ffffff", "#f2c94c", "#e2708f"];
-var AW_RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* not gated on reduced motion: many office PCs have Windows animations off and then nobody would see it (Luis wants it
+   fun). It is short, one shot and only after a click, nothing loops or moves the page */
+var AW_RM = false;
 function awFxLayer(){ var d = document.createElement("div"); d.className = "aw-fx"; document.body.appendChild(d); setTimeout(function(){ d.remove(); }, 3200); return d; }
 function awBurst(L, x, y, n, spread){
   if (AW_RM) return;
