@@ -6210,6 +6210,22 @@ function chatter(a, b, t, casualOnly){
     if (L && CHAT_RECENT.indexOf(key) < 0) C.push({ w:go.w, key:key, lines:L, ev:e });
   });
 
+  /* Dec 7 episode: most desk chats today are about the mystery cake (Luis: the topic has to be obvious all day) */
+  if (EP.id === "cake" && EP.day === dayKey() && !a.remote && !b.remote && !a.guest && !b.guest && DAY.h >= 8.4 && DAY.h < 16.6) {
+    if (!EP.reveal) {
+      if (a.id !== "allyson" && b.id !== "allyson") {
+        add(4, "ck1", [["Any news on the cake?", "Did anyone claim the cake yet?", "Still no note on the cake?"], ["Nothing. Still a mystery.", "Not yet. Nobody knows.", "No note, no name, nothing."], ["This is killing me lol", "Someone has to know!", "Best mystery of the year lol"]]);
+        add(4, "ck2", [["Who do you think brought the cake?", "My theory: a client sent the cake.", "I think the cake is for a birthday."], ["Honestly? No idea.", "Could be! But whose?", "Then where's the card?"], ["We'll find out eventually.", "The plot thickens lol", "Detective mode on lol"]]);
+        add(3.5, "ck3", [["Have you tried the cake?", "Did you take a piece of the cake?", "Be honest. Have you had cake today?"], ["Me? No! Have you?", "Not me. It's not ours!", "Nope. I'm being good."], ["No! lol", "Same lol", "Me too. Very good lol"]]);
+        add(3.5, "ck4", [["The cake looks smaller than this morning.", "Is the cake shrinking?", "I swear there was more cake before."], ["It's the angle.", "Really? I hadn't noticed lol", "Must be your imagination lol"], ["Sure, the angle lol", "Hmm lol", "If you say so lol"]]);
+        add(3, "ck5", [["I keep walking past that cake.", "That cake keeps calling my name.", "I can see the cake from here."], ["Stay strong lol", "Don't look at it lol", "Same. It's right by the printers."], ["Trying my best lol", "Too late, I looked lol", "Every single print lol"]]);
+        add(3, "ck6", [["Should we ask Erica about the cake?", "Maybe Allyson knows whose cake it is.", "Should someone send an email about the cake?"], ["She's in meetings all day.", "Good idea. Later though.", "Subject line: is this your cake? lol"], ["Later then.", "Let's wait a bit.", "I'd read that email lol"]]);
+      }
+    } else {
+      add(4, "ck7", [["So the cake was Allyson's all along!", "I can't believe the cake was for us.", "Allyson brought the cake for everyone!"], ["The whole day lol", "And we were scared to touch it lol", "And nobody asked her lol"], ["Best cake ever.", "Next time we ask first lol", "Lesson learned lol"]]);
+      add(3, "ck8", [["Did you get a slice before it was gone?", "Was the cake good?", "That cake was amazing."], ["Maybe a tiny one lol", "So good. Chocolate and roses.", "I may have had one lol"], ["Same here lol", "Everyone had one lol", "Me too lol"]]);
+    }
+  }
   /* 2. the time of day */
   var k = DAY.key, BD = cap(bd), COLD = simWx(WT()).temp !== null && simWx(WT()).temp <= 5;
   if (k === "early" || k === "morning") {
@@ -8640,13 +8656,13 @@ function itfixDue(T, next){
 var EP = { day:-1, id:null, beats:[], k:0, cur:null, flood:0, taken:0, stack:null };
 /* the office thermostat, on the left wall near the entrance (the Dec 4 episode is about it) */
 var THERMO = { pos:new V3(-2.77, 1.42, 6.2), spot:new V3(-2.3, 0, 6.2), g:null };
-var EP_DATES = { 20261203:"printer", 20261204:"thermo" };
+var EP_DATES = { 20261203:"printer", 20261204:"thermo", 20261207:"cake" };
 var EP_TEST = ((location.search || "").match(/[?&]ep=(\w+)/) || [])[1];
 window.__ep = function(){ var C = EP.cur; return { id:EP.id, k:EP.k, n:EP.beats.length, cur:C ? fmtH(C.b.h) + " step " + C.i : null, flood:!!EP.flood, taken:!!EP.taken, h:+DAY.h.toFixed(3), says:SAYS.slice(-6).map(function(x){ return (x.p && x.p.id) + ": " + x.text; }), carla:BY.carla && BY.carla.state, sam:BY.itsam && BY.itsam.state }; };
 function epOk(q, t){ return q && !q.remote && q.state === "sit" && !q.trip && visAt(q, t) && !q.chatWith && !q.answering && !(q.busyUntil > t) && !(rollAt(q, t) > 0) && !(q.act && (q.act.plan || q.act.n === "vcall")); }
 function epSlots(dk){
   if (EP.day === dk) return;
-  EP.day = dk; EP.k = 0; EP.cur = null; EP.flood = 0; EP.taken = 0;
+  EP.day = dk; EP.k = 0; EP.cur = null; EP.flood = 0; EP.taken = 0; EP.eaten = 0; EP.reveal = false;
   EP.id = EP_TEST || EP_DATES[worldDateKey()] || null;
   EP.beats = EP.id && EP_SCRIPTS[EP.id] ? EP_SCRIPTS[EP.id] : [];
 }
@@ -8654,6 +8670,7 @@ function epPrinterDown(){ return EP.id === "printer" && !EP.flood && EP.day === 
 /* where a walk goes: a spot and what to face */
 function epWhere(q, w, off){
   if (w === "printer") { var pr = LIFE.printers[1]; return { spot:pr.spot.clone().add(new V3(off || 0, 0, 0)), face:pr.g.position.clone() }; }
+  if (w === "cake") return { spot:LIFE.counter.spot.clone().add(new V3(off || 0, 0, 0)), face:LIFE.counter.g.position.clone().setY(0.9) };
   if (w === "thermo") return { spot:THERMO.spot.clone().add(new V3(off || 0, 0, 0)), face:THERMO.pos.clone() };
   var o = BY[w]; return { spot:new V3(o.side * 0.95, 0, o.seat.z + 0.3), face:new V3(o.seat.x + o.side * 0.5, 1, o.seat.z) };
 }
@@ -8720,6 +8737,7 @@ function thermoBuild(){
 }
 function epDraw(t){
   if (!THERMO.g && typeof scene !== "undefined") thermoBuild();
+  cakeDraw();
   if (EP.id !== "printer" || !LIFE.printers.length) { if (EP.stack) EP.stack.visible = false; return; }
   var pr1 = LIFE.printers[1];
   if (!EP.stack) { EP.stack = add(G.box, M("#f4f3ee", { roughness:0.75 }), 0.21, 0.1, 0.28, 0, 0.7, -0.3, pr1.g, false); EP.stack.userData.dyn = true; EP.stack.visible = false; }
@@ -8732,6 +8750,36 @@ function epDraw(t){
   EP.stack.visible = !!EP.flood && !EP.taken;
   if (EP.stack.visible) { EP.stack.scale.y = h / 0.1; EP.stack.position.y = 0.668 + h / 2; }
 }
+/* the Dec 7 mystery cake: on the counter by the printers, 8 slices that go one by one, crumbs at the end */
+function cakeDraw(){
+  if (!LIFE.counter) return;
+  if (!EP.cake) {
+    var g = new T.Group(); g.position.set(-0.12, 0.79, -0.04); LIFE.counter.g.add(g);
+    var plate = new T.Mesh(new T.CylinderGeometry(0.17, 0.15, 0.012, 28), M("#f4f4f2", { roughness:0.35 })); plate.position.y = 0.006; g.add(plate);
+    var sponge = M("#5b3420", { roughness:0.8 }), icing = M("#f7e9ef", { roughness:0.5 }), rose = M("#e2708f", { roughness:0.5 });
+    var sl = [];
+    for (var i = 0; i < 8; i++) {
+      var w = new T.Group(); g.add(w);
+      var a0 = i * Math.PI / 4;
+      var b = new T.Mesh(new T.CylinderGeometry(0.12, 0.12, 0.075, 6, 1, false, a0, Math.PI / 4), sponge); b.position.y = 0.05; w.add(b);
+      var top = new T.Mesh(new T.CylinderGeometry(0.122, 0.122, 0.014, 6, 1, false, a0, Math.PI / 4), icing); top.position.y = 0.094; w.add(top);
+      var am = a0 + Math.PI / 8, r = new T.Mesh(new T.SphereGeometry(0.014, 10, 8), rose); r.position.set(Math.sin(am) * 0.09, 0.107, Math.cos(am) * 0.09); w.add(r);
+      sl.push(w);
+    }
+    var cr = new T.Group(); g.add(cr);
+    for (var j = 0; j < 9; j++) { var c = new T.Mesh(new T.BoxGeometry(0.012, 0.008, 0.012), sponge); c.position.set(Math.cos(j * 2.1) * 0.06 * (1 + j % 3) / 2, 0.016, Math.sin(j * 2.1) * 0.06 * (1 + j % 3) / 2); cr.add(c); }
+    g.traverse(function(o){ o.userData.dyn = true; });
+    EP.cake = { g:g, sl:sl, cr:cr };
+  }
+  var on = EP.id === "cake";
+  EP.cake.g.visible = on;
+  if (!on) return;
+  var left = 8 - (EP.eaten || 0);
+  EP.cake.sl.forEach(function(w, i){ w.visible = i < left; });
+  EP.cake.cr.visible = left <= 0;
+}
+function epEat(n){ return ["do", function(){ EP.eaten = Math.min(8, (EP.eaten || 0) + (n || 1)); }]; }
+function epAte(n){ return function(){ EP.eaten = Math.min(8, (EP.eaten || 0) + (n || 1)); }; }
 var EP_SCRIPTS = {};
 EP_SCRIPTS.printer = [
   { h:8.67, who:["carla", "debbie"], s:[["say", "carla", "Big day today! Two hundred event brochures to print."], ["say", "debbie", "Ooh, good luck. The printer's been a little moody this week."], ["say", "carla", "Then I'll ask it nicely lol"]] },
@@ -8775,6 +8823,35 @@ EP_SCRIPTS.thermo = [
   { h:15.25, who:["stephanie", "debbie"], s:[["say", "stephanie", "I really felt it go down though."], ["say", "debbie", "And I felt it go up lol"]] },
   { h:15.75, who:["olivia", "carla"], s:[["say", "olivia", "Should we tell Erica?"], ["say", "carla", "She's in a meeting. Let's tell her Monday lol"]] },
   { h:16.25, who:["debbie", "stephanie"], s:[["walk", "debbie", "thermo", 4, "Turning up the heat for Monday", "point"], ["back", "debbie"], ["say", "stephanie", "You know it's not connected, right? lol"], ["say", "debbie", "I know. It's for Monday lol"]] }
+];
+EP_SCRIPTS.cake = [
+  { h:8.5, who:["debbie", "olivia"], s:[["say", "debbie", "Did you see? There's a cake on the counter by the printers.", 3.4], ["say", "olivia", "A whole cake? Whose is it?"], ["say", "debbie", "No idea. No note, nothing."], ["say", "olivia", "A mystery cake. I like it already lol"]] },
+  { h:8.75, who:["carla", "stephanie"], s:[["walk", "carla", "cake", 9, "Looking at the mystery cake", "point"], ["back", "carla"], ["say", "stephanie", "Well? What kind is it?"], ["say", "carla", "Chocolate. With little pink roses on top.", 3.2], ["say", "stephanie", "Roses? Is it someone's birthday?"], ["say", "carla", "No name anywhere. I checked twice lol"], ["say", "stephanie", "Twice? lol"], ["say", "carla", "It's a very nice cake, okay? lol"]] },
+  { h:9.0, who:["erica", "allyson"], s:[["say", "erica", "Is it someone's birthday today?"], ["say", "allyson", "Not that I know of. Why?"], ["say", "erica", "There's a cake by the printers and nobody knows whose it is.", 3.6], ["say", "allyson", "Oh! Is it a nice one?"], ["say", "erica", "Very nice. Nobody's touched it yet."], ["say", "allyson", "Hmm. Interesting lol"]] },
+  { h:9.25, who:["olivia", "luis"], s:[["say", "olivia", "Luis, did you bring the cake?"], ["say", "luis", "What cake?"], ["say", "olivia", "The one by the printers! Chocolate, pink roses.", 3.2], ["say", "luis", "Not me. But now I really want to know lol"], ["say", "olivia", "Join the club lol"]] },
+  { h:9.5, who:["stephanie", "debbie"], s:[["walk", "stephanie", "cake", 8, "Taking a look at the cake", "point"], ["back", "stephanie"], ["say", "debbie", "Did you take a piece?"], ["say", "stephanie", "No way. What if it's for a meeting?", 3.2], ["say", "debbie", "Good point. Nobody touch it."], ["say", "stephanie", "Nobody touch it lol"]] },
+  { h:9.75, who:["carla", "olivia", "debbie"], s:[["say", "carla", "Okay, theories. Who brought the cake?"], ["say", "olivia", "Someone's leaving and it's a surprise?", 3.2], ["say", "debbie", "Or a work anniversary?"], ["say", "carla", "Or a client sent it to say thanks!", 3.2], ["say", "olivia", "Then it's for everyone, right?"], ["say", "debbie", "Maybe. But what if it isn't?"], ["say", "carla", "Then we wait. We're good at waiting lol"]] },
+  { h:10.0, who:["erica", "allyson"], s:[["walk", "erica", "cake", 5, "Checking the cake on the way to a meeting", "point"], ["arrive", "erica"], ["say", "erica", "Still no note!"], ["back", "erica"], ["say", "allyson", "Any clues?"], ["say", "erica", "Just a lot of frosting lol"], ["say", "allyson", "The best kind of clue lol"]] },
+  { h:10.25, who:["debbie", "olivia"], miss:epAte(1), s:[["walk", "debbie", "cake", 10, "Getting paper from the counter"], ["arrive", "debbie"], ["wait", 6], epEat(1), ["back", "debbie"], ["say", "olivia", "Is the cake still there?"], ["say", "debbie", "Still there. Still looking amazing.", 3.2], ["say", "olivia", "And nobody's brave enough to try it?"], ["say", "debbie", "Nobody lol"]] },
+  { h:10.6, who:["stephanie", "carla"], s:[["say", "stephanie", "Is it just me, or is the cake a little smaller?", 3.4], ["say", "carla", "Really? I don't think so."], ["say", "stephanie", "Hmm. Maybe it's the angle."], ["say", "carla", "It's definitely the angle lol"]] },
+  { h:11.0, who:["carla", "stephanie"], miss:epAte(1), s:[["walk", "carla", "cake", 10, "Refilling the printer paper"], ["arrive", "carla"], ["wait", 6], epEat(1), ["back", "carla"], ["say", "stephanie", "So? Any news on the cake?"], ["say", "carla", "Nope. Nobody has touched it."], ["say", "stephanie", "Not even a tiny bit?"], ["say", "carla", "Not even a tiny bit lol"]] },
+  { h:11.33, who:["erica", "debbie", "olivia"], s:[["say", "erica", "Okay, I have to ask. Whose cake is that?"], ["say", "debbie", "We've been asking all morning!"], ["say", "olivia", "Nobody knows. It just appeared.", 3.0], ["say", "erica", "Should I send an email to the team?"], ["say", "debbie", "And say what? Found, one cake? lol", 3.0], ["say", "erica", "Subject line: is this yours? lol"], ["say", "olivia", "I would open that email so fast lol"]] },
+  { h:11.75, who:["olivia", "luis"], miss:epAte(1), s:[["walk", "olivia", "cake", 9, "Grabbing sticky notes from the counter"], ["arrive", "olivia"], ["wait", 5], epEat(1), ["back", "olivia"], ["say", "luis", "Did you find out whose cake it is?"], ["say", "olivia", "Not yet. It's still sitting there, all alone.", 3.2], ["say", "luis", "Poor cake lol"], ["say", "olivia", "Poor cake lol"]] },
+  { h:12.08, who:["debbie", "stephanie"], s:[["say", "debbie", "Okay, the cake is definitely smaller."], ["say", "stephanie", "I told you! I said it this morning.", 3.0], ["say", "debbie", "So somebody is eating it."], ["say", "stephanie", "Not me!"], ["say", "debbie", "Not me either! lol"], ["say", "stephanie", "Then who?? lol"]] },
+  { h:12.5, who:["stephanie", "carla"], miss:epAte(1), s:[["walk", "stephanie", "cake", 9, "Getting a napkin from the counter"], ["arrive", "stephanie"], ["wait", 5], epEat(1), ["back", "stephanie"], ["say", "carla", "Lunch time. Anyone thinking about the cake?"], ["say", "stephanie", "Me? Not at all lol"], ["say", "carla", "Me neither. Not even a little lol"]] },
+  { h:12.83, who:["allyson", "erica"], s:[["say", "allyson", "Busy morning! I've barely left my desk."], ["say", "erica", "So you missed the whole cake mystery?"], ["say", "allyson", "The cake by the printers? Is it good?", 3.2], ["say", "erica", "Nobody knows! Nobody's tried it."], ["say", "allyson", "Really? Huh."], ["say", "erica", "I know. Such a shame lol"]] },
+  { h:13.25, who:["erica", "debbie"], miss:epAte(1), s:[["walk", "erica", "cake", 9, "Checking the printer"], ["arrive", "erica"], ["wait", 5], epEat(1), ["back", "erica"], ["say", "debbie", "Erica! You went to the cake!"], ["say", "erica", "I went to the printer. The cake just happens to be there lol", 3.6], ["say", "debbie", "Fair enough lol"]] },
+  { h:13.58, who:["carla", "olivia", "stephanie"], s:[["say", "carla", "Should we make a sign? Whose cake is this?", 3.2], ["say", "olivia", "With a big question mark!"], ["say", "stephanie", "And a pen, so the owner can sign it."], ["say", "carla", "I love it."], ["say", "olivia", "Nobody's going to sign it lol"], ["say", "stephanie", "Nobody's going to sign it lol"]] },
+  { h:14.0, who:["luis", "olivia"], miss:epAte(1), s:[["walk", "luis", "cake", 9, "Getting printer paper"], ["arrive", "luis"], ["wait", 5], epEat(1), ["back", "luis"], ["say", "olivia", "Luis, you were at the counter. Did you try it?", 3.2], ["say", "luis", "I just looked at it. From very close lol"], ["say", "olivia", "Respect lol"]] },
+  { h:14.33, who:["debbie", "stephanie", "erica"], s:[["say", "debbie", "There are like two slices left."], ["say", "erica", "Two?? It was a whole cake this morning!"], ["say", "stephanie", "And nobody has had any, right?"], ["say", "debbie", "Right."], ["say", "erica", "Right."], ["say", "stephanie", "Right lol"]] },
+  { h:14.75, who:["debbie", "olivia"], s:[["walk", "debbie", "cake", 7, "Counting the slices"], ["back", "debbie"], ["say", "olivia", "How many left now?"], ["say", "debbie", "Two. I counted. Only counted lol"], ["say", "olivia", "Just counted lol"]] },
+  { h:15.08, who:["carla", "erica"], s:[["say", "carla", "If the owner comes back now, what do we tell them?", 3.2], ["say", "erica", "That it was a very popular cake lol"], ["say", "carla", "Very, very popular lol"]] },
+  { h:15.42, who:["carla", "olivia"], miss:epAte(2), s:[["walk", "carla", "cake", 14, "Solving the cake mystery"], ["walk", "olivia", "cake", 12, "Solving the cake mystery", null, 0.6], ["arrive", "carla"], ["arrive", "olivia"], ["say", "carla", "Last two. Want to split the mystery?"], ["say", "olivia", "Only to solve the case lol"], epEat(2), ["wait", 3], ["back", "carla"], ["back", "olivia"]] },
+  { h:15.75, who:["stephanie", "debbie"], s:[["walk", "stephanie", "cake", 7, "Checking on the cake", "point"], ["arrive", "stephanie"], ["say", "stephanie", "It's gone. Only crumbs!"], ["back", "stephanie"], ["say", "debbie", "Gone gone?"], ["say", "stephanie", "Gone gone. And still no note lol"]] },
+  { h:16.08, who:["allyson", "debbie", "carla", "olivia"], miss:function(){ EP.reveal = true; },
+    s:[["say", "allyson", "Hey team, did anyone try the cake? I brought it this morning for everyone!", 4.0], ["do", function(){ EP.reveal = true; }], ["say", "debbie", "That was yours?!"], ["say", "allyson", "Of course! It's for the team. I just forgot the note lol", 3.6],
+       ["say", "carla", "We spent the whole day trying to figure it out lol", 3.2], ["say", "olivia", "It was delicious, by the way!"], ["say", "allyson", "Wait, there's none left?"], ["say", "debbie", "Just crumbs. Very popular cake lol"], ["say", "allyson", "Next time I'm bringing two lol"]] },
+  { h:16.33, who:["erica", "stephanie"], s:[["say", "erica", "So it was for everyone all along."], ["say", "stephanie", "And everyone had some."], ["say", "erica", "Without telling anyone lol"], ["say", "stephanie", "Best mystery ever lol"]] }
 ];
 var NEWS = [
   { id:"pizza", until:new Date(2026, 10, 24, 18).getTime(),
@@ -9017,7 +9094,7 @@ function renderLife(t, dt){
     if (pr.sheet.visible) pr.sheet.position.z = -0.12 - 0.16 * clamp((u - 2) / 3, 0, 1);
   });
   epDraw(t);
-  LIFE.tray.visible = TREATS.on;
+  LIFE.tray.visible = TREATS.on && EP.id !== "cake";
   LIFE.box.g.visible = !!BOXEV.on;
   if (!BOXEV.open) { LIFE.box.f1.rotation.x = 0; LIFE.box.f2.rotation.x = 0; }
   else { var bo = clamp((t - BOXEV.open) / 1.6, 0, 1); LIFE.box.f1.rotation.x = 2.2 * ease(bo); LIFE.box.f2.rotation.x = -2.2 * ease(bo); }
