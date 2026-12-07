@@ -11492,14 +11492,13 @@ function awRender(){
     noms.filter(notMine).forEach(function(x){ grid.appendChild(mk(x)); });
     awBody.appendChild(grid);
     var rest = week.filter(function(x){ return !nset[x.img] && notMine(x); });
-    var open = AW.allOpen === c.id || (mine[c.id] && !nset[mine[c.id]]);
-    var tg = el("button", "go ghost aw-all", open ? "Hide the other photos" : "See all the photos (" + rest.length + " more)"); tg.type = "button";
-    tg.addEventListener("click", function(){ AW.allOpen = open ? null : c.id; var k = awBody.scrollTop; awRender(); awBody.scrollTop = k; });
-    awBody.appendChild(tg);
-    if (open) {
-      awBody.appendChild(el("h3", "sec", "All the other photos"));
-      var g2 = el("div", "aw-grid"); rest.forEach(function(x){ g2.appendChild(mk(x)); }); awBody.appendChild(g2);
-    }
+    /* Luis, 7 Dec: the rest of the photos always show right under the nominees, no extra click */
+    var hAll = el("h3", "sec", "All the other photos (" + rest.length + ")"); hAll.id = "awAllPhotos";
+    var jump = el("button", "go aw-all", "See all the photos and vote for one that is not a nominee (" + rest.length + " more)"); jump.type = "button";
+    jump.addEventListener("click", function(){ hAll.scrollIntoView({ behavior:"smooth", block:"start" }); });
+    awBody.insertBefore(jump, awBody.lastChild.previousSibling);
+    awBody.appendChild(hAll);
+    var g2 = el("div", "aw-grid"); rest.forEach(function(x){ g2.appendChild(mk(x)); }); awBody.appendChild(g2);
   } else {
     week.filter(notMine).forEach(function(x){ grid.appendChild(mk(x)); });
     awBody.appendChild(grid);
