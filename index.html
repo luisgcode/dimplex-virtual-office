@@ -11293,6 +11293,8 @@ var AW_NOMS = {
 };
 function awNoms(c){ var l = AW_NOMS[c.id]; return l && l.length ? awPhotos().filter(function(x){ return l.indexOf(x.path) >= 0; }) : null; }
 function awNomView(c){
+  /* Luis, 7 Dec: while voting is open, "N nominees" takes you straight to voting in that category (nominees first, then every other photo) */
+  if (awCanVote() && AW.voter) { AW.nomView = null; AW.tab = "vote"; AW.step = AW.cats.indexOf(c) + 1; return awRender(); }
   awBody.textContent = ""; awTabs();
   var back = el("button", "go ghost", "Back"); back.type = "button"; back.addEventListener("click", function(){ AW.nomView = null; awRender(); }); awBody.appendChild(back);
   var box = el("div", "ms"), list = awNoms(c) || [];
@@ -11364,12 +11366,13 @@ function awShow(on){
 }
 document.getElementById("awClose").addEventListener("click", function(){ awShow(false); });
 window.addEventListener("keydown", function(e){ if (e.key !== "Escape" || awEl.hidden || (typeof WRAP !== "undefined" && (WRAP.el || Date.now() - (WRAP.closedAt || 0) < 300))) return; var lb = awBody.querySelector(".aw-light"); if (lb) lb.remove(); else awShow(false); });
-function awLight(x, anon){
+function awLight(x, anon, onVote, voted){
   var lb = el("div", "aw-light"); lb.setAttribute("role", "dialog"); lb.setAttribute("aria-label", "Photo");
   var c = el("button", "go ghost", "Back"); c.type = "button"; c.addEventListener("click", function(){ lb.remove(); }); lb.appendChild(c);
   var im = el("img"); im.src = x.img; im.alt = x.cap; lb.appendChild(im);
   lb.appendChild(el("p", "ms-title", x.cap));
   if (!anon) lb.appendChild(el("p", "ms-meta", awNames(x) + " · " + fmtTime(x.t)));
+  if (onVote) { var vb = el("button", "go", voted ? "Remove my vote" : "Vote for this photo"); vb.type = "button"; vb.addEventListener("click", function(){ lb.remove(); onVote(); }); lb.appendChild(vb); }
   awBody.appendChild(lb); awBody.scrollTop = 0; c.focus();
 }
 /* ---------- the vote celebration (Luis, 7 Dec: voting should be fun to do) ----------
@@ -11482,7 +11485,7 @@ function awRender(){
       awSetVote(c.id, on ? null : x.img); var k = awBody.scrollTop; awRender(); awBody.scrollTop = k;
       if (!on) awCelebrate(r, x.img, function(){ if (AW.tab === "vote" && AW.step === st) { AW.step++; awRender(); awBody.scrollTop = 0; if (AW.step > AW.cats.length) awFinale(); } });
     });
-    b.addEventListener("dblclick", function(){ awLight(x, true); });
+    b.addEventListener("dblclick", function(){ awLight(x, true, function(){ b.scrollIntoView({ block:"center" }); setTimeout(function(){ b.click(); }, 60); }, on); });
     return b;
   }
   var grid = el("div", "aw-grid");
