@@ -3341,7 +3341,8 @@ function simSeason(t){
   if (!SZ) return;
   if (!SEASONW.next) SEASONW.next = t + rand(8, 18);
   if (t < SEASONW.next || t <= SEASONW.until) return;
-  SEASONW.next = t + rand(35, 75);
+  var CAKEDAY = EP.id === "cake" && EP.day === dayKey() && DAY.h >= 8.4 && DAY.h < 16.6;
+  SEASONW.next = t + (CAKEDAY ? rand(6, 10) : rand(35, 75));
   var who = PEOPLE.filter(function(q){ return q.state === "sit" && !q.guest && visAt(q, t) && !q.chatWith && !sayAt(q, t) && !q.answering; });
   if (!who.length || teamCallNow() || chats.some(function(c){ return c.bubbles; })) return;
   var a0 = choose(who), near = who.filter(function(q){ return q !== a0 && Math.abs(q.z - a0.z) < 2.2; });
@@ -3355,12 +3356,15 @@ function simSeason(t){
   var text = choose(SZ.says.concat(extra)), reply = choose(SZ.replies);
   /* Dec 7 episode (Luis): the mystery cake is THE topic of the day, most small talk is about it */
   var hS = DAY.h;
-  if (EP.id === "cake" && EP.day === dayKey() && hS >= 8.4 && hS < 16.6 && R() < 0.85) {
+  if (CAKEDAY) {
     var CK = EP.reveal ? [["So the cake was Allyson's!", "All day we wondered lol"], ["Best cake mystery ever.", "Case closed lol"], ["Did you get a slice in the end?", "Maybe a tiny one lol"], ["Next time, a note on the cake please lol", "Or two cakes lol"]]
       : [["Still no name on the cake?", "Nothing. Total mystery."], ["Whose cake is that?", "Nobody knows lol"], ["Has anyone tried the cake?", "Not me! Not ours lol"], ["Is the cake getting smaller?", "It's the angle lol"], ["That cake looks so good.", "Don't look at it lol"], ["I just saw the cake again.", "Still no note?"],
-         ["Maybe the cake is for a meeting.", "Then why no note?"], ["Chocolate with pink roses...", "Stop it lol"], ["Who brings a cake and leaves no note?", "A mystery person lol"], ["Any news on the cake?", "Still a mystery."], ["I keep thinking about that cake.", "Same lol"], ["Should we just ask around?", "We've asked everyone lol"]];
+         ["Maybe the cake is for a meeting.", "Then why no note?"], ["Chocolate with pink roses...", "Stop it lol"], ["Who brings a cake and leaves no note?", "A mystery person lol"], ["Any news on the cake?", "Still a mystery."], ["I keep thinking about that cake.", "Same lol"], ["Should we just ask around?", "We've asked everyone lol"],
+         ["Did someone take a slice?", "Not me! Not me!"], ["The cake is still the main topic, huh?", "It's a big cake lol"], ["Do you think it's a client gift?", "Then where's the card?"], ["Who's guarding the cake?", "All of us, apparently lol"],
+         ["I heard there are fewer slices now.", "Nobody ate any though lol"], ["I'm not going near that cake.", "Same. Too tempting lol"], ["Cake update?", "No owner yet."], ["Maybe it's for a birthday.", "Whose though?"],
+         ["Should we put a sign on the cake?", "With a question mark lol"], ["I'd love to know who brought that cake.", "You and the whole office lol"], ["Chocolate cake on a Monday...", "Best Monday mystery lol"], ["Still nobody claimed the cake?", "Not a single person."]];
     if (!EP.reveal && (a0.id === "allyson" || (b0 && b0.id === "allyson"))) CK = null;
-    if (CK) { var pk = choose(CK); text = pk[0]; reply = pk[1]; if (!b0 && near.length) b0 = choose(near); SEASONW.next = t + rand(20, 40); }
+    if (CK) { var pk = choose(CK); text = pk[0]; reply = pk[1]; if (!b0 && near.length) b0 = choose(near); SEASONW.next = t + rand(10, 20); }
   }
   sayLater(a0, text, t, 2.4);
   if (b0) sayLater(b0, reply, t + 3.6, 2.4);
@@ -8862,6 +8866,25 @@ EP_SCRIPTS.cake = [
        ["say", "carla", "We spent the whole day trying to figure it out lol", 3.2], ["say", "olivia", "It was delicious, by the way!"], ["say", "allyson", "Wait, there's none left?"], ["say", "debbie", "Just crumbs. Very popular cake lol"], ["say", "allyson", "Next time I'm bringing two lol"]] },
   { h:16.33, who:["erica", "stephanie"], s:[["say", "erica", "So it was for everyone all along."], ["say", "stephanie", "And everyone had some."], ["say", "erica", "Without telling anyone lol"], ["say", "stephanie", "Best mystery ever lol"]] }
 ];
+/* Luis, 7 Dec: double the talk, anyone who opens the office for 5 minutes has to get the cake story */
+EP_SCRIPTS.cake = EP_SCRIPTS.cake.concat([
+  { h:11.17, who:["olivia", "stephanie"], s:[["say", "olivia", "I walked past the cake again."], ["say", "stephanie", "And?"], ["say", "olivia", "Still there. Still no note."], ["say", "stephanie", "It's like a museum piece lol"], ["say", "olivia", "Look, don't touch lol"]] },
+  { h:11.5, who:["carla", "debbie"], s:[["say", "carla", "What if it's a test? Like, who has the most self control?", 3.4], ["say", "debbie", "Then we're all winning lol"], ["say", "carla", "Are we though? lol"], ["say", "debbie", "Don't ask me that lol"]] },
+  { h:11.9, who:["stephanie", "luis"], s:[["say", "stephanie", "Luis, cake theory. Go."], ["say", "luis", "A thank you from a dealer?"], ["say", "stephanie", "Ooh, that's a good one."], ["say", "luis", "Or someone just likes us lol"], ["say", "stephanie", "I'll take that one lol"]] },
+  { h:12.25, who:["olivia", "carla"], s:[["say", "olivia", "I'm going to lunch. Text me if anyone claims the cake.", 3.4], ["say", "carla", "I'll send live updates lol"], ["say", "olivia", "Every slice lol"]] },
+  { h:12.67, who:["debbie", "erica"], s:[["say", "debbie", "Erica, did you order a cake for something?"], ["say", "erica", "Not that I remember. Why?"], ["say", "debbie", "There's one by the printers. Nobody knows whose."], ["say", "erica", "Then I'm not touching it lol"], ["say", "debbie", "That's what everyone says lol"]] },
+  { h:13.0, who:["carla", "stephanie"], s:[["say", "carla", "Half the cake is gone and nobody ate it."], ["say", "stephanie", "That's what I heard too."], ["say", "carla", "So where did it go?"], ["say", "stephanie", "Maybe Pixel? lol"], ["say", "carla", "Pixel can't reach the counter lol"]] },
+  { h:13.42, who:["olivia", "luis"], s:[["say", "olivia", "Luis, how many slices left?"], ["say", "luis", "Let me see... three?"], ["say", "olivia", "Three?? There were five a minute ago!"], ["say", "luis", "Don't look at me lol"]] },
+  { h:13.8, who:["debbie", "olivia"], s:[["say", "debbie", "I'm starting to feel sorry for the owner."], ["say", "olivia", "Me too. They'll come back to a tiny cake.", 3.2], ["say", "debbie", "We should leave them a nice note at least."], ["say", "olivia", "A note! The thing nobody else left lol"]] },
+  { h:14.17, who:["erica", "carla"], s:[["say", "erica", "Is the cake thing still going on?"], ["say", "carla", "All day! We're close to solving it."], ["say", "erica", "Are we though?"], ["say", "carla", "No. Not at all lol"]] },
+  { h:14.55, who:["stephanie", "luis"], s:[["say", "stephanie", "Okay, one more theory about the cake."], ["say", "luis", "Go."], ["say", "stephanie", "It's from Santa. Early delivery."], ["say", "luis", "Honestly that's the best one so far lol"]] },
+  { h:14.92, who:["olivia", "debbie"], s:[["say", "olivia", "Two slices left. I can see them from here.", 3.2], ["say", "debbie", "Don't look. Be strong."], ["say", "olivia", "I'm so strong lol"], ["say", "debbie", "So strong lol"]] },
+  { h:15.25, who:["stephanie", "erica"], s:[["say", "stephanie", "If nobody claims the cake by four, it's for everyone, right?", 3.6], ["say", "erica", "That sounds like a rule lol"], ["say", "stephanie", "It's a rule now lol"]] },
+  { h:15.6, who:["debbie", "luis"], s:[["say", "debbie", "The cake is gone. Only crumbs."], ["say", "luis", "Gone? Who had the last piece?"], ["say", "debbie", "Nobody, apparently lol"], ["say", "luis", "Classic lol"]] },
+  { h:15.92, who:["carla", "erica"], s:[["say", "carla", "Now we'll never know whose cake it was.", 3.0], ["say", "erica", "Some mysteries stay mysteries."], ["say", "carla", "Very deep, Erica lol"]] },
+  { h:16.2, who:["luis", "olivia"], s:[["say", "olivia", "Did you hear? The cake was Allyson's!"], ["say", "luis", "For the team? All day?"], ["say", "olivia", "All day lol"], ["say", "luis", "And we just had to ask her lol"]] },
+  { h:16.45, who:["debbie", "carla"], s:[["say", "debbie", "Same time next Monday? Mystery cake part two?", 3.2], ["say", "carla", "Only if it comes with a note lol"], ["say", "debbie", "Deal lol"]] }
+]).sort(function(a, b){ return a.h - b.h; });
 var NEWS = [
   { id:"pizza", until:new Date(2026, 10, 24, 18).getTime(),
     drift:["I heard it's pizza AND wings on the 24th!", "Apparently it's pizza, wings and dessert on the 24th.", "Someone said it's a full party on the 24th, pizza, wings, dessert, everything!"], lines:["Did you hear? Pizza on the 24th, from the Halloween win!", "Wait really?? Yay!", "Same week as the Christmas lunch too."] },
