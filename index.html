@@ -3353,6 +3353,15 @@ function simSeason(t){
   else if (tS !== null && tS <= -5) extra = ["It's " + tS + " out there. Hot chocolate weather.", "Too cold for snow, apparently."];
   else extra = ["Still no snow out there.", "We need some snow for the holidays."];
   var text = choose(SZ.says.concat(extra)), reply = choose(SZ.replies);
+  /* Dec 7 episode (Luis): the mystery cake is THE topic of the day, most small talk is about it */
+  var hS = DAY.h;
+  if (EP.id === "cake" && EP.day === dayKey() && hS >= 8.4 && hS < 16.6 && R() < 0.85) {
+    var CK = EP.reveal ? [["So the cake was Allyson's!", "All day we wondered lol"], ["Best cake mystery ever.", "Case closed lol"], ["Did you get a slice in the end?", "Maybe a tiny one lol"], ["Next time, a note on the cake please lol", "Or two cakes lol"]]
+      : [["Still no name on the cake?", "Nothing. Total mystery."], ["Whose cake is that?", "Nobody knows lol"], ["Has anyone tried the cake?", "Not me! Not ours lol"], ["Is the cake getting smaller?", "It's the angle lol"], ["That cake looks so good.", "Don't look at it lol"], ["I just saw the cake again.", "Still no note?"],
+         ["Maybe the cake is for a meeting.", "Then why no note?"], ["Chocolate with pink roses...", "Stop it lol"], ["Who brings a cake and leaves no note?", "A mystery person lol"], ["Any news on the cake?", "Still a mystery."], ["I keep thinking about that cake.", "Same lol"], ["Should we just ask around?", "We've asked everyone lol"]];
+    if (!EP.reveal && (a0.id === "allyson" || (b0 && b0.id === "allyson"))) CK = null;
+    if (CK) { var pk = choose(CK); text = pk[0]; reply = pk[1]; if (!b0 && near.length) b0 = choose(near); SEASONW.next = t + rand(20, 40); }
+  }
   sayLater(a0, text, t, 2.4);
   if (b0) sayLater(b0, reply, t + 3.6, 2.4);
   SEASONW.until = t + (b0 ? 7.2 : 3.8);
