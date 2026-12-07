@@ -8754,8 +8754,8 @@ function epDraw(t){
 function cakeDraw(){
   if (!LIFE.counter) return;
   if (!EP.cake) {
-    var g = new T.Group(); g.position.set(-0.12, 0.79, -0.04); LIFE.counter.g.add(g);
-    var plate = new T.Mesh(new T.CylinderGeometry(0.17, 0.15, 0.012, 28), M("#f4f4f2", { roughness:0.35 })); plate.position.y = 0.006; g.add(plate);
+    var g = new T.Group(); g.position.set(-0.11, 0.79, -0.03); g.scale.setScalar(1.3); LIFE.counter.g.add(g);
+    var plate = new T.Mesh(new T.CylinderGeometry(0.14, 0.13, 0.012, 28), M("#f4f4f2", { roughness:0.35 })); plate.position.y = 0.006; g.add(plate);
     var sponge = M("#5b3420", { roughness:0.8 }), icing = M("#f7e9ef", { roughness:0.5 }), rose = M("#e2708f", { roughness:0.5 });
     var sl = [];
     for (var i = 0; i < 8; i++) {
