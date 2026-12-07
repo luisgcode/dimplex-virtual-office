@@ -8658,7 +8658,7 @@ var EP = { day:-1, id:null, beats:[], k:0, cur:null, flood:0, taken:0, stack:nul
 var THERMO = { pos:new V3(-2.77, 1.42, 6.2), spot:new V3(-2.3, 0, 6.2), g:null };
 var EP_DATES = { 20261203:"printer", 20261204:"thermo", 20261207:"cake" };
 var EP_TEST = ((location.search || "").match(/[?&]ep=(\w+)/) || [])[1];
-window.__ep = function(){ var C = EP.cur; return { id:EP.id, k:EP.k, n:EP.beats.length, cur:C ? fmtH(C.b.h) + " step " + C.i : null, flood:!!EP.flood, taken:!!EP.taken, h:+DAY.h.toFixed(3), says:SAYS.slice(-6).map(function(x){ return (x.p && x.p.id) + ": " + x.text; }), carla:BY.carla && BY.carla.state, sam:BY.itsam && BY.itsam.state }; };
+window.__ep = function(){ var C = EP.cur; return { eaten:EP.eaten, reveal:EP.reveal, cakeOn:!!(EP.cake && EP.cake.g.visible), id:EP.id, k:EP.k, n:EP.beats.length, cur:C ? fmtH(C.b.h) + " step " + C.i : null, flood:!!EP.flood, taken:!!EP.taken, h:+DAY.h.toFixed(3), says:SAYS.slice(-6).map(function(x){ return (x.p && x.p.id) + ": " + x.text; }), carla:BY.carla && BY.carla.state, sam:BY.itsam && BY.itsam.state }; };
 function epOk(q, t){ return q && !q.remote && q.state === "sit" && !q.trip && visAt(q, t) && !q.chatWith && !q.answering && !(q.busyUntil > t) && !(rollAt(q, t) > 0) && !(q.act && (q.act.plan || q.act.n === "vcall")); }
 function epSlots(dk){
   if (EP.day === dk) return;
@@ -9552,6 +9552,8 @@ function poseAgent(p, t, dt){
 var ISO_PH = (90 - 35.264) * Math.PI / 180, ISO_TH = Math.PI / 4;
 var view = { tx:0, ty:0.8, tz:-7, r:14, th:ISO_TH + 0.25, ph:ISO_PH };
 var goal = { tx:0, ty:0.8, tz:-7, r:14, th:ISO_TH, ph:ISO_PH };
+/* QA only: point the camera at a spot, e.g. __look(0.3, 0.8, 7.8, 3) for the counter by the printers */
+window.__look = function(x, y, z, r){ goal.tx = x; goal.ty = y; goal.tz = z; goal.r = r || 3; lastInteract = performance.now() / 1000; return "ok"; };
 var focus = null, dragging = false, lastInteract = -10, aspect = 1;
 var lastMove = performance.now() / 1000, spinTh = 0, spinV = 0, SPIN_AFTER = +((/[?&]spin=(\d+)/.exec(location.search || "") || [])[1] || 120);
 ["pointermove", "pointerdown", "wheel", "keydown", "touchstart"].forEach(function(ev){ window.addEventListener(ev, function(){ lastMove = performance.now() / 1000; }, { passive:true }); });
