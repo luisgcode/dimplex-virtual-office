@@ -7220,7 +7220,7 @@ function carrySlots(dk){
   if (CARRY.day === dk) return;
   CARRY.day = dk; CARRY.slots = []; CARRY.k = 0;
   /* twice a day, late morning and mid afternoon (it was 10 a day, Luis found it too much, 24 Nov) */
-  for (var k = 0; k < 2 && CARRY_LIVE; k++) { var r = wrng("carry", dk * 16 + k); CARRY.slots.push((10.25 + k * 4 + r() * 0.6) * 3600); }
+  for (var k = 0; k < 2 && CARRY_LIVE; k++) { var r = wrng("carry", dk * 16 + k); CARRY.slots.push(((k ? 14.25 : 9.25) + r() * 0.6) * 3600); }
   /* ?carry=1: one right away, to look at it (this screen only) */
   if (/[?&]carry=1/.test(location.search || "")) { var tz = torontoAt(WORLD_NOW()); CARRY.slots.unshift(tz.h * 3600 + tz.mi * 60 + tz.s + 25); }
 }
@@ -7636,7 +7636,7 @@ function selfieSlots(dk){
   if (SELFIE.day === dk) return;
   SELFIE.day = dk; SELFIE.slots = []; SELFIE.k = 0;
   var r = wrng("selfie", dk);
-  if (SELFIE_LIVE) [9.9, 11.3, 14.6].forEach(function(h){ SELFIE.slots.push((h + r() * 0.6) * 3600); });
+  if (SELFIE_LIVE) [8.6, 11.3, 14.6].forEach(function(h){ SELFIE.slots.push((h + r() * 0.6) * 3600); });
   if (SELFIE_TEST) { var tz = torontoAt(WORLD_NOW()); SELFIE.slots.unshift(tz.h * 3600 + tz.mi * 60 + tz.s + 20); }
 }
 function selfieTick(t, dk){
@@ -7798,7 +7798,7 @@ function planeSlots(dk){
   if (PLANE.day === dk) return;
   PLANE.day = dk; PLANE.slots = []; PLANE.k = 0;
   var r = wrng("plane", dk);
-  if (PLANE_LIVE) [10.4, 14.1].forEach(function(h){ PLANE.slots.push((h + r() * 0.8) * 3600); });
+  if (PLANE_LIVE) [9.0, 14.1].forEach(function(h){ PLANE.slots.push((h + r() * 0.8) * 3600); });
   if (PLANE_TEST) { var tz = torontoAt(WORLD_NOW()); PLANE.slots.unshift(tz.h * 3600 + tz.mi * 60 + tz.s + 15); }
 }
 /* the spot on a desk where the plane lands: in front of the person, on the desk top */
@@ -7896,8 +7896,9 @@ function flySlot(dk){
   if (FLY.day === dk) return;
   FLY.day = dk; FLY.slots = []; FLY.k = 0;
   var r = wrng("fly", dk);
-  /* morning 9:45 to 11:15, noon 12:00 to 13:15, afternoon 14:30 to 15:30 */
-  if (FLY_LIVE) [[9.75, 1.5], [12, 1.25], [14.5, 1]].forEach(function(w){ FLY.slots.push((w[0] + r() * w[1]) * 3600); });
+  /* 8 Dec (Luis: the early morning was empty) selfie, plane, fly and box carry now start between 8:30 and 9:45 */
+  /* morning 8:45 to 9:45, noon 12:00 to 13:15, afternoon 14:30 to 15:30 */
+  if (FLY_LIVE) [[8.75, 1.0], [12, 1.25], [14.5, 1]].forEach(function(w){ FLY.slots.push((w[0] + r() * w[1]) * 3600); });
   if (FLY_TEST) { var tz = torontoAt(WORLD_NOW()); FLY.slots.unshift(tz.h * 3600 + tz.mi * 60 + tz.s + 15); }
 }
 function flyTick(t, dk){
