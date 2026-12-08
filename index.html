@@ -3350,7 +3350,7 @@ function simSeason(t){
   if (t < SEASONW.next || t <= SEASONW.until) return;
   var CAKEDAY = EP.id === "cake" && EP.day === dayKey() && DAY.h >= 8.4 && DAY.h < 16.6;
   var COFDAY = EP.id === "coffee" && EP.day === dayKey() && DAY.h >= 8.2 && DAY.h < 16.6;
-  SEASONW.next = t + (CAKEDAY || COFDAY ? rand(6, 10) : rand(35, 75));
+  SEASONW.next = t + (CAKEDAY ? rand(6, 10) : rand(35, 75));
   var who = PEOPLE.filter(function(q){ return q.state === "sit" && !q.guest && visAt(q, t) && !q.chatWith && !sayAt(q, t) && !q.answering; });
   if (!who.length || teamCallNow() || chats.some(function(c){ return c.bubbles; })) return;
   var a0 = choose(who), near = who.filter(function(q){ return q !== a0 && Math.abs(q.z - a0.z) < 2.2; });
@@ -3384,7 +3384,7 @@ function simSeason(t){
          ["I just got hot water again.", "Hot water club lol"], ["I tried the coffee machine again.", "And?"], ["No coffee on a Tuesday...", "It's a tough one lol"], ["Did you push the big button?", "I pushed all the buttons lol"], ["Maybe it needs a break too lol", "Fair lol"], ["How many times did you go to the machine?", "I lost count lol"], ["I miss coffee.", "It's been a long morning lol"], ["Tea, anyone?", "We're all tea people today lol"], ["The coffee machine is winning today.", "Undefeated lol"],
          ["I can see the red light from here.", "Don't look at it lol"], ["Did you see the drawing on the side?", "The arrows go everywhere lol"], ["We have new cartridges, right?", "Yes, nobody knows where they go lol"], ["Coffee update?", "No coffee update lol"]];
     var CF2 = CF.filter(function(x){ return CHAT_RECENT.indexOf("cf:" + x[0]) < 0; }); if (!CF2.length) { CHAT_RECENT = CHAT_RECENT.filter(function(k){ return k.indexOf("cf:") !== 0; }); CF2 = CF; }
-    var pk2 = choose(CF2); CHAT_RECENT.push("cf:" + pk2[0]); text = pk2[0]; reply = pk2[1]; if (!b0 && near.length) b0 = choose(near); SEASONW.next = t + rand(28, 45);
+    var pk2 = choose(CF2); CHAT_RECENT.push("cf:" + pk2[0]); text = pk2[0]; reply = pk2[1]; if (!b0 && near.length) b0 = choose(near); SEASONW.next = t + rand(180, 300);
   }
   sayLater(a0, text, t, 2.4);
   if (b0) sayLater(b0, reply, t + 3.6, 2.4);
@@ -6262,15 +6262,15 @@ function chatter(a, b, t, casualOnly){
   /* Dec 8 episode: most desk chats today are about the empty coffee machine */
   if (EP.id === "coffee" && EP.day === dayKey() && !a.remote && !b.remote && !a.guest && !b.guest && DAY.h >= 8.2 && DAY.h < 16.6) {
     if (!EP.reveal) {
-      add(4, "cf1", [["Any news on the coffee machine?", "Is the coffee machine working yet?", "Did anyone fix the coffee?"], ["Still empty.", "Not yet. Still beeping.", "Nobody knows how lol"], ["Long day lol", "We'll survive lol", "Somebody has to know!"]]);
-      add(4, "cf2", [["Did you get a coffee this morning?", "Have you had any coffee today?", "Be honest, how many tries at the machine?"], ["Hot water. Just hot water.", "Not a single one.", "Four. Zero coffees lol"], ["Same here lol", "We're all in this together lol", "Classic lol"]]);
-      add(3.5, "cf3", [["Who changed the cartridge last time?", "Do we have a manual for the coffee machine?", "Is there a video on how to change it?"], ["Nobody remembers.", "Somewhere in a drawer lol", "Debbie is looking into it."], ["Of course lol", "Classic lol", "Go Debbie lol"]]);
-      add(3.5, "cf4", [["I opened the little door on the machine.", "I tried the cartridge every possible way.", "I read the drawing on the side three times."], ["And?", "Did it click?", "Any luck?"], ["Nothing lol", "Not even a little lol", "The machine won lol"]]);
-      add(3, "cf5", [["My cup is still empty on my desk.", "I keep picking up my cup and it's empty.", "I've been staring at my empty mug lol"], ["Mine too lol", "Hopeful little cups lol", "Same lol"], ["One day lol", "Soon, maybe lol", "Stay strong lol"]]);
-      add(3, "cf6", [["Should someone go buy coffee for everyone?", "Tea is fine, right?", "Is it okay to have tea instead?"], ["Carla is taking orders lol", "Tea is not the same lol", "Desperate times lol"], ["A hero lol", "I know lol", "Very desperate lol"]]);
+      add(1.5, "cf1", [["Any news on the coffee machine?", "Is the coffee machine working yet?", "Did anyone fix the coffee?"], ["Still empty.", "Not yet. Still beeping.", "Nobody knows how lol"], ["Long day lol", "We'll survive lol", "Somebody has to know!"]]);
+      add(1.5, "cf2", [["Did you get a coffee this morning?", "Have you had any coffee today?", "Be honest, how many tries at the machine?"], ["Hot water. Just hot water.", "Not a single one.", "Four. Zero coffees lol"], ["Same here lol", "We're all in this together lol", "Classic lol"]]);
+      add(1.3, "cf3", [["Who changed the cartridge last time?", "Do we have a manual for the coffee machine?", "Is there a video on how to change it?"], ["Nobody remembers.", "Somewhere in a drawer lol", "Debbie is looking into it."], ["Of course lol", "Classic lol", "Go Debbie lol"]]);
+      add(1.3, "cf4", [["I opened the little door on the machine.", "I tried the cartridge every possible way.", "I read the drawing on the side three times."], ["And?", "Did it click?", "Any luck?"], ["Nothing lol", "Not even a little lol", "The machine won lol"]]);
+      add(1.2, "cf5", [["My cup is still empty on my desk.", "I keep picking up my cup and it's empty.", "I've been staring at my empty mug lol"], ["Mine too lol", "Hopeful little cups lol", "Same lol"], ["One day lol", "Soon, maybe lol", "Stay strong lol"]]);
+      add(1.2, "cf6", [["Should someone go buy coffee for everyone?", "Tea is fine, right?", "Is it okay to have tea instead?"], ["Carla is taking orders lol", "Tea is not the same lol", "Desperate times lol"], ["A hero lol", "I know lol", "Very desperate lol"]]);
     } else {
-      add(4, "cf7", [["Coffee is back!", "Debbie fixed the coffee machine!", "Did you hear? It was one button."], ["Finally lol", "One button at the back lol", "All day for one button lol"], ["Best news of the day lol", "Debbie is the hero lol", "Never again lol"]]);
-      add(3, "cf8", [["Did you see that line for coffee?", "How many coffees since it got fixed?", "We need a note on that machine."], ["Biggest line of the year lol", "Two. Making up for lost time lol", "Push the button at the back lol"], ["Worth it lol", "Same lol", "With a big arrow lol"]]);
+      add(1.5, "cf7", [["Coffee is back!", "Debbie fixed the coffee machine!", "Did you hear? It was one button."], ["Finally lol", "One button at the back lol", "All day for one button lol"], ["Best news of the day lol", "Debbie is the hero lol", "Never again lol"]]);
+      add(1.2, "cf8", [["Did you see that line for coffee?", "How many coffees since it got fixed?", "We need a note on that machine."], ["Biggest line of the year lol", "Two. Making up for lost time lol", "Push the button at the back lol"], ["Worth it lol", "Same lol", "With a big arrow lol"]]);
     }
   }
   /* 2. the time of day */
