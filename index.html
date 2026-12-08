@@ -3343,7 +3343,7 @@ function seasonTick(t, dt){
   }
 }
 /* director: now and then someone says the seasonal line out loud, and a neighbour answers */
-var SEASONW = { next:0, until:0 };
+var SEASONW = { next:0, until:0, cf:0 };
 function simSeason(t){
   if (!SZ) return;
   if (!SEASONW.next) SEASONW.next = t + rand(8, 18);
@@ -3378,13 +3378,13 @@ function simSeason(t){
     if (CK) { var pk = choose(CK); text = pk[0]; reply = pk[1]; if (!b0 && near.length) b0 = choose(near); SEASONW.next = t + rand(10, 20); }
   }
   /* Dec 8 episode: the empty coffee machine is the topic of the day */
-  if (COFDAY) {
+  if (COFDAY && t >= (SEASONW.cf || 0)) {
     var CF = EP.reveal ? [["Coffee is back!", "Thank you, Debbie lol"], ["One button. All day lol", "The most important button lol"], ["Is that your second coffee already?", "Third lol"], ["Look at that line for coffee.", "Worth it lol"], ["We need a note on that machine.", "Push the button at the back lol"]]
       : [["Still no coffee?", "Still empty lol"], ["The coffee machine is still beeping.", "I can hear it from here lol"], ["Who knows how to change the cartridge?", "Nobody, apparently lol"], ["Is there a manual for that machine?", "In a drawer somewhere lol"],
          ["I just got hot water again.", "Hot water club lol"], ["I tried the coffee machine again.", "And?"], ["No coffee on a Tuesday...", "It's a tough one lol"], ["Did you push the big button?", "I pushed all the buttons lol"], ["Maybe it needs a break too lol", "Fair lol"], ["How many times did you go to the machine?", "I lost count lol"], ["I miss coffee.", "It's been a long morning lol"], ["Tea, anyone?", "We're all tea people today lol"], ["The coffee machine is winning today.", "Undefeated lol"],
          ["I can see the red light from here.", "Don't look at it lol"], ["Did you see the drawing on the side?", "The arrows go everywhere lol"], ["We have new cartridges, right?", "Yes, nobody knows where they go lol"], ["Coffee update?", "No coffee update lol"]];
     var CF2 = CF.filter(function(x){ return CHAT_RECENT.indexOf("cf:" + x[0]) < 0; }); if (!CF2.length) { CHAT_RECENT = CHAT_RECENT.filter(function(k){ return k.indexOf("cf:") !== 0; }); CF2 = CF; }
-    var pk2 = choose(CF2); CHAT_RECENT.push("cf:" + pk2[0]); text = pk2[0]; reply = pk2[1]; if (!b0 && near.length) b0 = choose(near); SEASONW.next = t + rand(180, 300);
+    var pk2 = choose(CF2); CHAT_RECENT.push("cf:" + pk2[0]); text = pk2[0]; reply = pk2[1]; if (!b0 && near.length) b0 = choose(near); SEASONW.cf = t + rand(180, 300);
   }
   sayLater(a0, text, t, 2.4);
   if (b0) sayLater(b0, reply, t + 3.6, 2.4);
@@ -13119,7 +13119,7 @@ function resetWorld(){
     ALONE.next = 0; ALONE.said = [];
     DOGS.petAt = 0; DOGS.pet = 0; DOGW.walk = null; DOGW.list.forEach(function(d){ d.st = 0; d.stretchAt = 0; });
     CAT.on = false; CAT.segs = null; CAT.evs = []; CAT.lastSlot = -1; CAT.next = 0; CAT.prank = ""; CATW.cup = CATW.trophy = CATW.tree = null; DROPW.cur = null; DROPW.day = 0; DROPW.n = 0;
-    SEASONW.next = 0; SEASONW.until = 0;
+    SEASONW.next = 0; SEASONW.until = 0; SEASONW.cf = 0;
     LIFE.printers.forEach(function(pr){ pr.job = null; });
     ALL.forEach(function(p, i){ simResetPerson(p, i, SIM.START); });
     NAPS.fill(0); STEPS.fill(-1);
