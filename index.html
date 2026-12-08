@@ -3380,11 +3380,11 @@ function simSeason(t){
   /* Dec 8 episode: the empty coffee machine is the topic of the day */
   if (COFDAY) {
     var CF = EP.reveal ? [["Coffee is back!", "Thank you, Debbie lol"], ["One button. All day lol", "The most important button lol"], ["Is that your second coffee already?", "Third lol"], ["Look at that line for coffee.", "Worth it lol"], ["We need a note on that machine.", "Push the button at the back lol"]]
-      : [["Still no coffee?", "Still empty lol"], ["Did anyone fix the coffee machine?", "Not yet lol"], ["The coffee machine is still beeping.", "I can hear it from here lol"], ["My cup has been empty since eight.", "Same lol"], ["Who knows how to change the cartridge?", "Nobody, apparently lol"], ["Is there a manual for that machine?", "In a drawer somewhere lol"],
-         ["I just got hot water again.", "Hot water club lol"], ["I tried the coffee machine again.", "And?"], ["No coffee on a Tuesday...", "It's a tough one lol"], ["Did you push the big button?", "I pushed all the buttons lol"], ["Maybe it needs a break too lol", "Fair lol"], ["Has anyone tried turning it off and on?", "Twice lol"],
-         ["How many times did you go to the machine?", "I lost count lol"], ["I miss coffee.", "It's been a long morning lol"], ["Tea, anyone?", "We're all tea people today lol"], ["The coffee machine is winning today.", "Undefeated lol"],
+      : [["Still no coffee?", "Still empty lol"], ["The coffee machine is still beeping.", "I can hear it from here lol"], ["Who knows how to change the cartridge?", "Nobody, apparently lol"], ["Is there a manual for that machine?", "In a drawer somewhere lol"],
+         ["I just got hot water again.", "Hot water club lol"], ["I tried the coffee machine again.", "And?"], ["No coffee on a Tuesday...", "It's a tough one lol"], ["Did you push the big button?", "I pushed all the buttons lol"], ["Maybe it needs a break too lol", "Fair lol"], ["How many times did you go to the machine?", "I lost count lol"], ["I miss coffee.", "It's been a long morning lol"], ["Tea, anyone?", "We're all tea people today lol"], ["The coffee machine is winning today.", "Undefeated lol"],
          ["I can see the red light from here.", "Don't look at it lol"], ["Did you see the drawing on the side?", "The arrows go everywhere lol"], ["We have new cartridges, right?", "Yes, nobody knows where they go lol"], ["Coffee update?", "No coffee update lol"]];
-    var pk2 = choose(CF); text = pk2[0]; reply = pk2[1]; if (!b0 && near.length) b0 = choose(near); SEASONW.next = t + rand(10, 20);
+    var CF2 = CF.filter(function(x){ return CHAT_RECENT.indexOf("cf:" + x[0]) < 0; }); if (!CF2.length) { CHAT_RECENT = CHAT_RECENT.filter(function(k){ return k.indexOf("cf:") !== 0; }); CF2 = CF; }
+    var pk2 = choose(CF2); CHAT_RECENT.push("cf:" + pk2[0]); text = pk2[0]; reply = pk2[1]; if (!b0 && near.length) b0 = choose(near); SEASONW.next = t + rand(28, 45);
   }
   sayLater(a0, text, t, 2.4);
   if (b0) sayLater(b0, reply, t + 3.6, 2.4);
@@ -8979,6 +8979,19 @@ EP_SCRIPTS.coffee = [
   { h:16.2, who:["stephanie", "luis"], s:[["say", "stephanie", "Third coffee since it got fixed lol"], ["say", "luis", "Making up for the morning?"], ["say", "stephanie", "Exactly lol"]] },
   { h:16.4, who:["allyson", "debbie"], s:[["say", "allyson", "Next time it's empty, we call you first."], ["say", "debbie", "I'll be ready. One button lol"], ["say", "allyson", "One button lol"]] }
 ];
+EP_SCRIPTS.coffee = EP_SCRIPTS.coffee.concat([
+  { h:9.1, who:["luis", "debbie"], s:[["say", "luis", "Debbie, do you know anything about coffee machines?"], ["say", "debbie", "Only how to push the button lol"], ["say", "luis", "Same here. And the button isn't working lol", 3.0], ["say", "debbie", "Then we're both experts lol"]] },
+  { h:9.7, who:["olivia", "carla"], s:[["say", "olivia", "I brought my good mug today. For nothing lol"], ["say", "carla", "The nice blue one?"], ["say", "olivia", "The nice blue one. Empty lol"], ["say", "carla", "It's still a nice mug lol"]] },
+  { h:10.5, who:["allyson", "debbie"], s:[["say", "allyson", "Debbie, is it true you found the new cartridges?", 3.0], ["say", "debbie", "Yes! In the cabinet under the counter."], ["say", "allyson", "So we're close?"], ["say", "debbie", "We have the cartridge. We don't have the instructions lol", 3.4], ["say", "allyson", "Halfway there lol"]] },
+  { h:11.1, who:["carla", "erica"], s:[["say", "carla", "I counted. Twelve trips to the coffee machine this morning.", 3.4], ["say", "erica", "Twelve? And no coffee?"], ["say", "carla", "Zero coffee lol"], ["say", "erica", "We should put that on the missions board lol"]] },
+  { h:12.6, who:["luis", "allyson"], s:[["say", "luis", "Did Carla really go out for coffee?"], ["say", "allyson", "She did! She's bringing some back."], ["say", "luis", "Carla is the hero of the day."], ["say", "allyson", "Until someone fixes the machine lol"]] },
+  { h:13.15, who:["erica", "olivia"], s:[["say", "erica", "Olivia, did you try the hot water trick?"], ["say", "olivia", "What trick?"], ["say", "erica", "Hot water and imagination lol"], ["say", "olivia", "Not working for me lol"]] },
+  { h:13.9, who:["luis", "debbie"], s:[["say", "luis", "Debbie, any luck with the website on the box?"], ["say", "debbie", "It's a really slow website lol", 3.0], ["say", "luis", "Want me to look?"], ["say", "debbie", "It's not your website, Luis lol"], ["say", "luis", "True. I can't fix that one lol"]] },
+  { h:14.35, who:["olivia", "allyson"], s:[["say", "olivia", "I think I'm going to switch to tea for good.", 3.0], ["say", "allyson", "Don't say that! Coffee will come back."], ["say", "olivia", "Will it though?"], ["say", "allyson", "I believe in Debbie lol"]] },
+  { h:14.65, who:["erica", "luis"], s:[["say", "erica", "Luis, can you make a page called how to fix the coffee machine?", 3.4], ["say", "luis", "Sure. What goes on it?"], ["say", "erica", "Nothing yet. Nobody knows lol"], ["say", "luis", "Short page then lol"]] },
+  { h:15.45, who:["debbie", "erica"], s:[["say", "erica", "Debbie! I heard you fixed the coffee!"], ["say", "debbie", "One button at the back. That's it.", 3.0], ["say", "erica", "We all walked past it all day lol"], ["say", "debbie", "A hundred times lol"], ["say", "erica", "You deserve the first cup lol"]] },
+  { h:16.1, who:["carla", "luis"], s:[["say", "carla", "I bought coffee for everyone at lunch, and then it got fixed lol", 3.4], ["say", "luis", "Two coffees today then."], ["say", "carla", "Double coffee day lol"], ["say", "luis", "Best kind of day lol"]] }
+]).sort(function(a, b){ return a.h - b.h; });
 var NEWS = [
   { id:"pizza", until:new Date(2026, 10, 24, 18).getTime(),
     drift:["I heard it's pizza AND wings on the 24th!", "Apparently it's pizza, wings and dessert on the 24th.", "Someone said it's a full party on the 24th, pizza, wings, dessert, everything!"], lines:["Did you hear? Pizza on the 24th, from the Halloween win!", "Wait really?? Yay!", "Same week as the Christmas lunch too."] },
