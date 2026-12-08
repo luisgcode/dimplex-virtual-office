@@ -3008,7 +3008,7 @@ var SEASONS = {
     costume:{ carla:"witch", marissa:"witch", olivia:"cat", stephanieb:"cat", stephanie:"badbunny" }
   },
   christmas:{
-    banner:"HAPPY HOLIDAYS", pennants:["#c8202f", "#1f7a45", "#f2efe8"], bulbs:["#ff4d4d", "#ffd36b", "#4dd47e"],
+    banner:"MERRY & BRIGHT", pennants:["#c8202f", "#1f7a45", "#c8202f", "#d9a531"], bulbs:["#ffd98a", "#ffe9b8", "#ffd98a", "#ff3b3b"],
     /* Luis, 8 Dec: the old holiday lines repeated too much, now each line has its own answer, and many more */
     pairs:[["Did you finish your holiday shopping?", "Not even started lol"], ["What are you doing over the break?", "Sleeping. A lot lol"], ["Are you travelling for the holidays?", "Just to my couch lol"], ["Who's cooking at your place this year?", "Not me, thankfully lol"], ["Have you started wrapping gifts?", "I'm a gift bag person lol"], ["Did you put your tree up yet?", "This weekend, hopefully."], ["Real tree or fake tree?", "Real. The smell is everything."], ["Favourite holiday movie?", "Home Alone, every year."], ["Have you tried the eggnog at the store?", "Too sweet for me lol"], ["I already ate half my advent calendar.", "It's only the 8th lol"], ["Did you see the lights on Main Street?", "So pretty at night."], ["What's on your wishlist this year?", "A long vacation lol"], ["Do you do anything special on Christmas Eve?", "Big dinner with family."], ["How many days off do you have?", "Not enough lol"], ["I bought way too many gifts again.", "Every year lol"], ["Do your kids still believe in Santa?", "For one more year, I hope."], ["Cookies or pie for the holidays?", "Both. It's the holidays lol"], ["I need ideas for my parents' gift.", "A nice photo frame?"], ["My neighbour's lights are blinding lol", "The competitive kind lol"], ["Any plans for New Year's?", "Staying in, staying warm."], ["The office looks so nice with the lights.", "Best part of December."], ["Is it bad that I'm already counting the days?", "Not at all lol"], ["Do you make cookies every year?", "I try. Half of them burn lol"], ["What's your favourite holiday song?", "Anything but on repeat lol"], ["Ugly sweater party this year?", "Only if it's optional lol"], ["Did you get your cards out yet?", "Cards? I do texts now lol"], ["What do you eat on Christmas day?", "Turkey, then more turkey."], ["Do you open gifts on the 24th or the 25th?", "The 25th, early lol"], ["I wrapped one gift and gave up lol", "One is a good start lol"], ["The parking lot is so icy this week.", "Careful out there."], ["Who's hosting your family this year?", "My sister, lucky me lol"], ["Do you have a holiday tradition?", "Pancakes on Christmas morning."], ["The stores are packed already.", "I'm shopping online this year lol"], ["Hot chocolate or apple cider?", "Hot chocolate, always."], ["Last week before the party!", "Can't wait for it."], ["Do you like the decorations this year?", "Even better than last year."], ["I'm hiding gifts all over the house lol", "Don't forget where lol"], ["Are you a planner or a last minute shopper?", "Last minute, proudly lol"], ["Two more weeks of work!", "We can do it lol"], ["What's the best gift you ever got?", "A puppy. Hard to beat."]],
     says:[], replies:[],
@@ -3174,10 +3174,10 @@ function buildSeason(){
   /* string lights along the top of the left wall and across the logo wall */
   stringLights([new V3(-2.76, 3.02, 5.9), new V3(-2.76, 3.02, 4.6), new V3(-2.76, 3.02, 3.3), new V3(-2.76, 3.02, 2.0), new V3(-2.76, 3.02, 0.7), new V3(-2.76, 3.02, -0.6), new V3(-2.76, 3.02, -1.9), new V3(-2.76, 3.02, -3.2), new V3(-2.7, 3.02, -4.04), new V3(-1.35, 3.02, -4.04), new V3(0, 3.02, -4.04), new V3(1.35, 3.02, -4.04), new V3(2.7, 3.02, -4.04)], 0.14, 0.24, SEASON === "christmas" ? "#1f4a2c" : "#262228");
   /* candy bowl on the empty desk by the entrance */
-  var dg0 = emptyDesk.deskGroup;
-  var bowl = add(G.hcap, M(SEASON === "christmas" ? "#c8202f" : "#e8731c", { roughness:0.4, side:T.DoubleSide }), 0.12, 0.075, 0.12, 0.64, 0.84, -0.52, dg0, false); bowl.rotation.x = Math.PI;
+  var dg0 = emptyDesk.deskGroup, XM = SEASON === "christmas", bowlG = XM ? BY.erica.deskGroup : dg0, bx = XM ? -0.62 : 0.64, bz = XM ? -0.95 : -0.52;
+  var bowl = add(G.hcap, M(XM ? "#c8202f" : "#e8731c", { roughness:0.4, side:T.DoubleSide }), 0.12, 0.075, 0.12, bx, 0.84, bz, bowlG, false); bowl.rotation.x = Math.PI;
   var r = seeded(9), candy = ["#f2c14e", "#7a4bb0", "#e84a5f", "#3fb37f", "#ffffff", "#ff8a1f"];
-  for (var i = 0; i < 12; i++) { var a = r() * Math.PI * 2, d = r() * 0.075; add(G.lowSph, M(candy[i % candy.length], { roughness:0.35 }), 0.02, 0.014, 0.026, 0.64 + Math.cos(a) * d, 0.835 + r() * 0.02, -0.52 + Math.sin(a) * d, dg0, false).rotation.y = r() * 3; }
+  for (var i = 0; i < 12; i++) { var a = r() * Math.PI * 2, d = r() * 0.075; add(G.lowSph, M(candy[i % candy.length], { roughness:0.35 }), 0.02, 0.014, 0.026, bx + Math.cos(a) * d, 0.835 + r() * 0.02, bz + Math.sin(a) * d, bowlG, false).rotation.y = r() * 3; }
   if (SEASON === "halloween") {
     seasonFx.faceMat = new T.MeshBasicMaterial({ map:canvasTex(128, 96, function(g, w, h){
       g.fillStyle = "#ffcf5a";
@@ -3244,17 +3244,38 @@ function buildSeason(){
       add(G.box, M("#c8202f", { roughness:0.6 }), 0.04, 0.16, 0.025, -0.04, -0.33, 0.07, wg, false).rotation.z = 0.25;
       add(G.box, M("#c8202f", { roughness:0.6 }), 0.04, 0.16, 0.025, 0.04, -0.33, 0.07, wg, false).rotation.z = -0.25;
     });
-    /* stockings hanging under the string lights */
-    var sto = ["#c8202f", "#1f7a45", "#c8202f", "#f2efe8", "#1f7a45", "#c8202f"];
-    [0.25, 0.65, 2.2, 2.6, 3.0, 3.4].forEach(function(z, k){
-      var sg = new T.Group(); sg.position.set(-2.78, 2.78, z); scene.add(sg);
-      var col = M(sto[k], { roughness:0.9 }), cuff = M("#f4f1ea", { roughness:1 });
-      add(G.box, col, 0.03, 0.2, 0.09, 0, -0.1, 0, sg, false);
-      add(G.box, col, 0.03, 0.07, 0.14, 0, -0.215, 0.025, sg, false);
-      add(G.box, cuff, 0.035, 0.05, 0.1, 0, 0.0, 0, sg, false);
+    /* renewal 8 Dec (Luis): paper snowflakes and candy canes hang under the string lights (the stockings retired) */
+    var flakeM = new T.MeshBasicMaterial({ map:canvasTex(128, 128, function(g, w, h){
+      g.translate(64, 64); g.strokeStyle = "#ffffff"; g.lineCap = "round";
+      for (var k = 0; k < 6; k++) { g.rotate(Math.PI / 3); g.lineWidth = 7; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -56); g.stroke(); g.lineWidth = 5;
+        g.beginPath(); g.moveTo(0, -24); g.lineTo(-14, -38); g.moveTo(0, -24); g.lineTo(14, -38); g.moveTo(0, -40); g.lineTo(-9, -50); g.moveTo(0, -40); g.lineTo(9, -50); g.stroke(); }
+      g.fillStyle = "#9fd0ff"; g.beginPath(); g.arc(0, 0, 10, 0, Math.PI * 2); g.fill();
+    }), color:0xffffff, transparent:true, side:T.DoubleSide, depthWrite:false });
+    var caneR = M("#c8202f", { roughness:0.35 }), caneW = M("#f6f2ea", { roughness:0.35 }), thread = M("#bdb6a8", { roughness:1 });
+    [0.15, 0.55, 0.95, 2.05, 2.45, 2.85, 3.25].forEach(function(z, k){
+      var drop = 0.16 + 0.1 * (k % 3);
+      add(G.box, thread, 0.004, drop, 0.004, -2.765, 2.98 - drop / 2, z, scene, false);
+      if (k % 2 === 0) {
+        var fl = new T.Mesh(G.plane, flakeM); fl.scale.setScalar(0.22); fl.position.set(-2.755, 2.98 - drop - 0.1, z); fl.rotation.y = Math.PI / 2; fl.renderOrder = 2; scene.add(fl);
+      } else {
+        var cg = new T.Group(); cg.position.set(-2.75, 2.98 - drop - 0.2, z); cg.rotation.y = Math.PI / 2; scene.add(cg);
+        for (var c = 0; c < 6; c++) add(G.cyl, c % 2 ? caneW : caneR, 0.018, 0.03, 0.018, 0, -0.015 + c * 0.03, 0, cg, false);
+        var hook = new T.Mesh(new T.TorusGeometry(0.04, 0.018, 8, 16, Math.PI), caneR); hook.position.set(-0.04, 0.165, 0); cg.add(hook);
+      }
     });
     /* garland with lights along the top of the low right wall */
     stringLights([new V3(2.9, 0.9, 5.9), new V3(2.9, 0.9, 3.4), new V3(2.9, 0.9, 0.9), new V3(2.9, 0.9, -1.6), new V3(2.9, 0.9, -3.9)], 0.05, 0.32, "#1f6a3c");
+    /* big red bows on the garland, gold pine cones in between */
+    var bowM = M("#c8202f", { roughness:0.45 }), coneM = M("#b8862f", { roughness:0.5, metalness:0.4 });
+    [5.3, 2.8, 0.3, -2.2].forEach(function(z){
+      var bg = new T.Group(); bg.position.set(2.86, 0.9, z); bg.rotation.y = -Math.PI / 2; bg.scale.setScalar(1.4); scene.add(bg);
+      add(G.lowSph, bowM, 0.06, 0.04, 0.025, -0.055, 0.01, 0, bg, false).rotation.z = 0.3;
+      add(G.lowSph, bowM, 0.06, 0.04, 0.025, 0.055, 0.01, 0, bg, false).rotation.z = -0.3;
+      add(G.lowSph, bowM, 0.025, 0.025, 0.025, 0, 0.01, 0.01, bg, false);
+      add(G.box, bowM, 0.025, 0.1, 0.01, -0.025, -0.07, 0, bg, false).rotation.z = -0.25;
+      add(G.box, bowM, 0.025, 0.1, 0.01, 0.025, -0.07, 0, bg, false).rotation.z = 0.25;
+    });
+    [4.05, 1.55, -0.95, -3.2].forEach(function(z){ add(G.lowSph, coneM, 0.035, 0.05, 0.035, 2.87, 0.85, z, scene, false); });
     /* presents under the tree, and a few on desks */
     var gift = [["#c8202f", "#ffd36b"], ["#1f7a45", "#f2efe8"], ["#f2efe8", "#c8202f"], ["#3b6fd8", "#ffd36b"]];
     function present(parent, x, y, z, s, k, ry){
@@ -3272,8 +3293,8 @@ function buildSeason(){
     present(scene, TX - 0.1, 0, TZ + 0.42 * TF, 0.13, 2, 0.8);
     present(scene, TX + 0.25, 0, TZ - 0.06 * TF, 0.12, 3, 0.1);
     present(dg0, 0.3, 0.762, -0.7, 0.08, 1, 0.5);
-    present(BY.carla.deskGroup, -0.74, 0.762, -0.9, 0.07, 0, 0.3);
-    present(BY.olivia.deskGroup, -0.74, 0.762, -0.9, 0.06, 3, -0.2);
+    present(BY.allyson.deskGroup, -0.74, 0.762, -0.9, 0.07, 0, 0.3);
+    present(BY.stephanie.deskGroup, -0.74, 0.762, -0.9, 0.06, 3, -0.2);
     /* a second, taller tree by the entrance */
     var tg2 = new T.Group(); tg2.position.set(1.25, 0, 5.75); tg2.scale.setScalar(1.25); scene.add(tg2);
     add(G.cyl, M("#7a2a22", { roughness:0.6 }), 0.13, 0.16, 0.13, 0, 0.08, 0, tg2);
@@ -3285,16 +3306,179 @@ function buildSeason(){
     tg2.traverse(function(o){ o.userData.dyn = true; });
     /* the original small tree by the logo wall */
     /* a small tree by the logo wall */
-    var tg = new T.Group(); tg.position.set(TX, 0, TZ); scene.add(tg);
+    var tg = new T.Group(); tg.position.set(TX, 0, TZ); tg.scale.setScalar(1.3); scene.add(tg);
+    var skirt = add(G.cyl, M("#b3121f", { roughness:0.9 }), 0.55, 0.02, 0.55, 0, 0.01, 0, tg, false); add(G.cyl, M("#f4f1ea", { roughness:1 }), 0.57, 0.012, 0.57, 0, 0.004, 0, tg, false);
+    (function(){ var shp = new T.Shape(); for (var k = 0; k < 10; k++) { var ra = k % 2 ? 0.04 : 0.095, an = Math.PI / 2 + k * Math.PI / 5; if (k) shp.lineTo(Math.cos(an) * ra, Math.sin(an) * ra); else shp.moveTo(Math.cos(an) * ra, Math.sin(an) * ra); }
+      var st = new T.Mesh(new T.ExtrudeGeometry(shp, { depth:0.02, bevelEnabled:false }), new T.MeshBasicMaterial({ color:0xffd36b, toneMapped:false })); st.position.set(0, 1.3, -0.01); tg.add(st); glowBulb(st, "#ffd36b"); })();
     add(G.cyl, M("#7a2a22", { roughness:0.6 }), 0.13, 0.16, 0.13, 0, 0.08, 0, tg);
     var green = M("#1f6a3c", { roughness:0.8 });
     [[0.42, 0.5, 0.4], [0.34, 0.45, 0.72], [0.24, 0.38, 1.0]].forEach(function(q){ var c = new T.Mesh(new T.ConeGeometry(q[0], q[1], 18), green); c.position.y = q[2]; c.castShadow = true; tg.add(c); });
     add(G.sph, new T.MeshBasicMaterial({ color:0xffd36b, toneMapped:false }), 0.05, 0.05, 0.05, 0, 1.22, 0, tg, false);
-    var orn = ["#c8202f", "#ffd36b", "#f2efe8"];
-    for (i = 0; i < 14; i++) { var oa = i * 2.4, oh = 0.35 + (i / 14) * 0.75, orad = 0.38 * (1 - (oh - 0.3) / 1.0); add(G.lowSph, M(orn[i % 3], { roughness:0.3, metalness:0.3 }), 0.035, 0.035, 0.035, Math.cos(oa) * orad, oh, Math.sin(oa) * orad, tg, false); }
+    var orn = ["#c8202f", "#d9a531", "#c8202f"];
+    for (i = 0; i < 22; i++) { var oa = i * 2.4, oh = 0.35 + (i / 22) * 0.75, orad = 0.38 * (1 - (oh - 0.3) / 1.0); add(G.sph, M(orn[i % 3], { roughness:0.12, metalness:0.6 }), 0.04, 0.04, 0.04, Math.cos(oa) * orad, oh, Math.sin(oa) * orad, tg, false); }
     /* a string of lights wound around the small tree too */
-    var bulbs3 = SZ.bulbs.map(function(c){ var m = new T.MeshBasicMaterial({ color:c, toneMapped:false }); m.userData.base = new T.Color(c); seasonFx.bulbMats.push(m); return m; });
-    for (i = 0; i < 20; i++) { var la = i * 1.9 + 0.8, lh = 0.3 + (i / 20) * 0.85, lr = 0.42 * (1 - (lh - 0.25) / 1.0) + 0.03; glowBulb(add(G.lowSph, bulbs3[i % bulbs3.length], 0.022, 0.022, 0.022, Math.cos(la) * lr, lh, Math.sin(la) * lr, tg, false), SZ.bulbs[i % bulbs3.length]); }
+    var bulbs3 = ["#ff3b3b", "#ffd36b", "#fff1c9"].map(function(c){ var m = new T.MeshBasicMaterial({ color:c, toneMapped:false }); m.userData.base = new T.Color(c); seasonFx.bulbMats.push(m); return m; });
+    for (i = 0; i < 20; i++) { var la = i * 1.9 + 0.8, lh = 0.3 + (i / 20) * 0.85, lr = 0.42 * (1 - (lh - 0.25) / 1.0) + 0.03; glowBulb(add(G.lowSph, bulbs3[i % bulbs3.length], 0.022, 0.022, 0.022, Math.cos(la) * lr, lh, Math.sin(la) * lr, tg, false), "#fff1c9"); }
+    /* renewal 8 Dec: a snowman greets people at the entrance, a gingerbread house on the empty desk,
+       poinsettias and snow globes on some desks */
+    var snowM = M("#f7f9fb", { roughness:0.9 }), coal = M("#26221f", { roughness:0.6 }), scarf = M("#c8202f", { roughness:0.9 });
+    var sm = new T.Group(); sm.position.set(-1.3, 0, 5.82); sm.rotation.y = 0.5; scene.add(sm);
+    add(G.sph, snowM, 0.26, 0.24, 0.26, 0, 0.23, 0, sm); add(G.sph, snowM, 0.19, 0.18, 0.19, 0, 0.61, 0, sm); add(G.sph, snowM, 0.14, 0.14, 0.14, 0, 0.9, 0, sm);
+    add(G.cyl, coal, 0.13, 0.015, 0.13, 0, 1.02, 0, sm); add(G.cyl, coal, 0.085, 0.14, 0.085, 0, 1.1, 0, sm); add(G.cyl, scarf, 0.088, 0.025, 0.088, 0, 1.05, 0, sm, false);
+    var nose = new T.Mesh(new T.ConeGeometry(0.022, 0.12, 10), M("#f07a1a", { roughness:0.6 })); nose.rotation.x = Math.PI / 2; nose.position.set(0, 0.9, 0.18); sm.add(nose);
+    [-0.045, 0.045].forEach(function(x){ add(G.lowSph, coal, 0.016, 0.016, 0.016, x, 0.95, 0.125, sm, false); });
+    [0.68, 0.6, 0.52, 0.32, 0.2].forEach(function(y, k){ add(G.lowSph, coal, 0.018, 0.018, 0.018, 0, y, k < 3 ? 0.18 : 0.245, sm, false); });
+    add(G.cyl, scarf, 0.15, 0.05, 0.15, 0, 0.76, 0, sm, false); add(G.box, scarf, 0.05, 0.2, 0.02, 0.09, 0.66, 0.13, sm, false).rotation.z = 0.15;
+    [-1, 1].forEach(function(sd){ var arm = add(G.cyl, M("#6b4a2e", { roughness:0.8 }), 0.012, 0.3, 0.012, sd * 0.3, 0.7, 0, sm, false); arm.rotation.z = sd * -1.0; });
+    sm.traverse(function(o){ o.userData.dyn = true; });
+    var gh = new T.Group(); gh.position.set(0.55, 0.762, -0.55); gh.rotation.y = 0.4; dg0.add(gh);
+    var ginger = M("#b0703a", { roughness:0.8 }), icing = M("#fbf8f2", { roughness:0.6 });
+    add(G.box, ginger, 0.16, 0.11, 0.13, 0, 0.055, 0, gh);
+    [-1, 1].forEach(function(sd){ var rf = add(G.box, icing, 0.1, 0.012, 0.15, sd * 0.042, 0.14, 0, gh, false); rf.rotation.z = sd * -0.75; });
+    add(G.box, M("#7a3e1c", { roughness:0.8 }), 0.035, 0.055, 0.004, 0, 0.028, 0.066, gh, false);
+    [["#c8202f", -0.05], ["#3fb37f", 0.05]].forEach(function(q){ add(G.lowSph, M(q[0], { roughness:0.3 }), 0.012, 0.012, 0.012, q[1], 0.075, 0.067, gh, false); });
+    function poinsettia(parent, x, z){
+      var pg = new T.Group(); pg.position.set(x, 0.762, z); parent.add(pg);
+      add(G.cyl, M("#b8862f", { roughness:0.4, metalness:0.5 }), 0.045, 0.07, 0.045, 0, 0.035, 0, pg);
+      for (var k = 0; k < 7; k++) { var a = k * Math.PI * 2 / 7, lf = add(G.lowSph, M(k % 2 ? "#b3121f" : "#d8222f", { roughness:0.6 }), 0.05, 0.012, 0.022, Math.cos(a) * 0.05, 0.088, Math.sin(a) * 0.05, pg, false); lf.rotation.y = -a; }
+      add(G.lowSph, M("#2f6b3a", { roughness:0.7 }), 0.06, 0.02, 0.06, 0, 0.075, 0, pg, false);
+      add(G.lowSph, M("#f2c14e", { roughness:0.4 }), 0.012, 0.012, 0.012, 0, 0.098, 0, pg, false);
+    }
+    poinsettia(BY.luis.deskGroup, -0.62, -0.98); poinsettia(BY.carla.deskGroup, -0.62, -0.98); poinsettia(BY.erica.deskGroup, -0.4, -1.0);
+    function globe(parent, x, z){
+      var gg = new T.Group(); gg.position.set(x, 0.762, z); parent.add(gg);
+      add(G.cyl, M("#5a3a24", { roughness:0.5 }), 0.04, 0.025, 0.04, 0, 0.0125, 0, gg);
+      add(G.sph, new T.MeshStandardMaterial({ color:0xdff2ff, roughness:0.05, transparent:true, opacity:0.35, depthWrite:false }), 0.042, 0.042, 0.042, 0, 0.065, 0, gg, false);
+      var t2 = new T.Mesh(new T.ConeGeometry(0.018, 0.045, 8), M("#1f6a3c")); t2.position.y = 0.06; gg.add(t2);
+      add(G.cyl, M("#ffffff", { roughness:1 }), 0.035, 0.004, 0.035, 0, 0.035, 0, gg, false);
+    }
+    globe(BY.debbie.deskGroup, -0.55, -0.98); globe(BY.olivia.deskGroup, -0.55, -0.98);
+    /* renewal 8 Dec, round 2 (Luis: more Christmas) */
+    /* thick green garland with red and gold baubles along the top of the left wall and the logo wall corners */
+    var bowRed = M("#c8101f", { roughness:0.4 }), warmB = (function(){ var m = new T.MeshBasicMaterial({ color:"#ffd98a", toneMapped:false }); m.userData.base = new T.Color("#ffd98a"); seasonFx.bulbMats.push(m); return m; })();
+    var garM = M("#1d5e35", { roughness:0.95 }), baub = [M("#c8101f", { roughness:0.12, metalness:0.55 }), M("#e0b040", { roughness:0.15, metalness:0.85 }), M("#c8101f", { roughness:0.12, metalness:0.55 })];
+    function garland(pts, sag){
+      var path = [];
+      for (var s2 = 0; s2 < pts.length - 1; s2++) for (var j = 0; j <= 12; j++) { if (j === 0 && s2 > 0) continue; var u = j / 12, q = new V3().lerpVectors(pts[s2], pts[s2 + 1], u); q.y -= sag * 4 * u * (1 - u); path.push(q); }
+      var tube = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(path), path.length * 2, 0.045, 7, false), garM); scene.add(tube);
+      for (var b = 3; b < path.length - 1; b += 5) add(G.sph, baub[(b / 5 | 0) % 3], 0.038, 0.038, 0.038, path[b].x + (path[b].x < -2 ? 0.04 : 0), path[b].y - 0.06, path[b].z + (path[b].z < -3.9 ? 0.04 : 0), scene, false);
+      for (b = 1; b < path.length - 1; b++) { var off = new V3((b % 2 ? 0.05 : -0.03) * (path[b].x < -2 ? 1 : 0), (b % 3 - 1) * 0.03, (b % 2 ? 0.05 : -0.03) * (path[b].z < -3.9 ? 1 : 0)); glowBulb(add(G.lowSph, warmB, 0.014, 0.014, 0.014, path[b].x + off.x + (path[b].x < -2 ? 0.03 : 0), path[b].y + off.y, path[b].z + off.z + (path[b].z < -3.9 ? 0.03 : 0), scene, false), "#ffd98a"); }
+      for (b = 6; b < path.length - 2; b += 12) bigBow(path[b].x + (path[b].x < -2 ? 0.06 : 0), path[b].y - 0.02, path[b].z + (path[b].z < -3.9 ? 0.06 : 0), path[b].x < -2 ? Math.PI / 2 : path[b].x > 2.5 ? -Math.PI / 2 : 0, 1.6);
+    }
+    function bigBow(x, y, z, ry, sc){
+      var bg = new T.Group(); bg.position.set(x, y, z); bg.rotation.y = ry; bg.scale.setScalar(sc); scene.add(bg);
+      add(G.lowSph, bowRed, 0.06, 0.04, 0.025, -0.055, 0.01, 0, bg, false).rotation.z = 0.3;
+      add(G.lowSph, bowRed, 0.06, 0.04, 0.025, 0.055, 0.01, 0, bg, false).rotation.z = -0.3;
+      add(G.lowSph, bowRed, 0.025, 0.025, 0.025, 0, 0.01, 0.01, bg, false);
+      add(G.box, bowRed, 0.025, 0.11, 0.01, -0.025, -0.075, 0, bg, false).rotation.z = -0.25;
+      add(G.box, bowRed, 0.025, 0.11, 0.01, 0.025, -0.075, 0, bg, false).rotation.z = 0.25;
+    }
+    var gz = [5.9, 4.6, 3.3, 2.0, 0.7, -0.6, -1.9, -3.2, -4.0].map(function(z){ return new V3(-2.74, 3.1, z); });
+    garland(gz, 0.12);
+    garland([new V3(-2.7, 3.1, -4.0), new V3(-1.6, 3.1, -4.0)], 0.1);
+    garland([new V3(1.6, 3.1, -4.0), new V3(2.7, 3.1, -4.0)], 0.1);
+    garland([new V3(2.9, 0.97, 5.9), new V3(2.9, 0.97, 3.4), new V3(2.9, 0.97, 0.9), new V3(2.9, 0.97, -1.6), new V3(2.9, 0.97, -3.9)], 0.0);
+    /* a red runner with white snowflakes down the middle aisle */
+    var rug = new T.Mesh(G.plane, new T.MeshStandardMaterial({ roughness:1, map:canvasTex(256, 1024, function(g, w, h){
+      g.fillStyle = "#9a948e"; g.fillRect(0, 0, w, h); g.strokeStyle = "#d8d2c8"; g.lineWidth = 10; g.strokeRect(14, 14, w - 28, h - 28); g.lineWidth = 3; g.strokeRect(30, 30, w - 60, h - 60);
+      g.strokeStyle = "#c9c3b9"; g.lineCap = "round";
+      for (var y = 120; y < h - 60; y += 190) { g.save(); g.translate(w / 2, y); for (var k = 0; k < 6; k++) { g.rotate(Math.PI / 3); g.lineWidth = 6; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -48); g.moveTo(0, -26); g.lineTo(-12, -38); g.moveTo(0, -26); g.lineTo(12, -38); g.stroke(); } g.restore(); }
+    }) }));
+    rug.rotation.x = -Math.PI / 2; rug.scale.set(1.1, 6.2, 1); rug.position.set(0.1, 0.008, 1.3); rug.receiveShadow = true; rug.userData.dyn = true; scene.add(rug);
+    /* a pile of presents next to the snowman, and more under both trees */
+    present(scene, -1.75, 0, 5.75, 0.24, 2, 0.4); present(scene, -1.7, 0.19, 5.78, 0.15, 0, -0.3); present(scene, -1.45, 0, 6.05, 0.16, 3, 0.9);
+    present(scene, 1.65, 0, 5.55, 0.2, 0, 0.5); present(scene, 0.95, 0, 5.95, 0.17, 3, -0.6); present(scene, 1.6, 0, 6.05, 0.13, 1, 0.2);
+    present(scene, TX - 0.5, 0, TZ + 0.5, 0.15, 3, -0.5); present(scene, TX + 0.55, 0, TZ + 0.1, 0.18, 2, 0.6);
+    /* two nutcracker soldiers standing guard on the low right wall */
+    function nutcracker(x, z, ry){
+      var ng = new T.Group(); ng.position.set(x, 0.98, z); ng.rotation.y = ry; ng.scale.setScalar(0.9); scene.add(ng);
+      var red = M("#c8202f", { roughness:0.5 }), blk = M("#1c1a1d", { roughness:0.5 }), gold = M("#d9a531", { roughness:0.3, metalness:0.6 }), skin = M("#f1cfae", { roughness:0.7 }), wht = M("#f4f1ea", { roughness:0.8 });
+      add(G.cyl, gold, 0.07, 0.03, 0.07, 0, 0.015, 0, ng);
+      add(G.cyl, blk, 0.022, 0.12, 0.022, -0.028, 0.09, 0, ng); add(G.cyl, blk, 0.022, 0.12, 0.022, 0.028, 0.09, 0, ng);
+      add(G.cyl, red, 0.055, 0.13, 0.05, 0, 0.21, 0, ng); add(G.cyl, gold, 0.057, 0.015, 0.052, 0, 0.16, 0, ng, false);
+      add(G.box, gold, 0.01, 0.1, 0.004, 0, 0.22, 0.05, ng, false);
+      add(G.cyl, skin, 0.045, 0.07, 0.045, 0, 0.31, 0, ng); add(G.box, wht, 0.06, 0.025, 0.02, 0, 0.29, 0.04, ng, false);
+      [-1, 1].forEach(function(sd){ add(G.lowSph, blk, 0.006, 0.006, 0.006, sd * 0.016, 0.325, 0.044, ng, false); add(G.cyl, red, 0.016, 0.12, 0.016, sd * 0.07, 0.2, 0, ng); });
+      add(G.cyl, blk, 0.05, 0.11, 0.05, 0, 0.4, 0, ng); add(G.box, gold, 0.03, 0.03, 0.005, 0, 0.4, 0.05, ng, false);
+      ng.traverse(function(o){ o.userData.dyn = true; });
+    }
+    nutcracker(2.88, 5.75, -Math.PI / 2); nutcracker(2.88, -3.75, -Math.PI / 2);
+    /* Christmas lights around the photo TV and the two big screens by the logo */
+    function frameLights(c, hw, hh, axis){
+      var P = [[-hw, -hh], [-hw, hh], [hw, hh], [hw, -hh], [-hw, -hh]].map(function(q){ return axis === "x" ? new V3(c.x, c.y + q[1], c.z + q[0]) : new V3(c.x + q[0], c.y + q[1], c.z); });
+      stringLights(P, 0.0, 0.16, "#1f4a2c");
+    }
+    frameLights(new V3(-2.74, 2.09, 2.65), 0.76, 0.45, "x");
+    frameLights(new V3(-1.95, 1.84, -3.93), 0.78, 0.46, "z");
+    frameLights(new V3(1.95, 1.84, -3.93), 0.78, 0.46, "z");
+    /* a Santa plush sitting next to the small tree by the logo */
+    var sp = new T.Group(); sp.position.set(TX + 0.62, 0, TZ + 0.2); sp.rotation.y = -0.35; scene.add(sp);
+    var sRed = M("#c8202f", { roughness:0.95 }), sWht = M("#f7f4ee", { roughness:1 }), sSkin = M("#f1cfae", { roughness:0.8 }), sBlk = M("#1c1a1d", { roughness:0.6 });
+    add(G.sph, sRed, 0.15, 0.16, 0.14, 0, 0.16, 0, sp);
+    add(G.cyl, sBlk, 0.152, 0.03, 0.142, 0, 0.15, 0, sp, false); add(G.box, M("#d9a531", { roughness:0.3, metalness:0.6 }), 0.05, 0.035, 0.01, 0, 0.15, 0.143, sp, false);
+    add(G.cyl, sWht, 0.02, 0.14, 0.01, 0, 0.23, 0.13, sp, false);
+    [-1, 1].forEach(function(sd){
+      var leg = add(G.cyl, sRed, 0.045, 0.16, 0.045, sd * 0.07, 0.05, 0.13, sp); leg.rotation.x = Math.PI / 2;
+      add(G.lowSph, sBlk, 0.05, 0.045, 0.06, sd * 0.07, 0.05, 0.22, sp, false);
+      var arm = add(G.cyl, sRed, 0.035, 0.14, 0.035, sd * 0.16, 0.2, 0.03, sp); arm.rotation.z = sd * 0.5;
+      add(G.lowSph, sWht, 0.035, 0.035, 0.035, sd * 0.2, 0.14, 0.05, sp, false);
+    });
+    add(G.sph, sSkin, 0.1, 0.1, 0.1, 0, 0.38, 0, sp);
+    add(G.sph, sWht, 0.095, 0.09, 0.06, 0, 0.33, 0.06, sp, false);
+    add(G.lowSph, M("#e88a7a", { roughness:0.6 }), 0.016, 0.016, 0.016, 0, 0.38, 0.1, sp, false);
+    [-1, 1].forEach(function(sd){ add(G.lowSph, sBlk, 0.012, 0.012, 0.012, sd * 0.035, 0.41, 0.088, sp, false); });
+    add(G.cyl, sWht, 0.105, 0.035, 0.105, 0, 0.45, 0, sp, false);
+    var hat = new T.Mesh(new T.ConeGeometry(0.095, 0.2, 14), sRed); hat.position.set(0.02, 0.55, -0.01); hat.rotation.z = -0.35; sp.add(hat);
+    add(G.lowSph, sWht, 0.03, 0.03, 0.03, 0.075, 0.63, -0.01, sp, false);
+    sp.traverse(function(o){ o.userData.dyn = true; });
+    /* round 4 (Luis's reference picture): light-up reindeer, stockings under the logo, big poinsettias, lanterns, lit corner trees */
+    var wire = new T.MeshBasicMaterial({ color:"#ffe2a0", toneMapped:false });
+    var rd = new T.Group(); rd.position.set(TX - 0.85, 0, TZ + 0.25); rd.rotation.y = 0.5; scene.add(rd);
+    function rod(a, b2, r0){ var d = new V3().subVectors(b2, a), m = new T.Mesh(G.cyl, wire); m.scale.set(r0 || 0.012, d.length(), r0 || 0.012); m.position.copy(a).addScaledVector(d, 0.5); m.quaternion.setFromUnitVectors(new V3(0, 1, 0), d.normalize()); rd.add(m); }
+    var body = new T.Mesh(new T.TorusGeometry(0.2, 0.012, 6, 24), wire); body.scale.set(1.2, 0.55, 1); body.position.set(0, 0.62, 0); rd.add(body);
+    var body2 = body.clone(); body2.rotation.y = Math.PI / 2; body2.scale.set(0.45, 0.55, 1); rd.add(body2);
+    [[-0.17, 0.08], [-0.17, -0.08], [0.17, 0.08], [0.17, -0.08]].forEach(function(q){ rod(new V3(q[0], 0.56, q[1]), new V3(q[0] * 1.1, 0, q[1])); });
+    rod(new V3(0.2, 0.68, 0), new V3(0.3, 0.98, 0)); rod(new V3(0.3, 0.98, 0), new V3(0.44, 0.96, 0));
+    var head = new T.Mesh(G.lowSph, wire); head.scale.set(0.07, 0.05, 0.045); head.position.set(0.34, 0.99, 0); rd.add(head);
+    [-1, 1].forEach(function(sd){ rod(new V3(0.3, 1.03, sd * 0.02), new V3(0.26, 1.25, sd * 0.1)); rod(new V3(0.28, 1.15, sd * 0.06), new V3(0.36, 1.22, sd * 0.09)); rod(new V3(0.26, 1.25, sd * 0.1), new V3(0.18, 1.3, sd * 0.12)); });
+    rod(new V3(-0.23, 0.66, 0), new V3(-0.3, 0.74, 0));
+    rd.traverse(function(o){ o.userData.dyn = true; });
+    /* stockings on a small garland under the logo, right half */
+    garland([new V3(0.05, 1.52, -3.98), new V3(1.15, 1.52, -3.98)], 0.04);
+    [0.2, 0.47, 0.74, 1.01].forEach(function(x, k){
+      var sg = new T.Group(); sg.position.set(x, 1.47, -3.95); scene.add(sg);
+      var col = M(k % 2 ? "#f4f1ea" : "#c8101f", { roughness:0.9 }), cuff = M(k % 2 ? "#c8101f" : "#f4f1ea", { roughness:1 });
+      add(G.box, col, 0.09, 0.2, 0.03, 0, -0.12, 0, sg, false); add(G.box, col, 0.14, 0.07, 0.03, 0.025, -0.235, 0, sg, false); add(G.box, cuff, 0.1, 0.05, 0.035, 0, -0.01, 0, sg, false);
+    });
+    /* big poinsettias in pots */
+    function bigPoin(x, z, sc){
+      var pg = new T.Group(); pg.position.set(x, 0, z); pg.scale.setScalar(sc); scene.add(pg);
+      add(G.cyl, M("#f4f1ea", { roughness:0.5 }), 0.16, 0.3, 0.16, 0, 0.15, 0, pg);
+      add(G.lowSph, M("#2f6b3a", { roughness:0.7 }), 0.2, 0.08, 0.2, 0, 0.33, 0, pg, false);
+      for (var k = 0; k < 14; k++) { var a = k * 2.4, rr = 0.08 + (k % 3) * 0.06, lf = add(G.lowSph, M(k % 2 ? "#b3121f" : "#d8222f", { roughness:0.6 }), 0.09, 0.018, 0.04, Math.cos(a) * rr, 0.38 + (k % 3) * 0.03, Math.sin(a) * rr, pg, false); lf.rotation.y = -a; lf.rotation.z = 0.25; }
+      for (k = 0; k < 4; k++) add(G.lowSph, M("#f2c14e", { roughness:0.4 }), 0.02, 0.02, 0.02, Math.cos(k * 1.6) * 0.05, 0.43, Math.sin(k * 1.6) * 0.05, pg, false);
+      pg.traverse(function(o){ o.userData.dyn = true; });
+    }
+    bigPoin(2.45, -3.7, 1.0); bigPoin(-2.4, 6.05, 0.9); bigPoin(0.55, 6.15, 0.8);
+    /* lanterns with candles by the entrance */
+    function lantern(x, z, sc){
+      var lg = new T.Group(); lg.position.set(x, 0, z); lg.scale.setScalar(sc); scene.add(lg);
+      var blk = M("#1c1a1d", { roughness:0.5, metalness:0.4 });
+      add(G.box, blk, 0.2, 0.03, 0.2, 0, 0.015, 0, lg); add(G.box, blk, 0.22, 0.03, 0.22, 0, 0.37, 0, lg);
+      var roof = new T.Mesh(new T.ConeGeometry(0.15, 0.1, 4), blk); roof.position.y = 0.43; roof.rotation.y = Math.PI / 4; lg.add(roof);
+      [[-1, -1], [-1, 1], [1, -1], [1, 1]].forEach(function(q){ add(G.box, blk, 0.02, 0.34, 0.02, q[0] * 0.09, 0.19, q[1] * 0.09, lg, false); });
+      add(G.cyl, M("#f4f1ea", { roughness:0.8 }), 0.04, 0.12, 0.04, 0, 0.09, 0, lg, false);
+      var fl = new T.Mesh(G.lowSph, warmB); fl.scale.set(0.018, 0.035, 0.018); fl.position.y = 0.18; lg.add(fl); glowBulb(fl, "#ffb347");
+      lg.traverse(function(o){ o.userData.dyn = true; });
+    }
+    /* two lit cone trees in the right corner by the logo wall */
+    [[2.2, -3.45, 0.75], [2.55, -3.05, 0.55]].forEach(function(q){
+      var cg = new T.Group(); cg.position.set(q[0], 0, q[1]); cg.scale.setScalar(q[2]); scene.add(cg);
+      var c = new T.Mesh(new T.ConeGeometry(0.25, 0.9, 16), M("#1f6a3c", { roughness:0.8 })); c.position.y = 0.5; cg.add(c);
+      add(G.cyl, M("#b8862f", { roughness:0.4, metalness:0.5 }), 0.1, 0.06, 0.1, 0, 0.03, 0, cg);
+      for (var k = 0; k < 16; k++) { var hh = 0.1 + k / 16 * 0.8, rr = 0.25 * (1 - (hh - 0.05) / 0.9) + 0.01, a = k * 2.1; glowBulb(add(G.lowSph, warmB, 0.016, 0.016, 0.016, Math.cos(a) * rr, hh, Math.sin(a) * rr, cg, false), "#ffd98a"); }
+      cg.traverse(function(o){ o.userData.dyn = true; });
+    });
     /* warm lamps that wash the walls in colour when the office lights are off */
     /* painted pools of light (cheap): [x, y, z, width, height, colour, facing] where facing is floor, +x wall or +z wall */
     var pool = canvasTex(128, 128, function(g, w, h){ var rg = g.createRadialGradient(64, 64, 0, 64, 64, 64); rg.addColorStop(0, "rgba(255,255,255,0.9)"); rg.addColorStop(0.45, "rgba(255,255,255,0.35)"); rg.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = rg; g.fillRect(0, 0, w, h); });
