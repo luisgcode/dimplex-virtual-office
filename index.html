@@ -1140,7 +1140,10 @@ var WNEWS_TELLERS = ["carla", "erica", "olivia", "stephanie", "debbie"];
 function wnewsToday(){
   if (!WNEWS || !SIM.day) return null;
   var d = SIM.day, k = d.y + "-" + ("0" + d.mo).slice(-2) + "-" + ("0" + d.d).slice(-2);
-  return WNEWS.date === k ? WNEWS.items : null;
+  if (WNEWS.date === k) return WNEWS.items;
+  /* 9 Dec: if today's run is late, the previous workday's news fills in (up to 3 days old, covers a weekend) instead of a silent office */
+  var age = (Date.UTC(d.y, d.mo - 1, d.d) - Date.parse(WNEWS.date + "T00:00:00Z")) / 864e5;
+  return age > 0 && age <= 3 ? WNEWS.items : null;
 }
 window.__wnews = function(){ return { file:WNEWS, today:wnewsToday(), told:Object.keys(WNEWS_USED) }; };
 /* the chats that are open at world second t: each story's next untold chat, once its slot has come */
