@@ -3541,8 +3541,9 @@ function simSeason(t){
   if (t < SEASONW.next || t <= SEASONW.until) return;
   var CAKEDAY = EP.id === "cake" && EP.day === dayKey() && DAY.h >= 8.4 && DAY.h < 16.6;
   var COFDAY = EP.id === "coffee" && EP.day === dayKey() && DAY.h >= 8.2 && DAY.h < 16.6;
-  SEASONW.next = t + (CAKEDAY ? rand(6, 10) : rand(35, 75));
-  var who = PEOPLE.filter(function(q){ return q.state === "sit" && !q.guest && visAt(q, t) && !q.chatWith && !sayAt(q, t) && !q.answering; });
+  var MUGD = EP.id === "mug" && EP.day === dayKey() && DAY.h >= 8.2 && DAY.h < 16.6;
+  SEASONW.next = t + (CAKEDAY ? rand(6, 10) : MUGD ? rand(10, 18) : rand(35, 75));
+  var who = PEOPLE.filter(function(q){ return q.state === "sit" && !q.guest && !(MUGD && q.remote) && visAt(q, t) && !q.chatWith && !sayAt(q, t) && !q.answering; });
   if (!who.length || teamCallNow() || chats.some(function(c){ return c.bubbles; })) return;
   var a0 = choose(who), near = who.filter(function(q){ return q !== a0 && Math.abs(q.z - a0.z) < 2.2; });
   var b0 = near.length && R() < 0.75 ? choose(near) : null;
@@ -3591,7 +3592,7 @@ function simSeason(t){
          ["The mug search is going strong.", "Whole office on it lol"], ["I'd recognise that mug anywhere.", "Then find it lol"], ["Maybe it's in a desk drawer.", "Everyone checked lol"], ["Lost mug, day one.", "Hopefully the only day lol"]];
     var OLV = a0.id === "olivia" || (b0 && b0.id === "olivia"); if (OLV) MG = MG.filter(function(x){ return !/Olivia/.test(x[0] + x[1]); });
     var MG2 = MG.filter(function(x){ return CHAT_RECENT.indexOf("mg:" + x[0]) < 0; }); if (!MG2.length) { CHAT_RECENT = CHAT_RECENT.filter(function(k){ return k.indexOf("mg:") !== 0; }); MG2 = MG; }
-    var pk3 = choose(MG2); CHAT_RECENT.push("mg:" + pk3[0]); text = pk3[0]; reply = pk3[1]; if (!b0 && near.length) b0 = choose(near); SEASONW.mg = t + rand(60, 110);
+    var pk3 = choose(MG2); CHAT_RECENT.push("mg:" + pk3[0]); text = pk3[0]; reply = pk3[1]; if (!b0 && near.length) b0 = choose(near); SEASONW.mg = t + rand(15, 30);
   }
   sayLater(a0, text, t, 2.4);
   if (b0) sayLater(b0, reply, t + 3.6, 2.4);
@@ -8889,7 +8890,7 @@ function epSlots(dk){
   if (EP.day === dk) return;
   EP.day = dk; EP.k = 0; EP.cur = null; EP.flood = 0; EP.taken = 0; EP.eaten = 0; EP.reveal = false;
   EP.id = EP_TEST || EP_DATES[worldDateKey()] || null;
-  EP.beats = EP.id && EP_SCRIPTS[EP.id] ? EP_SCRIPTS[EP.id] : [];
+  EP.beats = EP.id && EP_SCRIPTS[EP.id] ? EP_SCRIPTS[EP.id].slice().sort(function(a, b){ return a.h - b.h; }) : [];
 }
 function epPrinterDown(){ return EP.id === "printer" && !EP.flood && EP.day === dayKey(); }
 /* where a walk goes: a spot and what to face */
