@@ -5,7 +5,7 @@
    and writes world-news.json. The office reads that file once and tells each story once, at its own hour.
    Run by hand: ANTHROPIC_API_KEY=... node tools/world-news.mjs  (add --dry to print without writing) */
 import Anthropic from "@anthropic-ai/sdk";
-import { writeFileSync } from "node:fs";
+import { writeFileSync, readFileSync } from "node:fs";
 
 /* what people are talking about: movies, series, celebrities and music, plus a pinch of curious news */
 const FEEDS = [
@@ -46,6 +46,8 @@ async function readFeed(url) {
 }
 
 const torontoDate = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+/* 9 Dec: GitHub runs the schedule hours late, so there are backup runs. If today's news is already written, stop here (no API call) */
+try { if (!process.argv.includes("--force") && JSON.parse(readFileSync(new URL("../world-news.json", import.meta.url), "utf8")).date === torontoDate()) { console.log("Today's news is already written."); process.exit(0); } } catch (e) {}
 
 const stories = (await Promise.all(FEEDS.map(readFeed))).flat();
 for (let i = stories.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [stories[i], stories[j]] = [stories[j], stories[i]]; }

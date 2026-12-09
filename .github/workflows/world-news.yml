@@ -2,6 +2,7 @@ name: World news for the office
 on:
   schedule:
     - cron: "30 10 * * 1-5"   # 5:30 am Toronto in winter, 6:30 am in summer, weekdays
+    - cron: "7 11,12,13 * * 1-5"   # backups: GitHub often runs the first one hours late; the writer skips if today is done
   workflow_dispatch:
   push:
     branches: [main]
