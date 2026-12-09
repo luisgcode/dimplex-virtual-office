@@ -3542,7 +3542,7 @@ function simSeason(t){
   var CAKEDAY = EP.id === "cake" && EP.day === dayKey() && DAY.h >= 8.4 && DAY.h < 16.6;
   var COFDAY = EP.id === "coffee" && EP.day === dayKey() && DAY.h >= 8.2 && DAY.h < 16.6;
   var MUGD = EP.id === "mug" && EP.day === dayKey() && DAY.h >= 8.2 && DAY.h < 16.6;
-  SEASONW.next = t + (CAKEDAY ? rand(6, 10) : MUGD ? rand(14, 24) : rand(35, 75));
+  SEASONW.next = t + (CAKEDAY ? rand(6, 10) : MUGD ? rand(30, 50) : rand(35, 75));
   var who = PEOPLE.filter(function(q){ return q.state === "sit" && !q.guest && !(MUGD && q.remote) && visAt(q, t) && !q.chatWith && !sayAt(q, t) && !q.answering; });
   if (!who.length || teamCallNow() || chats.some(function(c){ return c.bubbles; })) return;
   var a0 = choose(who), near = who.filter(function(q){ return q !== a0 && Math.abs(q.z - a0.z) < 2.2; });
@@ -3595,7 +3595,7 @@ function simSeason(t){
     if (b0 && (b0.id === "olivia" || b0 === a0)) { var nb = near.concat(who).filter(function(q){ return q.id !== "olivia" && q !== a0; }); b0 = nb.length ? choose(nb) : null; }
     if (a0.id === "olivia") MG = MG.filter(function(x){ return !/Olivia|mug/i.test(x[0] + x[1]); });
     var MG2 = MG.filter(function(x){ return CHAT_RECENT.indexOf("mg:" + x[0]) < 0; }); if (!MG2.length) { CHAT_RECENT = CHAT_RECENT.filter(function(k){ return k.indexOf("mg:") !== 0; }); MG2 = MG; }
-    var pk3 = choose(MG2); CHAT_RECENT.push("mg:" + pk3[0]); text = pk3[0]; reply = pk3[1]; if (!b0) { var nb2 = near.filter(function(q){ return q.id !== "olivia" && q !== a0; }); if (nb2.length) b0 = choose(nb2); } SEASONW.mg = t + rand(35, 55);
+    var pk3 = choose(MG2); CHAT_RECENT.push("mg:" + pk3[0]); text = pk3[0]; reply = pk3[1]; if (!b0) { var nb2 = near.filter(function(q){ return q.id !== "olivia" && q !== a0; }); if (nb2.length) b0 = choose(nb2); } SEASONW.mg = t + rand(45, 70);
   }
   sayLater(a0, text, t, 2.4);
   if (b0) sayLater(b0, reply, t + 3.6, 2.4);
@@ -6491,13 +6491,13 @@ function chatter(a, b, t, casualOnly){
   /* Dec 9 episode: desk chats about Olivia's lost blue mug */
   if (EP.id === "mug" && EP.day === dayKey() && !a.remote && !b.remote && !a.guest && !b.guest && DAY.h >= 8.2 && DAY.h < 16.6) {
     if (!EP.reveal) {
-      if (a.id !== "olivia" && b.id !== "olivia") add(7, "mg1", [["Any news on Olivia's mug?", "Did someone find the blue mug?", "Is the mug still missing?"], ["Still missing.", "Not yet.", "Nobody has seen it lol"], ["It'll turn up lol", "Poor mug lol", "Somebody has to know!"]]);
-      add(6, "mg2", [["I checked my desk for the mug.", "I looked in the cabinets for Olivia.", "I even checked behind the coffee machine."], ["Anything?", "And?", "Any luck?"], ["Nothing lol", "Only my own mugs lol", "Just spoons lol"]]);
-      if (b.id === "olivia") add(6, "mg5", [["Olivia, did you find your mug yet?", "Want me to help look for the mug?", "Did you check the cabinets for your mug?"], ["Not yet!", "Yes please lol", "Twice lol"], ["We'll find it lol", "On it lol", "It's somewhere lol"]]);
-      if (a.id !== "olivia" && b.id !== "olivia") add(5.5, "mg6", [["Is Olivia still using a paper cup?", "I saw Olivia's paper cup lol", "Poor Olivia, no mug today."], ["Since this morning lol", "It's not the same lol", "Until we find it lol"], ["Let's find that mug lol", "We'll fix it lol", "Soon lol"]]);
-      add(6, "mg3", [["Where do mugs even go?", "Do you think someone took it by mistake?", "Could it be in the meeting room?"], ["Same place as socks lol", "Maybe. It's a nice mug lol", "Olivia checked already lol"], ["True lol", "Classic lol", "Mystery lol"]]);
+      if (a.id !== "olivia" && b.id !== "olivia") add(4, "mg1", [["Any news on Olivia's mug?", "Did someone find the blue mug?", "Is the mug still missing?"], ["Still missing.", "Not yet.", "Nobody has seen it lol"], ["It'll turn up lol", "Poor mug lol", "Somebody has to know!"]]);
+      add(3.5, "mg2", [["I checked my desk for the mug.", "I looked in the cabinets for Olivia.", "I even checked behind the coffee machine."], ["Anything?", "And?", "Any luck?"], ["Nothing lol", "Only my own mugs lol", "Just spoons lol"]]);
+      if (b.id === "olivia") add(3, "mg5", [["Olivia, did you find your mug yet?", "Want me to help look for the mug?", "Did you check the cabinets for your mug?"], ["Not yet!", "Yes please lol", "Twice lol"], ["We'll find it lol", "On it lol", "It's somewhere lol"]]);
+      if (a.id !== "olivia" && b.id !== "olivia") add(3, "mg6", [["Is Olivia still using a paper cup?", "I saw Olivia's paper cup lol", "Poor Olivia, no mug today."], ["Since this morning lol", "It's not the same lol", "Until we find it lol"], ["Let's find that mug lol", "We'll fix it lol", "Soon lol"]]);
+      add(3.5, "mg3", [["Where do mugs even go?", "Do you think someone took it by mistake?", "Could it be in the meeting room?"], ["Same place as socks lol", "Maybe. It's a nice mug lol", "Olivia checked already lol"], ["True lol", "Classic lol", "Mystery lol"]]);
     } else {
-      add(7, "mg4", [["The mug was in the dishwasher!", "Did you hear where the mug was?", "Olivia found her mug!"], ["The one place nobody looked lol", "In the dishwasher lol", "Finally lol"], ["Classic lol", "Of course lol", "Happy ending lol"]]);
+      add(4, "mg4", [["The mug was in the dishwasher!", "Did you hear where the mug was?", "Olivia found her mug!"], ["The one place nobody looked lol", "In the dishwasher lol", "Finally lol"], ["Classic lol", "Of course lol", "Happy ending lol"]]);
     }
   }
   /* 2. the time of day */
