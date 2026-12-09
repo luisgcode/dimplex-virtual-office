@@ -2910,9 +2910,9 @@ function dayRand(p, salt){
   var r = seeded((key * 7919 + hs * 104729) % 2147483646 + 1); r(); r(); return r();
 }
 /* days at home, only when Luis asks (YYYY-MM-DD: ids) */
-var WFH_DAYS = { "2026-11-17":["olivia"] };
+var WFH_DAYS = { "2026-11-17":["olivia"], "2026-12-09":["erica","allyson","carla"] };
 /* out of office days, only when Luis asks (YYYY-MM-DD: ids). Away all day, shown as Out of office */
-var OOO_DAYS = { "2026-12-09":["stephanie"] };
+var OOO_DAYS = {};
 function oooToday(p){ var o = OOO_DAYS[dateKeyStr()]; return !!o && o.indexOf(p.id) >= 0; }
 function dateKeyStr(){ var d = DAY.d || worldDate(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
 function wfhToday(p){
@@ -9202,20 +9202,20 @@ EP_SCRIPTS.mug = [
   { h:13.25, who:["allyson", "debbie"], s:[["say", "allyson", "Debbie, didn't you find the coffee button yesterday?"], ["say", "debbie", "I did!"], ["say", "allyson", "Maybe you can find the mug too lol"], ["say", "debbie", "I'll do my best lol"]] },
   { h:13.5, who:["erica", "carla"], s:[["say", "erica", "Did anyone check the windowsill?"], ["say", "carla", "Olivia did. Twice lol"], ["say", "erica", "Okay. Just making sure lol"]] },
   { h:13.75, who:["luis", "olivia"], s:[["walk", "luis", "printer", 6, "Picking up a printout"], ["arrive", "luis"], ["wait", 3], ["back", "luis"], ["say", "olivia", "No mug by the printers?"], ["say", "luis", "Only my printout. Sorry!"], ["say", "olivia", "Thanks for looking!"]] },
-  { h:14.0, who:["erica", "olivia"], s:[["say", "erica", "Olivia, I can order you a new one if it doesn't show up.", 3.2], ["say", "olivia", "That's so nice! Let's give it one more day.", 3.0], ["say", "erica", "Deal lol"]] },
+  { h:14.0, who:["stephanie", "olivia"], s:[["say", "stephanie", "Olivia, I can order you a new one if it doesn't show up.", 3.2], ["say", "olivia", "That's so nice! Let's give it one more day.", 3.0], ["say", "stephanie", "Deal lol"]] },
   { h:14.25, who:["debbie", "luis"], s:[["say", "debbie", "If I were a mug, where would I hide? lol"], ["say", "luis", "Somewhere warm and cozy lol"], ["say", "debbie", "Hmm. Good point."]] },
-  { h:14.5, who:["carla", "allyson"], s:[["walk", "carla", "coffee", 6, "Looking under the counter"], ["arrive", "carla"], ["wait", 4], ["back", "carla"], ["say", "allyson", "Anything under the counter?"], ["say", "carla", "Paper towels and coffee cartridges lol"], ["say", "allyson", "The famous cartridges lol"]] },
+  { h:14.5, who:["stephanie", "debbie"], s:[["walk", "stephanie", "coffee", 6, "Looking under the counter"], ["arrive", "stephanie"], ["wait", 4], ["back", "stephanie"], ["say", "debbie", "Anything under the counter?"], ["say", "stephanie", "Paper towels and coffee cartridges lol"], ["say", "debbie", "The famous cartridges lol"]] },
   { h:14.75, who:["olivia", "luis"], s:[["say", "olivia", "I've checked every desk, every cabinet and the meeting room.", 3.4], ["say", "luis", "Did you check the dishwasher?"], ["say", "olivia", "Who checks the dishwasher? lol"], ["say", "luis", "Fair lol"]] },
-  { h:15.0, who:["debbie", "olivia", "allyson"], miss:function(){ EP.reveal = true; },
+  { h:15.0, who:["debbie", "olivia", "stephanie"], miss:function(){ EP.reveal = true; },
     s:[["walk", "debbie", "coffee", 9, "Emptying the dishwasher"], ["arrive", "debbie"], ["wait", 5], ["do", function(){ EP.reveal = true; }], ["say", "debbie", "Olivia! Is this your mug? It was in the dishwasher!", 3.4], ["back", "debbie"],
        ["say", "olivia", "In the dishwasher?!"], ["say", "debbie", "Clean and shiny lol"], ["say", "olivia", "I put it there yesterday so it'd be clean for today lol", 3.4], ["say", "allyson", "And nobody opened it since lol"]] },
-  { h:15.15, who:["olivia", "carla"], miss:function(){ EP.taken = 1; },
+  { h:15.15, who:["olivia", "stephanie"], miss:function(){ EP.taken = 1; },
     s:[["walk", "olivia", "coffee", 8, "Getting her blue mug back"], ["arrive", "olivia"], ["wait", 3], ["do", function(){ EP.taken = 1; }], ["back", "olivia"], ["say", "carla", "Reunited! lol"], ["say", "olivia", "Best moment of my day lol"]] },
-  { h:15.35, who:["luis", "erica"], s:[["say", "luis", "The mug was in the dishwasher the whole time."], ["say", "erica", "The one place nobody looked lol"], ["say", "luis", "Classic lol"]] },
-  { h:15.55, who:["allyson", "debbie"], s:[["say", "allyson", "Debbie, two days, two mysteries solved."], ["say", "debbie", "The button and the mug lol"], ["say", "allyson", "What's next? lol"]] },
-  { h:15.75, who:["olivia", "erica"], s:[["say", "olivia", "First tea in my own mug. It tastes better."], ["say", "erica", "It really does lol"]] },
-  { h:16.0, who:["carla", "olivia"], s:[["say", "carla", "Maybe write your name on it?"], ["say", "olivia", "In big letters this time lol"]] },
-  { h:16.2, who:["erica", "allyson"], s:[["say", "erica", "Who runs the dishwasher here, anyway?"], ["say", "allyson", "Apparently nobody lol"], ["say", "erica", "New mystery for tomorrow lol"]] },
+  { h:15.35, who:["luis", "stephanie"], s:[["say", "luis", "The mug was in the dishwasher the whole time."], ["say", "stephanie", "The one place nobody looked lol"], ["say", "luis", "Classic lol"]] },
+  { h:15.55, who:["stephanie", "debbie"], s:[["say", "stephanie", "Debbie, two days, two mysteries solved."], ["say", "debbie", "The button and the mug lol"], ["say", "stephanie", "What's next? lol"]] },
+  { h:15.75, who:["olivia", "stephanie"], s:[["say", "olivia", "First tea in my own mug. It tastes better."], ["say", "stephanie", "It really does lol"]] },
+  { h:16.0, who:["stephanie", "olivia"], s:[["say", "stephanie", "Maybe write your name on it?"], ["say", "olivia", "In big letters this time lol"]] },
+  { h:16.2, who:["stephanie", "debbie"], s:[["say", "stephanie", "Who runs the dishwasher here, anyway?"], ["say", "debbie", "Apparently nobody lol"], ["say", "stephanie", "New mystery for tomorrow lol"]] },
   { h:16.4, who:["olivia", "debbie"], s:[["say", "olivia", "Thanks everyone for looking today!"], ["say", "debbie", "Anytime. Keep that mug close lol"]] },
   { h:8.5, who:["luis", "debbie"], s:[["say", "luis", "Morning! Coffee machine still working?"], ["say", "debbie", "Working! One button lol"], ["say", "luis", "Best news lol"], ["say", "debbie", "But now Olivia lost her mug lol"]] },
   { h:9.1, who:["carla", "luis"], s:[["say", "carla", "Yesterday the machine, today the mug."], ["say", "luis", "This kitchen is cursed lol"], ["say", "carla", "Tomorrow the spoons lol"]] },
@@ -9224,8 +9224,8 @@ EP_SCRIPTS.mug = [
   { h:12.6, who:["carla", "luis"], s:[["say", "carla", "Luis, could the mug be in a box somewhere?"], ["say", "luis", "Maybe in the sample box lol"], ["say", "carla", "With the fireplace samples lol"]] },
   { h:13.15, who:["erica", "luis"], s:[["say", "erica", "Luis, any news on Olivia's mug?"], ["say", "luis", "Not yet. The whole office is on it.", 3.0], ["say", "erica", "Best search team in Cambridge lol"]] },
   { h:13.9, who:["debbie", "olivia"], s:[["say", "debbie", "Olivia, describe it one more time."], ["say", "olivia", "Blue, white handle, a tiny chip on the side.", 3.0], ["say", "debbie", "A chip? Now it has character lol"]] },
-  { h:14.35, who:["carla", "allyson"], s:[["say", "carla", "I keep seeing blue mugs everywhere now."], ["say", "allyson", "None of them are hers though lol"], ["say", "carla", "None lol"]] },
-  { h:15.45, who:["olivia", "erica"], s:[["say", "erica", "Olivia! I heard you got your mug back!"], ["say", "olivia", "It was in the dishwasher. I put it there lol", 3.0], ["say", "erica", "Mystery solved lol"]] }
+  { h:14.35, who:["stephanie", "debbie"], s:[["say", "stephanie", "I keep seeing blue mugs everywhere now."], ["say", "debbie", "None of them are hers though lol"], ["say", "stephanie", "None lol"]] },
+  { h:15.45, who:["olivia", "stephanie"], s:[["say", "stephanie", "Olivia! I heard you got your mug back!"], ["say", "olivia", "It was in the dishwasher. I put it there lol", 3.0], ["say", "stephanie", "Mystery solved lol"]] }
 ].sort(function(a, b){ return a.h - b.h; });
 var NEWS = [
   { id:"pizza", until:new Date(2026, 10, 24, 18).getTime(),
