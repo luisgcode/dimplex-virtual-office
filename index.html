@@ -3570,6 +3570,22 @@ function simSeason(t){
     var CF2 = CF.filter(function(x){ return CHAT_RECENT.indexOf("cf:" + x[0]) < 0; }); if (!CF2.length) { CHAT_RECENT = CHAT_RECENT.filter(function(k){ return k.indexOf("cf:") !== 0; }); CF2 = CF; }
     var pk2 = choose(CF2); CHAT_RECENT.push("cf:" + pk2[0]); text = pk2[0]; reply = pk2[1]; if (!b0 && near.length) b0 = choose(near); SEASONW.cf = t + rand(180, 300);
   }
+  /* Dec 9 episode: Olivia's lost blue mug is the topic of the day */
+  var MUGDAY = EP.id === "mug" && EP.day === dayKey() && DAY.h >= 8.2 && DAY.h < 16.6;
+  if (MUGDAY && t >= (SEASONW.mg || 0)) {
+    var MG = EP.reveal ? [["The mug was in the dishwasher!", "The one place nobody looked lol"], ["Olivia got her mug back.", "Happy ending lol"], ["Who runs the dishwasher here?", "Apparently nobody lol"], ["Two days, two kitchen mysteries.", "Debbie solved both lol"],
+         ["Did you see Olivia with her mug?", "So happy lol"], ["The dishwasher. Of course.", "Of course lol"], ["We should check the dishwasher more often.", "Every day from now on lol"], ["Mug found, case closed.", "Best ending lol"]]
+      : [["Any news on Olivia's mug?", "Still missing lol"], ["Has anyone seen a blue mug?", "Not me. I looked though lol"], ["Did someone check the meeting room?", "Olivia did. No mug lol"], ["Blue with a white handle, right?", "That's the one."],
+         ["I checked my desk again.", "Me too. Nothing lol"], ["Where could a mug even go?", "Good question lol"], ["Olivia's using a paper cup today.", "Poor Olivia lol"], ["Mug update?", "No mug update lol"], ["Maybe it went home with someone.", "Lucky mug lol"],
+         ["I keep looking for blue mugs now.", "Same lol"], ["Did anyone check the printers?", "Stephanie did. Only paper lol"], ["The coffee is back and now the mug is gone.", "Classic week lol"], ["Is the mug still missing?", "Still missing lol"],
+         ["Did anyone look in the drying rack?", "Stephanie did. Spoons only lol"], ["Olivia's been searching all morning.", "We all have lol"], ["Is it under the counter maybe?", "Carla looked. Paper towels lol"], ["A blue mug can't just vanish.", "This one did lol"],
+         ["I asked around about the mug.", "Nobody knows lol"], ["Should we make a lost mug poster?", "With a photo lol"], ["What colour was the handle again?", "White. Blue mug, white handle."], ["Someone said it has a tiny chip.", "It has character lol"],
+         ["Every time I see blue I think it's the mug.", "Same lol"], ["Did you look on the windowsill?", "Twice lol"], ["I bet it's somewhere obvious.", "They always are lol"], ["Mugs don't walk away, right?", "This one did lol"],
+         ["The mug search is going strong.", "Whole office on it lol"], ["I'd recognise that mug anywhere.", "Then find it lol"], ["Maybe it's in a desk drawer.", "Everyone checked lol"], ["Lost mug, day one.", "Hopefully the only day lol"]];
+    var OLV = a0.id === "olivia" || (b0 && b0.id === "olivia"); if (OLV) MG = MG.filter(function(x){ return !/Olivia/.test(x[0] + x[1]); });
+    var MG2 = MG.filter(function(x){ return CHAT_RECENT.indexOf("mg:" + x[0]) < 0; }); if (!MG2.length) { CHAT_RECENT = CHAT_RECENT.filter(function(k){ return k.indexOf("mg:") !== 0; }); MG2 = MG; }
+    var pk3 = choose(MG2); CHAT_RECENT.push("mg:" + pk3[0]); text = pk3[0]; reply = pk3[1]; if (!b0 && near.length) b0 = choose(near); SEASONW.mg = t + rand(60, 110);
+  }
   sayLater(a0, text, t, 2.4);
   if (b0) sayLater(b0, reply, t + 3.6, 2.4);
   SEASONW.until = t + (b0 ? 7.2 : 3.8);
@@ -6457,6 +6473,18 @@ function chatter(a, b, t, casualOnly){
       add(1.2, "cf8", [["Did you see that line for coffee?", "How many coffees since it got fixed?", "We need a note on that machine."], ["Biggest line of the year lol", "Two. Making up for lost time lol", "Push the button at the back lol"], ["Worth it lol", "Same lol", "With a big arrow lol"]]);
     }
   }
+  /* Dec 9 episode: desk chats about Olivia's lost blue mug */
+  if (EP.id === "mug" && EP.day === dayKey() && !a.remote && !b.remote && !a.guest && !b.guest && DAY.h >= 8.2 && DAY.h < 16.6) {
+    if (!EP.reveal) {
+      if (a.id !== "olivia" && b.id !== "olivia") add(3.5, "mg1", [["Any news on Olivia's mug?", "Did someone find the blue mug?", "Is the mug still missing?"], ["Still missing.", "Not yet.", "Nobody has seen it lol"], ["It'll turn up lol", "Poor mug lol", "Somebody has to know!"]]);
+      add(3, "mg2", [["I checked my desk for the mug.", "I looked in the cabinets for Olivia.", "I even checked behind the coffee machine."], ["Anything?", "And?", "Any luck?"], ["Nothing lol", "Only my own mugs lol", "Just spoons lol"]]);
+      if (b.id === "olivia") add(2.5, "mg5", [["Olivia, did you find your mug yet?", "Want me to help look for the mug?", "Did you check the cabinets for your mug?"], ["Not yet!", "Yes please lol", "Twice lol"], ["We'll find it lol", "On it lol", "It's somewhere lol"]]);
+      if (a.id !== "olivia" && b.id !== "olivia") add(2.5, "mg6", [["Is Olivia still using a paper cup?", "I saw Olivia's paper cup lol", "Poor Olivia, no mug today."], ["Since this morning lol", "It's not the same lol", "Until we find it lol"], ["Let's find that mug lol", "We'll fix it lol", "Soon lol"]]);
+      add(3, "mg3", [["Where do mugs even go?", "Do you think someone took it by mistake?", "Could it be in the meeting room?"], ["Same place as socks lol", "Maybe. It's a nice mug lol", "Olivia checked already lol"], ["True lol", "Classic lol", "Mystery lol"]]);
+    } else {
+      add(3.5, "mg4", [["The mug was in the dishwasher!", "Did you hear where the mug was?", "Olivia found her mug!"], ["The one place nobody looked lol", "In the dishwasher lol", "Finally lol"], ["Classic lol", "Of course lol", "Happy ending lol"]]);
+    }
+  }
   /* 2. the time of day */
   var k = DAY.key, BD = cap(bd), COLD = simWx(WT()).temp !== null && simWx(WT()).temp <= 5;
   /* 8 Dec (Luis): every base line renewed, the old ones had been seen too many times */
@@ -8900,7 +8928,7 @@ function itfixDue(T, next){
 var EP = { day:-1, id:null, beats:[], k:0, cur:null, flood:0, taken:0, stack:null };
 /* the office thermostat, on the left wall near the entrance (the Dec 4 episode is about it) */
 var THERMO = { pos:new V3(-2.77, 1.42, 6.2), spot:new V3(-2.3, 0, 6.2), g:null };
-var EP_DATES = { 20261203:"printer", 20261204:"thermo", 20261207:"cake", 20261208:"coffee" };
+var EP_DATES = { 20261203:"printer", 20261204:"thermo", 20261207:"cake", 20261208:"coffee", 20261209:"mug" };
 var EP_TEST = ((location.search || "").match(/[?&]ep=(\w+)/) || [])[1];
 window.__ep = function(){ var C = EP.cur; return { eaten:EP.eaten, reveal:EP.reveal, cakeOn:!!(EP.cake && EP.cake.g.visible), id:EP.id, k:EP.k, n:EP.beats.length, cur:C ? fmtH(C.b.h) + " step " + C.i : null, flood:!!EP.flood, taken:!!EP.taken, h:+DAY.h.toFixed(3), says:SAYS.slice(-6).map(function(x){ return (x.p && x.p.id) + ": " + x.text; }), carla:BY.carla && BY.carla.state, sam:BY.itsam && BY.itsam.state }; };
 function epOk(q, t){ return q && !q.remote && q.state === "sit" && !q.trip && visAt(q, t) && !q.chatWith && !q.answering && !(q.busyUntil > t) && !(rollAt(q, t) > 0) && !(q.act && (q.act.plan || q.act.n === "vcall")); }
@@ -8916,6 +8944,7 @@ function epWhere(q, w, off){
   if (w === "printer") { var pr = LIFE.printers[1]; return { spot:pr.spot.clone().add(new V3(off || 0, 0, 0)), face:pr.g.position.clone() }; }
   if (w === "cake") return { spot:LIFE.counter.spot.clone().add(new V3(off || 0, 0, 0)), face:LIFE.counter.g.position.clone().setY(0.9) };
   if (w === "coffee") return { spot:LIFE.counter.spot.clone().add(new V3(off || 0, 0, 0)), face:LIFE.counter.g.position.clone().setY(0.9) };
+  if (w === "meeting") return { spot:new V3(3.2 + (off || 0), 0, 7.0), face:new V3(6, 1, 7.0) };
   if (w === "thermo") return { spot:THERMO.spot.clone().add(new V3(off || 0, 0, 0)), face:THERMO.pos.clone() };
   var o = BY[w]; return { spot:new V3(o.side * 0.95, 0, o.seat.z + 0.3), face:new V3(o.seat.x + o.side * 0.5, 1, o.seat.z) };
 }
@@ -8983,6 +9012,7 @@ function thermoBuild(){
 function epDraw(t){
   if (!THERMO.g && typeof scene !== "undefined") thermoBuild();
   cakeDraw();
+  mugDraw();
   if (EP.id !== "printer" || !LIFE.printers.length) { if (EP.stack) EP.stack.visible = false; return; }
   var pr1 = LIFE.printers[1];
   if (!EP.stack) { EP.stack = add(G.box, M("#f4f3ee", { roughness:0.75 }), 0.21, 0.1, 0.28, 0, 0.7, -0.3, pr1.g, false); EP.stack.userData.dyn = true; EP.stack.visible = false; }
@@ -9025,6 +9055,19 @@ function cakeDraw(){
 }
 function epEat(n){ return ["do", function(){ EP.eaten = Math.min(8, (EP.eaten || 0) + (n || 1)); }]; }
 function epAte(n){ return function(){ EP.eaten = Math.min(8, (EP.eaten || 0) + (n || 1)); }; }
+/* the Dec 9 lost mug: Olivia's blue mug turns up in the dishwasher, it sits on the counter until she takes it */
+function mugDraw(){
+  if (!LIFE.counter) return;
+  if (!EP.mug) {
+    var g = new T.Group(); g.position.set(0.12, 0.79, -0.08); LIFE.counter.g.add(g);
+    var blue = M("#2f6fd0", { roughness:0.35 }), white = M("#f4f4f2", { roughness:0.35 });
+    var body = new T.Mesh(new T.CylinderGeometry(0.042, 0.038, 0.1, 22), blue); body.position.y = 0.05; g.add(body);
+    var h = new T.Mesh(new T.TorusGeometry(0.026, 0.008, 8, 16), white); h.position.set(0.05, 0.052, 0); g.add(h);
+    g.traverse(function(o){ o.userData.dyn = true; });
+    EP.mug = { g:g };
+  }
+  EP.mug.g.visible = EP.id === "mug" && EP.day === dayKey() && !!EP.reveal && !EP.taken;
+}
 var EP_SCRIPTS = {};
 EP_SCRIPTS.printer = [
   { h:8.67, who:["carla", "debbie"], s:[["say", "carla", "Big day today! Two hundred event brochures to print."], ["say", "debbie", "Ooh, good luck. The printer's been a little moody this week."], ["say", "carla", "Then I'll ask it nicely lol"]] },
@@ -9177,6 +9220,60 @@ EP_SCRIPTS.coffee = EP_SCRIPTS.coffee.concat([
   { h:15.45, who:["debbie", "erica"], s:[["say", "erica", "Debbie! I heard you fixed the coffee!"], ["say", "debbie", "One button at the back. That's it.", 3.0], ["say", "erica", "We all walked past it all day lol"], ["say", "debbie", "A hundred times lol"], ["say", "erica", "You deserve the first cup lol"]] },
   { h:16.1, who:["carla", "luis"], s:[["say", "carla", "I bought coffee for everyone at lunch, and then it got fixed lol", 3.4], ["say", "luis", "Two coffees today then."], ["say", "carla", "Double coffee day lol"], ["say", "luis", "Best kind of day lol"]] }
 ]).sort(function(a, b){ return a.h - b.h; });
+/* Dec 9 episode: Olivia's blue mug (the one from coffee day) goes missing, the whole office searches, it was in the dishwasher */
+EP_SCRIPTS.mug = [
+  { h:8.2, who:["olivia", "debbie"], s:[["say", "olivia", "Has anyone seen my blue mug? It was right here."], ["say", "debbie", "The nice one from yesterday?"], ["say", "olivia", "That one. Blue, white handle."], ["say", "debbie", "It'll turn up lol"]] },
+  { h:8.4, who:["olivia", "stephanie"], s:[["walk", "olivia", "coffee", 8, "Looking for her blue mug"], ["arrive", "olivia"], ["wait", 4], ["back", "olivia"], ["say", "stephanie", "Found it?"], ["say", "olivia", "Not by the coffee machine. Which works today, at least lol", 3.4], ["say", "stephanie", "Small wins lol"]] },
+  { h:8.6, who:["carla", "olivia"], s:[["say", "carla", "Olivia, I'll keep an eye out for your mug."], ["say", "olivia", "Thank you! Blue, white handle."], ["say", "carla", "On it lol"]] },
+  { h:8.8, who:["olivia", "luis"], s:[["walk", "olivia", "luis", 7, "Looking for her blue mug"], ["arrive", "olivia"], ["say", "olivia", "Luis, did my blue mug end up on your desk?"], ["say", "luis", "Only my own mugs here. Sorry!"], ["say", "olivia", "Worth a look lol"], ["back", "olivia"]] },
+  { h:9.0, who:["erica", "allyson"], s:[["say", "erica", "Why is Olivia checking everyone's desk?"], ["say", "allyson", "Her blue mug is missing."], ["say", "erica", "The famous blue mug lol"], ["say", "allyson", "It's had a big week lol"]] },
+  { h:9.2, who:["stephanie", "olivia"], s:[["walk", "stephanie", "printer", 6, "Checking the printers for Olivia's mug"], ["arrive", "stephanie"], ["wait", 3], ["back", "stephanie"], ["say", "olivia", "Anything by the printers?"], ["say", "stephanie", "Lots of paper. No mug lol"], ["say", "olivia", "Thanks for looking!"]] },
+  { h:9.4, who:["debbie", "olivia"], s:[["say", "debbie", "When did you last see it?"], ["say", "olivia", "Yesterday, with my first real coffee of the day.", 3.2], ["say", "debbie", "So it had a good last day lol"], ["say", "olivia", "Don't say last lol"]] },
+  { h:9.6, who:["olivia", "carla"], s:[["walk", "olivia", "coffee", 9, "Checking the kitchen cabinets"], ["arrive", "olivia"], ["wait", 5], ["back", "olivia"], ["say", "carla", "Any luck in the cabinets?"], ["say", "olivia", "So many mugs. None of them mine lol"], ["say", "carla", "Where do all those mugs come from? lol"]] },
+  { h:9.8, who:["luis", "carla"], s:[["say", "luis", "Should I put a lost mug banner on the homepage? lol"], ["say", "carla", "Big hero image, blue background lol"], ["say", "luis", "Optimized, of course lol"]] },
+  { h:10.0, who:["allyson", "olivia"], s:[["say", "allyson", "Olivia, I have a spare mug if you need one."], ["say", "olivia", "That's so sweet! It's not the same though.", 3.0], ["say", "allyson", "I get it. Mugs are personal lol"]] },
+  { h:10.2, who:["carla", "debbie"], s:[["walk", "carla", "coffee", 6, "Looking for Olivia's mug"], ["arrive", "carla"], ["wait", 4], ["back", "carla"], ["say", "debbie", "Carla, are you searching too?"], ["say", "carla", "The whole office is searching now lol"], ["say", "debbie", "Team effort lol"]] },
+  { h:10.4, who:["erica", "olivia"], s:[["say", "erica", "Did you check the meeting room? Things end up there.", 3.0], ["say", "olivia", "Good idea! I'll go look."], ["say", "erica", "Half my pens live there lol"]] },
+  { h:10.6, who:["olivia", "stephanie"], s:[["walk", "olivia", "meeting", 9, "Checking the meeting room for her mug"], ["arrive", "olivia"], ["wait", 5], ["back", "olivia"], ["say", "stephanie", "Meeting room?"], ["say", "olivia", "Three water glasses and a marker. No mug lol", 3.2], ["say", "stephanie", "Close though lol"]] },
+  { h:10.8, who:["debbie", "stephanie"], s:[["say", "debbie", "Do you think someone took it by mistake?"], ["say", "stephanie", "Maybe. Everyone loves a blue mug lol"], ["say", "debbie", "I'll check my desk, just in case."], ["say", "stephanie", "Me too lol"]] },
+  { h:11.0, who:["luis", "olivia"], s:[["say", "luis", "Olivia, I checked my desk again. Still only my mugs.", 3.2], ["say", "olivia", "Thank you for checking twice lol"], ["say", "luis", "Anytime lol"]] },
+  { h:11.2, who:["allyson", "erica"], s:[["walk", "allyson", "coffee", 6, "Getting a coffee and checking for the mug"], ["arrive", "allyson"], ["wait", 4], ["back", "allyson"], ["say", "erica", "Any sign of the mug?"], ["say", "allyson", "No, but I looked behind the coffee machine.", 3.0], ["say", "erica", "Very thorough lol"]] },
+  { h:11.4, who:["carla", "olivia"], s:[["say", "carla", "What if it went home with someone?"], ["say", "olivia", "Then it's having a nice day off lol"], ["say", "carla", "Lucky mug lol"]] },
+  { h:11.6, who:["olivia", "debbie"], s:[["say", "olivia", "I'm using a paper cup today. It feels so wrong lol"], ["say", "debbie", "Very temporary lol"], ["say", "olivia", "I hope so lol"]] },
+  { h:11.8, who:["stephanie", "luis"], s:[["walk", "stephanie", "coffee", 6, "Checking the drying rack"], ["arrive", "stephanie"], ["wait", 4], ["back", "stephanie"], ["say", "luis", "Find anything, Stephanie?"], ["say", "stephanie", "The drying rack is empty. Just spoons lol"], ["say", "luis", "Spoons are everywhere lol"]] },
+  { h:12.0, who:["erica", "allyson"], s:[["say", "erica", "Lunch break mug search, anyone?"], ["say", "allyson", "I'll check the lunch tables!"], ["say", "erica", "Perfect lol"]] },
+  { h:12.25, who:["debbie", "carla"], s:[["say", "debbie", "Is there a lost and found in this office?"], ["say", "carla", "There is now. It's my desk lol"], ["say", "debbie", "Anything in it?"], ["say", "carla", "One glove and a phone charger lol"]] },
+  { h:12.5, who:["olivia", "stephanie"], s:[["say", "olivia", "Nobody found it at lunch either."], ["say", "stephanie", "It'll show up when you stop looking. They always do.", 3.2], ["say", "olivia", "Then I'm officially not looking lol"]] },
+  { h:12.75, who:["luis", "erica"], s:[["say", "luis", "I heard the mug search is official now."], ["say", "erica", "I even heard about it in my meeting lol"], ["say", "luis", "Big story lol"]] },
+  { h:13.0, who:["olivia", "carla"], s:[["walk", "olivia", "coffee", 6, "Getting some water (not looking for her mug)"], ["arrive", "olivia"], ["wait", 4], ["back", "olivia"], ["say", "carla", "Olivia! I thought you stopped looking lol"], ["say", "olivia", "I was just getting water. Mostly lol"], ["say", "carla", "Mostly lol"]] },
+  { h:13.25, who:["allyson", "debbie"], s:[["say", "allyson", "Debbie, didn't you find the coffee button yesterday?"], ["say", "debbie", "I did!"], ["say", "allyson", "Maybe you can find the mug too lol"], ["say", "debbie", "I'll do my best lol"]] },
+  { h:13.5, who:["stephanie", "carla"], s:[["say", "stephanie", "Did anyone check the windowsill?"], ["say", "carla", "Olivia did. Twice lol"], ["say", "stephanie", "Okay. Just making sure lol"]] },
+  { h:13.75, who:["luis", "olivia"], s:[["walk", "luis", "printer", 6, "Picking up a printout"], ["arrive", "luis"], ["wait", 3], ["back", "luis"], ["say", "olivia", "No mug by the printers?"], ["say", "luis", "Only my printout. Sorry!"], ["say", "olivia", "Thanks for looking!"]] },
+  { h:14.0, who:["erica", "olivia"], s:[["say", "erica", "Olivia, I can order you a new one if it doesn't show up.", 3.2], ["say", "olivia", "That's so nice! Let's give it one more day.", 3.0], ["say", "erica", "Deal lol"]] },
+  { h:14.25, who:["debbie", "stephanie"], s:[["say", "debbie", "If I were a mug, where would I hide? lol"], ["say", "stephanie", "Somewhere warm and cozy lol"], ["say", "debbie", "Hmm. Good point."]] },
+  { h:14.5, who:["carla", "allyson"], s:[["walk", "carla", "coffee", 6, "Looking under the counter"], ["arrive", "carla"], ["wait", 4], ["back", "carla"], ["say", "allyson", "Anything under the counter?"], ["say", "carla", "Paper towels and coffee cartridges lol"], ["say", "allyson", "The famous cartridges lol"]] },
+  { h:14.75, who:["olivia", "luis"], s:[["say", "olivia", "I've checked every desk, every cabinet and the meeting room.", 3.4], ["say", "luis", "Did you check the dishwasher?"], ["say", "olivia", "Who checks the dishwasher? lol"], ["say", "luis", "Fair lol"]] },
+  { h:15.0, who:["debbie", "olivia", "stephanie"], miss:function(){ EP.reveal = true; },
+    s:[["walk", "debbie", "coffee", 9, "Emptying the dishwasher"], ["arrive", "debbie"], ["wait", 5], ["do", function(){ EP.reveal = true; }], ["say", "debbie", "Olivia! Is this your mug? It was in the dishwasher!", 3.4], ["back", "debbie"],
+       ["say", "olivia", "In the dishwasher?!"], ["say", "debbie", "Clean and shiny lol"], ["say", "olivia", "I put it there yesterday so it'd be clean for today lol", 3.4], ["say", "stephanie", "And nobody opened it since lol"]] },
+  { h:15.15, who:["olivia", "carla"], miss:function(){ EP.taken = 1; },
+    s:[["walk", "olivia", "coffee", 8, "Getting her blue mug back"], ["arrive", "olivia"], ["wait", 3], ["do", function(){ EP.taken = 1; }], ["back", "olivia"], ["say", "carla", "Reunited! lol"], ["say", "olivia", "Best moment of my day lol"]] },
+  { h:15.35, who:["luis", "erica"], s:[["say", "luis", "The mug was in the dishwasher the whole time."], ["say", "erica", "The one place nobody looked lol"], ["say", "luis", "Classic lol"]] },
+  { h:15.55, who:["allyson", "debbie"], s:[["say", "allyson", "Debbie, two days, two mysteries solved."], ["say", "debbie", "The button and the mug lol"], ["say", "allyson", "What's next? lol"]] },
+  { h:15.75, who:["olivia", "stephanie"], s:[["say", "olivia", "First coffee in my own mug. It tastes better."], ["say", "stephanie", "It really does lol"]] },
+  { h:16.0, who:["carla", "olivia"], s:[["say", "carla", "Maybe write your name on it?"], ["say", "olivia", "In big letters this time lol"]] },
+  { h:16.2, who:["erica", "allyson"], s:[["say", "erica", "Who runs the dishwasher here, anyway?"], ["say", "allyson", "Apparently nobody lol"], ["say", "erica", "New mystery for tomorrow lol"]] },
+  { h:16.4, who:["olivia", "debbie"], s:[["say", "olivia", "Thanks everyone for looking today!"], ["say", "debbie", "Anytime. Keep that mug close lol"]] },
+  { h:8.5, who:["luis", "debbie"], s:[["say", "luis", "Morning! Coffee machine still working?"], ["say", "debbie", "Working! One button lol"], ["say", "luis", "Best news lol"], ["say", "debbie", "But now Olivia lost her mug lol"]] },
+  { h:9.1, who:["carla", "stephanie"], s:[["say", "carla", "Yesterday the coffee, today the mug."], ["say", "stephanie", "This kitchen is cursed lol"], ["say", "carla", "Tomorrow the spoons lol"]] },
+  { h:10.5, who:["allyson", "luis"], s:[["say", "allyson", "Luis, have you seen a blue mug around?"], ["say", "luis", "Everyone's asking me lol"], ["say", "allyson", "You're closest to the kitchen lol"]] },
+  { h:11.1, who:["debbie", "erica"], s:[["say", "debbie", "Erica, did you see Olivia's mug in the meeting room?", 3.0], ["say", "erica", "Only pens. My pens lol"], ["say", "debbie", "So that's where they go lol"]] },
+  { h:12.6, who:["carla", "luis"], s:[["say", "carla", "Luis, could the mug be in a box somewhere?"], ["say", "luis", "Maybe in the sample box lol"], ["say", "carla", "With the fireplace samples lol"]] },
+  { h:13.15, who:["erica", "stephanie"], s:[["say", "erica", "Stephanie, any news on Olivia's mug?"], ["say", "stephanie", "Not yet. The whole office is on it.", 3.0], ["say", "erica", "Best search team in Cambridge lol"]] },
+  { h:13.9, who:["debbie", "olivia"], s:[["say", "debbie", "Olivia, describe it one more time."], ["say", "olivia", "Blue, white handle, a tiny chip on the side.", 3.0], ["say", "debbie", "A chip? Now it has character lol"]] },
+  { h:14.35, who:["stephanie", "allyson"], s:[["say", "stephanie", "I keep seeing blue mugs everywhere now."], ["say", "allyson", "None of them are hers though lol"], ["say", "stephanie", "None lol"]] },
+  { h:15.45, who:["olivia", "erica"], s:[["say", "erica", "Olivia! I heard you got your mug back!"], ["say", "olivia", "It was in the dishwasher. I put it there lol", 3.0], ["say", "erica", "Mystery solved lol"]] }
+].sort(function(a, b){ return a.h - b.h; });
 var NEWS = [
   { id:"pizza", until:new Date(2026, 10, 24, 18).getTime(),
     drift:["I heard it's pizza AND wings on the 24th!", "Apparently it's pizza, wings and dessert on the 24th.", "Someone said it's a full party on the 24th, pizza, wings, dessert, everything!"], lines:["Did you hear? Pizza on the 24th, from the Halloween win!", "Wait really?? Yay!", "Same week as the Christmas lunch too."] },
