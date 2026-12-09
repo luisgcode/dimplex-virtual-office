@@ -3542,7 +3542,7 @@ function simSeason(t){
   var CAKEDAY = EP.id === "cake" && EP.day === dayKey() && DAY.h >= 8.4 && DAY.h < 16.6;
   var COFDAY = EP.id === "coffee" && EP.day === dayKey() && DAY.h >= 8.2 && DAY.h < 16.6;
   var MUGD = EP.id === "mug" && EP.day === dayKey() && DAY.h >= 8.2 && DAY.h < 16.6;
-  SEASONW.next = t + (CAKEDAY ? rand(6, 10) : MUGD ? rand(10, 18) : rand(35, 75));
+  SEASONW.next = t + (CAKEDAY ? rand(6, 10) : MUGD ? rand(7, 12) : rand(35, 75));
   var who = PEOPLE.filter(function(q){ return q.state === "sit" && !q.guest && !(MUGD && q.remote) && visAt(q, t) && !q.chatWith && !sayAt(q, t) && !q.answering; });
   if (!who.length || teamCallNow() || chats.some(function(c){ return c.bubbles; })) return;
   var a0 = choose(who), near = who.filter(function(q){ return q !== a0 && Math.abs(q.z - a0.z) < 2.2; });
@@ -3592,7 +3592,7 @@ function simSeason(t){
          ["The mug search is going strong.", "Whole office on it lol"], ["I'd recognise that mug anywhere.", "Then find it lol"], ["Maybe it's in a desk drawer.", "Everyone checked lol"], ["Lost mug, day one.", "Hopefully the only day lol"]];
     var OLV = a0.id === "olivia" || (b0 && b0.id === "olivia"); if (OLV) MG = MG.filter(function(x){ return !/Olivia/.test(x[0] + x[1]); });
     var MG2 = MG.filter(function(x){ return CHAT_RECENT.indexOf("mg:" + x[0]) < 0; }); if (!MG2.length) { CHAT_RECENT = CHAT_RECENT.filter(function(k){ return k.indexOf("mg:") !== 0; }); MG2 = MG; }
-    var pk3 = choose(MG2); CHAT_RECENT.push("mg:" + pk3[0]); text = pk3[0]; reply = pk3[1]; if (!b0 && near.length) b0 = choose(near); SEASONW.mg = t + rand(15, 30);
+    var pk3 = choose(MG2); CHAT_RECENT.push("mg:" + pk3[0]); text = pk3[0]; reply = pk3[1]; if (!b0 && near.length) b0 = choose(near); SEASONW.mg = t + rand(5, 10);
   }
   sayLater(a0, text, t, 2.4);
   if (b0) sayLater(b0, reply, t + 3.6, 2.4);
@@ -6488,13 +6488,13 @@ function chatter(a, b, t, casualOnly){
   /* Dec 9 episode: desk chats about Olivia's lost blue mug */
   if (EP.id === "mug" && EP.day === dayKey() && !a.remote && !b.remote && !a.guest && !b.guest && DAY.h >= 8.2 && DAY.h < 16.6) {
     if (!EP.reveal) {
-      if (a.id !== "olivia" && b.id !== "olivia") add(3.5, "mg1", [["Any news on Olivia's mug?", "Did someone find the blue mug?", "Is the mug still missing?"], ["Still missing.", "Not yet.", "Nobody has seen it lol"], ["It'll turn up lol", "Poor mug lol", "Somebody has to know!"]]);
-      add(3, "mg2", [["I checked my desk for the mug.", "I looked in the cabinets for Olivia.", "I even checked behind the coffee machine."], ["Anything?", "And?", "Any luck?"], ["Nothing lol", "Only my own mugs lol", "Just spoons lol"]]);
-      if (b.id === "olivia") add(2.5, "mg5", [["Olivia, did you find your mug yet?", "Want me to help look for the mug?", "Did you check the cabinets for your mug?"], ["Not yet!", "Yes please lol", "Twice lol"], ["We'll find it lol", "On it lol", "It's somewhere lol"]]);
-      if (a.id !== "olivia" && b.id !== "olivia") add(2.5, "mg6", [["Is Olivia still using a paper cup?", "I saw Olivia's paper cup lol", "Poor Olivia, no mug today."], ["Since this morning lol", "It's not the same lol", "Until we find it lol"], ["Let's find that mug lol", "We'll fix it lol", "Soon lol"]]);
-      add(3, "mg3", [["Where do mugs even go?", "Do you think someone took it by mistake?", "Could it be in the meeting room?"], ["Same place as socks lol", "Maybe. It's a nice mug lol", "Olivia checked already lol"], ["True lol", "Classic lol", "Mystery lol"]]);
+      if (a.id !== "olivia" && b.id !== "olivia") add(12, "mg1", [["Any news on Olivia's mug?", "Did someone find the blue mug?", "Is the mug still missing?"], ["Still missing.", "Not yet.", "Nobody has seen it lol"], ["It'll turn up lol", "Poor mug lol", "Somebody has to know!"]]);
+      add(10, "mg2", [["I checked my desk for the mug.", "I looked in the cabinets for Olivia.", "I even checked behind the coffee machine."], ["Anything?", "And?", "Any luck?"], ["Nothing lol", "Only my own mugs lol", "Just spoons lol"]]);
+      if (b.id === "olivia") add(10, "mg5", [["Olivia, did you find your mug yet?", "Want me to help look for the mug?", "Did you check the cabinets for your mug?"], ["Not yet!", "Yes please lol", "Twice lol"], ["We'll find it lol", "On it lol", "It's somewhere lol"]]);
+      if (a.id !== "olivia" && b.id !== "olivia") add(9, "mg6", [["Is Olivia still using a paper cup?", "I saw Olivia's paper cup lol", "Poor Olivia, no mug today."], ["Since this morning lol", "It's not the same lol", "Until we find it lol"], ["Let's find that mug lol", "We'll fix it lol", "Soon lol"]]);
+      add(10, "mg3", [["Where do mugs even go?", "Do you think someone took it by mistake?", "Could it be in the meeting room?"], ["Same place as socks lol", "Maybe. It's a nice mug lol", "Olivia checked already lol"], ["True lol", "Classic lol", "Mystery lol"]]);
     } else {
-      add(3.5, "mg4", [["The mug was in the dishwasher!", "Did you hear where the mug was?", "Olivia found her mug!"], ["The one place nobody looked lol", "In the dishwasher lol", "Finally lol"], ["Classic lol", "Of course lol", "Happy ending lol"]]);
+      add(12, "mg4", [["The mug was in the dishwasher!", "Did you hear where the mug was?", "Olivia found her mug!"], ["The one place nobody looked lol", "In the dishwasher lol", "Finally lol"], ["Classic lol", "Of course lol", "Happy ending lol"]]);
     }
   }
   /* 2. the time of day */
@@ -7386,7 +7386,7 @@ function carrySlots(dk){
   if (CARRY.day === dk) return;
   CARRY.day = dk; CARRY.slots = []; CARRY.k = 0;
   /* twice a day, late morning and mid afternoon (it was 10 a day, Luis found it too much, 24 Nov) */
-  for (var k = 0; k < 2 && CARRY_LIVE; k++) { var r = wrng("carry", dk * 16 + k); CARRY.slots.push(((k ? 14.25 : 9.25) + r() * 0.6) * 3600); }
+  for (var k = 0; k < 3 && CARRY_LIVE; k++) { var r = wrng("carry", dk * 16 + k); CARRY.slots.push(([9.25, 11.9, 14.25][k] + r() * 0.6) * 3600); }
   /* ?carry=1: one right away, to look at it (this screen only) */
   if (/[?&]carry=1/.test(location.search || "")) { var tz = torontoAt(WORLD_NOW()); CARRY.slots.unshift(tz.h * 3600 + tz.mi * 60 + tz.s + 25); }
 }
@@ -7575,7 +7575,7 @@ function carryArms(p, t){
    each, in a different order every day: a chat in a circle, product trivia, a group stretch and a coffee toast.
    Everyone at the office gets up, they stand in a ring in the aisle, do it for a minute or so, and go back. */
 var GAME = { day:-1, slots:[], k:0, cur:null };
-var GAME_KINDS = ["chat", "trivia", "stretch", "toast"], GAME_C = new V3(0, 0, 3.5);
+var GAME_KINDS = ["chat", "trivia", "stretch", "toast", "chat", "trivia"], GAME_C = new V3(0, 0, 3.5);
 var GAME_LABEL = { chat:"Chatting with the team in the hallway", trivia:"Product trivia in the hallway", stretch:"Group stretch in the hallway", toast:"Coffee toast with the team" };
 window.__game = function(){ var G2 = GAME.cur; return { slots:GAME.slots.map(function(x){ return fmtH(x.at / 3600) + " " + x.kind; }), k:GAME.k, ph:G2 && G2.ph, kind:G2 && G2.kind, team:G2 ? G2.team.map(function(q){ return q.id + ":" + q.state; }) : [] }; };
 function gameSlots(dk){
@@ -7583,7 +7583,7 @@ function gameSlots(dk){
   GAME.day = dk; GAME.slots = []; GAME.k = 0;
   var r = wrng("game", dk), order = GAME_KINDS.slice();
   for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), x = order[i]; order[i] = order[j]; order[j] = x; }
-  [10.2, 11.25, 13.35, 14.4].forEach(function(h, i){ GAME.slots.push({ at:(h + r() * 0.25) * 3600, kind:order[i] }); });
+  [9.4, 10.2, 11.25, 13.35, 14.4, 15.6].forEach(function(h, i){ GAME.slots.push({ at:(h + r() * 0.25) * 3600, kind:order[i] }); });
   /* ?game=1 (or ?game=trivia...): one right away, to look at it (this screen only) */
   var qg = /[?&]game=(\w+)/.exec(location.search || "");
   if (qg) { var tz = torontoAt(WORLD_NOW()); GAME.slots.unshift({ at:tz.h * 3600 + tz.mi * 60 + tz.s + 20, kind:GAME_KINDS.indexOf(qg[1]) >= 0 ? qg[1] : "chat" }); }
@@ -7964,7 +7964,7 @@ function planeSlots(dk){
   if (PLANE.day === dk) return;
   PLANE.day = dk; PLANE.slots = []; PLANE.k = 0;
   var r = wrng("plane", dk);
-  if (PLANE_LIVE) [9.0, 14.1].forEach(function(h){ PLANE.slots.push((h + r() * 0.8) * 3600); });
+  if (PLANE_LIVE) [9.0, 11.6, 14.1].forEach(function(h){ PLANE.slots.push((h + r() * 0.8) * 3600); });
   if (PLANE_TEST) { var tz = torontoAt(WORLD_NOW()); PLANE.slots.unshift(tz.h * 3600 + tz.mi * 60 + tz.s + 15); }
 }
 /* the spot on a desk where the plane lands: in front of the person, on the desk top */
@@ -8064,7 +8064,7 @@ function flySlot(dk){
   var r = wrng("fly", dk);
   /* 8 Dec (Luis: the early morning was empty) selfie, plane, fly and box carry now start between 8:30 and 9:45 */
   /* morning 8:45 to 9:45, noon 12:00 to 13:15, afternoon 14:30 to 15:30 */
-  if (FLY_LIVE) [[8.75, 1.0], [12, 1.25], [14.5, 1]].forEach(function(w){ FLY.slots.push((w[0] + r() * w[1]) * 3600); });
+  if (FLY_LIVE) [[8.75, 1.0], [10.5, 0.9], [12, 1.25], [13.6, 0.7], [14.5, 1], [16, 0.4]].forEach(function(w){ FLY.slots.push((w[0] + r() * w[1]) * 3600); });
   if (FLY_TEST) { var tz = torontoAt(WORLD_NOW()); FLY.slots.unshift(tz.h * 3600 + tz.mi * 60 + tz.s + 15); }
 }
 function flyTick(t, dk){
@@ -8183,7 +8183,7 @@ function hoopSlots(dk){
   HOOP.day = dk; HOOP.slots = []; HOOP.k = 0;
   var r = wrng("hoop", dk);
   /* late morning 10:45 to 11:45, mid afternoon 15:45 to 16:30 */
-  if (HOOP_LIVE) [[10.75, 1], [15.75, 0.75]].forEach(function(w){ HOOP.slots.push((w[0] + r() * w[1]) * 3600); });
+  if (HOOP_LIVE) [[9.6, 0.8], [10.75, 1], [13.2, 0.8], [14.3, 0.6], [15.75, 0.75]].forEach(function(w){ HOOP.slots.push((w[0] + r() * w[1]) * 3600); });
   if (HOOP_TEST) { var tz = torontoAt(WORLD_NOW()); HOOP.slots.unshift(tz.h * 3600 + tz.mi * 60 + tz.s + 15); }
 }
 function hoopTick(t, dk){
@@ -8283,7 +8283,7 @@ function tossSlots(dk){
   TOSS.day = dk; TOSS.slots = []; TOSS.k = 0;
   var r = wrng("toss", dk);
   /* twice every workday, at a different time each day: once between 9 am and 1 pm, once between 3 and 4 pm */
-  if (TOSS_LIVE) [[9, 3.9], [15, 0.92]].forEach(function(w){ TOSS.slots.push((w[0] + r() * w[1]) * 3600); });
+  if (TOSS_LIVE) [[9, 1.6], [11, 1.6], [13.4, 0.9], [14.4, 0.5], [15, 0.92], [16.05, 0.4]].forEach(function(w){ TOSS.slots.push((w[0] + r() * w[1]) * 3600); });
   if (TOSS_TEST) { var tz = torontoAt(WORLD_NOW()); TOSS.slots.unshift(tz.h * 3600 + tz.mi * 60 + tz.s + 15); }
 }
 function tossEnd(C, t){
