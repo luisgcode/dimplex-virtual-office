@@ -5245,14 +5245,28 @@ var REQUESTS = {
     { say:"The Optimyst Linear sell sheets are ready for the 3 PDPs", task:"uploading the Optimyst Linear sell sheets" },
     { say:"Storm has a new service manual, gracias!", task:"swapping in the new Storm service manual" },
     { say:"The manual is not showing on the RGB Cassette PDP", task:"fixing the manual on the RGB Cassette page" },
-    { say:"Can you add the TM after Vital on the Sense and Spark pages?", task:"adding the TM after Vital on the Sense and Spark pages" }
+    { say:"Can you add the TM after Vital on the Sense and Spark pages?", task:"adding the TM after Vital on the Sense and Spark pages" },
+    /* 10 Dec: from the tasks Steph created for Luis in Asana (Nov and Dec) */
+    { say:"Hola! New Vital Essence sell sheets, can they go on the PDPs?", task:"adding the new Vital Essence sell sheets" },
+    { say:"The Comfort$aver page needs an update, I put it all in Asana", task:"updating the Comfort$aver page" },
+    { say:"New 3 part specs for Nova, US, CA and FR please!", task:"loading the new Nova 3 part specs" },
+    { say:"Can you put the Key Differences deck on the site?", task:"adding the Key Differences deck" },
+    { say:"The weathered concrete Revillusion sizes need updating, 24, 30 and 36", task:"updating the weathered concrete Revillusion sizes" },
+    { say:"Can we add the RLG sell sheet to the PDP?", task:"adding the RLG sell sheet to the PDP" }
   ],
   debbie:[
     { say:"Can you add the Equinox sell sheet and owners manual to these products?", task:"adding the Equinox sell sheet and owners manual" },
     { say:"Apéro sell sheets EN and FR, I'll send the list", task:"loading the Apéro sell sheets in EN and FR" },
     { say:"Owners manual for the SoftHeat baseboards please, gracias!", task:"adding the SoftHeat owners manuals" },
     { say:"Update the sell sheets for the Bluetooth thermostats", task:"updating the Bluetooth thermostat sell sheets" },
-    { say:"Hola! The Dolce owners manual link goes to the wrong document", task:"fixing the Dolce owners manual link" }
+    { say:"Hola! The Dolce owners manual link goes to the wrong document", task:"fixing the Dolce owners manual link" },
+    /* 10 Dec: from the tasks Debbie created for Luis in Asana (Nov) */
+    { say:"The Element sell sheets are ready, can you add them?", task:"adding the Element sell sheets" },
+    { say:"Allegro 14 has some updates, I sent you the list", task:"updating the Allegro 14 pages" },
+    { say:"How are the Cadet F-Series pages coming along?", task:"finishing the Cadet F-Series pages" },
+    { say:"Com-Pak needs a few updates on the site", task:"updating the Com-Pak pages" },
+    { say:"The LCM information on the site is not right, can you check it?", task:"fixing the LCM information" },
+    { say:"I have some garage heater questions for you when you have a minute", task:"answering Debbie's garage heater questions" }
   ],
   erica:[
     { say:"Can we review priorities after my meeting?", task:"getting the priority list ready for Erica" },
@@ -5767,6 +5781,30 @@ function chatter(a, b, t, casualOnly){
   if (!a.guest && !b.guest && a.id !== "luis" && a.id !== "allyson") wnewsDue(t).forEach(function(d){
     if ((d.teller === a.id || t >= d.open + 120) && (chatter.room || 0) >= d.lines.length) C.push({ w:1000, key:"wn" + d.wk, lines:d.lines, wn:d.wk });
   });
+  /* 10 Dec (Luis): Steph and Debbie talk with Luis about the work they sent him in Asana: thanks, follow ups, the
+     products they share. Each one once a day */
+  if ((a.id === "stephanie" || a.id === "debbie") && b.id === "luis" && !a.remote) (function(L){
+    var k = Math.floor(R() * L.length); add(1.5, "asn" + a.id + k, L[k]);
+  })(a.id === "stephanie" ? [
+    ["Gracias for the Key Differences deck! Sales loved it.", "Nice! It's on the site now too.", "You're the best."],
+    ["Did you see the Flame Connect versus Glen Dimplex app page?", "Yes, it's live. Does it read okay?", "Perfect, that's exactly what I needed."],
+    ["The Nova 3 part specs are live? So fast!", "All three locales, US, CA and FR.", "Gracias! I'll tell the reps."],
+    ["I have one more for you, the Vital Essence sell sheets.", "Send them over, I'll add them today.", "Already in Asana lol"],
+    ["How did the Comfort$aver page update go?", "Working on it, I'll ping you when it's ready.", "No rush. Well... a little rush lol"],
+    ["The Mapleton page looks so good now.", "The new images made a big difference.", "Olivia did magic with those."],
+    ["Can we look at the For Professionals page this week?", "Yes, I'll put it on my list.", "Gracias! Builders keep asking for it."],
+    ["The review page in English and French, is it live?", "Both locales, yes.", "Perfecto. One less thing!"],
+    ["Every time I open Asana there's a new sell sheet lol", "And every time I add it lol", "Teamwork!"]
+  ] : [
+    ["Thanks for the Element sell sheets, they look great on the site.", "Anytime! Check the French one too.", "Already did. Perfect."],
+    ["The Allegro 14 updates are live?", "Yes, all done.", "Amazing, thank you!"],
+    ["How is the Cadet F-Series going?", "Almost there, the images are loading now.", "So close! Can't wait to see them."],
+    ["Did you see my garage heater questions?", "Yes, I'll answer them in Asana today.", "Thank you!"],
+    ["The Com-Pak pages look so much better now.", "The new images helped a lot.", "Customers are going to love it."],
+    ["Did you find what was wrong with the LCM info?", "Still checking, it comes from the product data.", "Okay, let me know if you need anything from me."],
+    ["The thermostat compatibility page saved me so many emails.", "That's the goal!", "Seriously, thank you."],
+    ["I keep a list of things for you lol", "I know, I see Asana lol", "At least they're small ones!"]
+  ]);
   /* now and then someone feels watched, the way a person would (they are: by whoever has the office open). Never
      anything that sounds like they know it is a screen (clicks, zoom, the camera turning). Only twice a day, once in the
      morning and once after 1 pm, and never the same one twice in a day, so they stay a surprise */
