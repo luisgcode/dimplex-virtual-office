@@ -409,3 +409,18 @@ body > header{display:none !important}
 
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 .chal .gameover{background:linear-gradient(135deg,#2a1d55,#6b2a86 60%,#a8324f);border:none;text-align:center;align-items:center;color:#fff;box-shadow:0 6px 18px rgba(60,20,110,.35)}.chal .gameover .ms-label{color:#ffd257}.chal .gameover .ms-meta{color:#f1e9ff}.chal .gameover .go-conf{font-size:26px;letter-spacing:6px}.chal .final-tb{margin-top:14px;width:100%}.chal .final-tb td,.chal .final-tb th{padding-left:10px;padding-right:10px}.chal .final-tb tr.champ td{padding-top:10px;padding-bottom:10px;background:linear-gradient(90deg,rgba(255,210,87,.22),rgba(255,210,87,.05))}.chal .final-tb tr.champ td .pn{font-size:22px;font-weight:800;color:#ffd257}.chal .final-tb tr.champ td.n{font-size:20px;font-weight:800;color:#ffd257}.chal .final-tb tr.champ td.rk{font-size:22px}.chal .final-tb td.rk{font-size:16px}
+
+/* wardrobe in the person card (local prototype) */
+.ward{margin:12px 0 4px;display:grid;gap:8px}
+.wrow{display:grid;grid-template-columns:58px 1fr;align-items:center;gap:8px;font-size:12px;font-weight:600}
+.wsw{display:flex;flex-wrap:wrap;gap:4px}
+.wsw button{width:20px;height:20px;border-radius:50%;border:1px solid rgba(0,0,0,.25);padding:0;cursor:pointer}
+.wsw button.on{outline:2px solid #1a73e8;outline-offset:1px}
+.wreset{justify-self:start;font:inherit;font-size:12px;background:none;border:1px solid rgba(0,0,0,.2);border-radius:999px;padding:4px 10px;cursor:pointer}
+.wnote{margin:0;font-size:11px;color:var(--muted)}
+.emo{margin:12px 0 4px;display:grid;gap:6px}
+.emo-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.emo-row button{font:inherit;font-size:12px;font-weight:600;color:inherit;display:grid;justify-items:center;gap:3px;padding:8px 4px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:10px;cursor:pointer}
+.emo-row button span{font-size:20px;line-height:1}
+.emo-row button:hover{border-color:#e31837;background:rgba(255,255,255,.12)}
+.emo-row button:focus-visible{outline:2px solid #1a73e8;outline-offset:1px}

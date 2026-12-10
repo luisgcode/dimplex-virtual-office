@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/office.css?v=20261210">
+<link rel="stylesheet" href="css/office.css?v=20261210e2">
 
 </head>
 <body>
@@ -74,6 +74,8 @@
     <dl class="traits">
       <div><dt>Personality</dt><dd id="cPers"></dd></div>
     </dl>
+    <div class="emo" id="emo" hidden></div>
+    <div class="ward" id="ward" hidden></div>
     <div class="ask">
       <p class="ask-h" id="askH">Ask</p>
       <div class="log" id="log" hidden></div>
@@ -102,6 +104,6 @@
 setTimeout(function(){ var l = document.getElementById("loading"); if (!window.__voReady && l && !l.hidden) l.lastChild.textContent = "Still loading the team, almost there…"; }, 12000);
 setTimeout(function(){ if (!window.__voReady) { var f = document.getElementById("fallback"), l = document.getElementById("loading"); if (!window.__voStarted) { l.hidden = true; f.textContent = "The 3D office could not start in this browser. Try a recent version of Chrome, Edge, Safari or Firefox."; f.hidden = false; } } }, 20000);
 </script>
-<script type="module" src="js/office.js?v=20261210f"></script>
+<script type="module" src="js/office.js?v=20261210e3"></script>
 </body>
 </html>

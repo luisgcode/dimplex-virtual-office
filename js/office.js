@@ -2473,7 +2473,8 @@ function buildSeason(){
       g.fillStyle = "#9fd0ff"; g.beginPath(); g.arc(0, 0, 10, 0, Math.PI * 2); g.fill();
     }), color:0xffffff, transparent:true, side:T.DoubleSide, depthWrite:false });
     var caneR = M("#c8202f", { roughness:0.35 }), caneW = M("#f6f2ea", { roughness:0.35 }), thread = M("#bdb6a8", { roughness:1 });
-    [0.15, 0.55, 0.95, 2.05, 2.45, 2.85, 3.25].forEach(function(z, k){
+    /* 10 Dec (Luis): fewer, it looked crowded over the desks */
+    [0.55, 2.05, 3.25].forEach(function(z, k){
       var drop = 0.16 + 0.1 * (k % 3);
       add(G.box, thread, 0.004, drop, 0.004, -2.765, 2.98 - drop / 2, z, scene, false);
       if (k % 2 === 0) {
@@ -2488,7 +2489,7 @@ function buildSeason(){
     stringLights([new V3(2.9, 0.9, 5.9), new V3(2.9, 0.9, 3.4), new V3(2.9, 0.9, 0.9), new V3(2.9, 0.9, -1.6), new V3(2.9, 0.9, -3.9)], 0.05, 0.32, "#1f6a3c");
     /* big red bows on the garland, gold pine cones in between */
     var bowM = M("#c8202f", { roughness:0.45 }), coneM = M("#b8862f", { roughness:0.5, metalness:0.4 });
-    [5.3, 2.8, 0.3, -2.2].forEach(function(z){
+    [4.05, -0.95].forEach(function(z){
       var bg = new T.Group(); bg.position.set(2.86, 0.9, z); bg.rotation.y = -Math.PI / 2; bg.scale.setScalar(1.4); scene.add(bg);
       add(G.lowSph, bowM, 0.06, 0.04, 0.025, -0.055, 0.01, 0, bg, false).rotation.z = 0.3;
       add(G.lowSph, bowM, 0.06, 0.04, 0.025, 0.055, 0.01, 0, bg, false).rotation.z = -0.3;
@@ -2496,7 +2497,6 @@ function buildSeason(){
       add(G.box, bowM, 0.025, 0.1, 0.01, -0.025, -0.07, 0, bg, false).rotation.z = -0.25;
       add(G.box, bowM, 0.025, 0.1, 0.01, 0.025, -0.07, 0, bg, false).rotation.z = 0.25;
     });
-    [4.05, 1.55, -0.95, -3.2].forEach(function(z){ add(G.lowSph, coneM, 0.035, 0.05, 0.035, 2.87, 0.85, z, scene, false); });
     /* presents under the tree, and a few on desks */
     var gift = [["#c8202f", "#ffd36b"], ["#1f7a45", "#f2efe8"], ["#f2efe8", "#c8202f"], ["#3b6fd8", "#ffd36b"]];
     function present(parent, x, y, z, s, k, ry){
@@ -2513,9 +2513,6 @@ function buildSeason(){
     present(scene, TX + 0.34, 0, TZ + 0.27 * TF, 0.16, 1, -0.4);
     present(scene, TX - 0.1, 0, TZ + 0.42 * TF, 0.13, 2, 0.8);
     present(scene, TX + 0.25, 0, TZ - 0.06 * TF, 0.12, 3, 0.1);
-    present(dg0, 0.3, 0.762, -0.7, 0.08, 1, 0.5);
-    present(BY.allyson.deskGroup, -0.74, 0.762, -0.9, 0.07, 0, 0.3);
-    present(BY.stephanie.deskGroup, -0.74, 0.762, -0.9, 0.06, 3, -0.2);
     /* a second, taller tree by the entrance */
     var tg2 = new T.Group(); tg2.position.set(1.25, 0, 5.75); tg2.scale.setScalar(1.25); scene.add(tg2);
     add(G.cyl, M("#7a2a22", { roughness:0.6 }), 0.13, 0.16, 0.13, 0, 0.08, 0, tg2);
@@ -2565,7 +2562,7 @@ function buildSeason(){
       add(G.lowSph, M("#2f6b3a", { roughness:0.7 }), 0.06, 0.02, 0.06, 0, 0.075, 0, pg, false);
       add(G.lowSph, M("#f2c14e", { roughness:0.4 }), 0.012, 0.012, 0.012, 0, 0.098, 0, pg, false);
     }
-    poinsettia(BY.luis.deskGroup, -0.62, -0.98); poinsettia(BY.carla.deskGroup, -0.62, -0.98); poinsettia(BY.erica.deskGroup, -0.4, -1.0);
+    poinsettia(BY.carla.deskGroup, -0.62, -0.98);
     function globe(parent, x, z){
       var gg = new T.Group(); gg.position.set(x, 0.762, z); parent.add(gg);
       add(G.cyl, M("#5a3a24", { roughness:0.5 }), 0.04, 0.025, 0.04, 0, 0.0125, 0, gg);
@@ -2573,7 +2570,7 @@ function buildSeason(){
       var t2 = new T.Mesh(new T.ConeGeometry(0.018, 0.045, 8), M("#1f6a3c")); t2.position.y = 0.06; gg.add(t2);
       add(G.cyl, M("#ffffff", { roughness:1 }), 0.035, 0.004, 0.035, 0, 0.035, 0, gg, false);
     }
-    globe(BY.debbie.deskGroup, -0.55, -0.98); globe(BY.olivia.deskGroup, -0.55, -0.98);
+    globe(BY.debbie.deskGroup, -0.55, -0.98);
     /* renewal 8 Dec, round 2 (Luis: more Christmas) */
     /* thick green garland with red and gold baubles along the top of the left wall and the logo wall corners */
     var bowRed = M("#c8101f", { roughness:0.4 }), warmB = (function(){ var m = new T.MeshBasicMaterial({ color:"#ffd98a", toneMapped:false }); m.userData.base = new T.Color("#ffd98a"); seasonFx.bulbMats.push(m); return m; })();
@@ -4132,19 +4129,19 @@ var REAL_MODELS = {
   /* each person: an artist-made character, recoloured per garment to match how they dress */
   stephanie:{ url:"models/stephanie.glb", height:1.66, tint:{ Coat:"#2a2a2e", Shirt:"#1d1d20", Pants:"#26304a", SwappedShoes:"#3a3a3a" }, shoesFrom:{ model:"stephanieb", mesh:"Sneakers", hide:["Shoe"] }, glasses:true, ownHair:true, hairScale:[1.0, 0.86, 1.0], hairY:0.13, hairZ:-0.02 },
   luis:{ url:"models/luis.glb", height:1.76, remap:[{ hue:[150, 215], to:"#34495e", minSat:0.05, midL:0.5 }, { hue:[0, 45], to:"#b98a68", minSat:0.12, midL:0.3, maxL:0.8 }] },
-  carla:{ url:"models/carla.glb", height:1.64, tint:{ Shirt:"#e8b33a", Zipper:"#d9d4ca", Pants:"#2a2f3a" }, ownHair:true, hairScale:[1.0, 0.88, 1.0], hairY:0.12, hairZ:-0.02 },
+  carla:{ url:"models/carla.glb", height:1.64, tint:{ Shirt:"#e8b33a", Zipper:"#d9d4ca", Pants:"#2a2f3a", Sneakers:"#ffffff" }, ownHair:true, hairScale:[1.0, 0.88, 1.0], hairY:0.12, hairZ:-0.02 },
   erica:{ footDrop:0.065, url:"models/erica.glb", height:1.66, tint:{ Suit:"#a3a8b0", Shirt:"#a8adb5", Pants:"#1d1f24", SwappedShoes:"#1a1b1e" }, hair:"#6b4630", highlight:"#6b4630", len:1.45, curl:1.6, locks:22, thick:1.1, shoesFrom:{ model:"stephanieb", mesh:"Sneakers", hide:["Heels"] }, ownHair:true, hairScale:[1.0, 0.88, 1.0], hairY:0.12, hairZ:-0.02 },
   allyson:{ url:"models/allyson.glb", height:1.66, tint:{ Shirt:"#7a4d9e", Pants:"#2c2a33", Shoes:"#5a2830" }, ownHair:true, hairScale:[1.0, 0.88, 1.0], hairY:0.12, hairZ:-0.02 },
   debbie:{ footDrop:0.065, url:"models/debbie.glb", height:1.63, tint:{ Suit:"#2a2b30", Shirt:"#3a3b40", Pants:"#17181b", SwappedShoes:"#141518" }, shoesFrom:{ model:"stephanieb", mesh:"Sneakers", hide:["Heels"] }, footScale:0.84, ownHair:true, hairScale:[1.0, 0.88, 1.0], hairY:0.12, hairZ:-0.02, earrings:"#d4af5a" },
   olivia:{ footDrop:0.065, url:"models/olivia.glb", height:1.66, tint:{ Shirt:"#c9ad84", Pants:"#4a4f58", SwappedShoes:"#ecebe6" }, shoesFrom:{ model:"stephanieb", mesh:"Sneakers", hide:["Shoe"] }, ownHair:true, hairScale:[1.0, 0.88, 1.0], hairY:0.12, hairZ:-0.02, earrings:"#d4af5a" },
   /* Marissa uses Hana's character (a clearly female face; the old Ch38 model read as a man), in her own colours, hair and glasses */
-  marissa:{ url:"models/hana.glb", height:1.65, tint:{ Cloth:"#4f7cc4", SwappedPants:"#2a2d35" }, pantsFrom:{ model:"stephanieb", mesh:"Pants", hide:["Socks"] }, ownHair:true, hairScale:[1.0, 0.88, 1.0], hairY:0.12, hairZ:-0.02, glasses:true, glassesOff:[0, 1.8, -0.3] },
-  nolan:{ url:"models/nolan.glb", height:1.8, tint:{ Suit:"#2b3a52", Shirt:"#e9eef4", Tie:"#8a2432", Pants:"#2b2f36" } },
+  marissa:{ url:"models/hana.glb", height:1.65, tint:{ Cloth:"#4f7cc4", SwappedPants:"#2a2d35", Sneakers:"#ffffff" }, pantsFrom:{ model:"stephanieb", mesh:"Pants", hide:["Socks"] }, ownHair:true, hairScale:[1.0, 0.88, 1.0], hairY:0.12, hairZ:-0.02, glasses:true, glassesOff:[0, 1.8, -0.3] },
+  nolan:{ url:"models/nolan.glb", height:1.8, tint:{ Suit:"#2b3a52", Shirt:"#e9eef4", Tie:"#8a2432", Pants:"#2b2f36", Shoes:"#ffffff" } },
   elena:{ footDrop:0.065, url:"models/elena.glb", height:1.65, tint:{ Shirt:"#b0476b", Pants:"#262a31", SwappedShoes:"#1a1b1e" }, shoesFrom:{ model:"stephanieb", mesh:"Sneakers", hide:["Heels"] }, footScale:0.92, earrings:"#d4af5a" },
-  tessa:{ url:"models/stephanieb.glb", height:1.66, tint:{ Shirt:"#3e8e6a", Pants:"#2a2d35" }, ownHair:true, hairScale:[1.0, 0.88, 1.0], hairY:0.12, hairZ:-0.02 },
-  itsam:{ url:"models/grant.glb", height:1.77, tint:{ Shirt:"#2f6f9e", Pants:"#2a2d35" }, ownHair:true, hairScale:[1.0, 0.9, 1.0], hairY:0.1, hairZ:-0.02 },
-  grant:{ url:"models/grant.glb", height:1.79, tint:{ Shirt:"#6b6f76", Pants:"#23272e" }, ownHair:true, hairScale:[1.0, 0.9, 1.0], hairY:0.1, hairZ:-0.02, glasses:true },
-  hana:{ url:"models/hana.glb", height:1.62, tint:{ Cloth:"#d9d4c7", SwappedPants:"#2c313b" }, pantsFrom:{ model:"stephanieb", mesh:"Pants", hide:["Socks"] }, ownHair:true, hairScale:[1.0, 0.88, 1.0], hairY:0.12, hairZ:-0.02, earrings:"#d4af5a" },
+  tessa:{ url:"models/stephanieb.glb", height:1.66, tint:{ Shirt:"#3e8e6a", Pants:"#2a2d35", Sneakers:"#ffffff" }, ownHair:true, hairScale:[1.0, 0.88, 1.0], hairY:0.12, hairZ:-0.02 },
+  itsam:{ url:"models/grant.glb", height:1.77, tint:{ Shirt:"#2f6f9e", Pants:"#2a2d35", Sneakers:"#ffffff" }, ownHair:true, hairScale:[1.0, 0.9, 1.0], hairY:0.1, hairZ:-0.02 },
+  grant:{ url:"models/grant.glb", height:1.79, tint:{ Shirt:"#6b6f76", Pants:"#23272e", Sneakers:"#ffffff" }, ownHair:true, hairScale:[1.0, 0.9, 1.0], hairY:0.1, hairZ:-0.02, glasses:true },
+  hana:{ url:"models/hana.glb", height:1.62, tint:{ Cloth:"#d9d4c7", SwappedPants:"#2c313b", Sneakers:"#ffffff" }, pantsFrom:{ model:"stephanieb", mesh:"Pants", hide:["Socks"] }, ownHair:true, hairScale:[1.0, 0.88, 1.0], hairY:0.12, hairZ:-0.02, earrings:"#d4af5a" },
   stephanieb:{ url:"models/stephanieb.glb", height:1.66, tint:{ Shirt:"#17181b", Pants:"#2b2f36", Sneakers:"#d9d4ca" }, ownHair:true, hairScale:[1.02, 0.88, 1.02], hairY:0.12, hairZ:-0.02, earrings:"#d9dade", hoop:2.1, lips:"#a8101f", lipsAlpha:0.8, hair:"#3d2216", highlight:"#5c3522", curl:1.5, freq:0.45, len:1.25, locks:34, thick:1.45, hatScale:0.95, hatDrop:0.06, hairBack:0.2 }
 };
 var REAL = {}, CLIPS_R = {};
@@ -4271,7 +4268,423 @@ function dayLook(p){
   var nm = names[Math.floor(r() * names.length)];
   return { usual:usual, name:nm, look:pool[nm] };
 }
+/* wardrobe (LOCAL PROTOTYPE, 10 Dec): anyone can recolour anyone's clothes from their card. For now it lives in this
+   browser only (localStorage); the shared version will read and write the same map from Supabase */
+/* a change lasts only that day: the map is stamped with the date, and the next morning the outfit of the day takes over again */
+function wardDay(){ return SIM.day ? SIM.day.y + "-" + SIM.day.mo + "-" + SIM.day.d : new Intl.DateTimeFormat("en-CA", { timeZone:"America/Toronto" }).format(new Date()).replace(/-0/g, "-"); }
+var WARDROBE = (function(){ try { return JSON.parse(localStorage.getItem("vo_wardrobe") || "{}"); } catch (e) { return {}; } })();
+function wardToday(){ if (WARDROBE._day !== wardDay()) WARDROBE = { _day:wardDay() }; return WARDROBE; }
+function wardSave(){ localStorage.setItem("vo_wardrobe", JSON.stringify(WARDROBE)); }
+/* 10 Dec (Luis): real clothes, not a clown show. Each garment gets the colours people actually wear (neutrals first),
+   starting with the person's usual colour, plus the colours the outfit of the day already uses for that kind */
+var WARD_REAL = {
+  top:   ["#f4f2ec","#e9e4d8","#c9c9c9","#8a8f98","#4a4d52","#17181b","#2b3a52","#9db7d5","#4f6d8f","#a3b18a","#5b6b3a","#2f4a3a","#6e2a35","#b58b5e","#d6c3a3","#d8a7a7","#c9a24a"],
+  pants: ["#17181b","#2c2e33","#4a4d52","#7d8188","#1f2a44","#2e3f5c","#4d6585","#c8b48f","#a8875c","#6b4a2e","#3e2b1e","#4f5536","#e6e0d2"],
+  jacket:["#17181b","#2c2e33","#5e6168","#a3a8b0","#1f2a44","#b08a5b","#7a5638","#3e2b1e","#4f5536","#5e2430","#d2c2a4","#ece6da"],
+  shoe:  ["#141414","#f3f1ea","#5a3a22","#3a2618","#a87a4f","#6b6f76","#1f2a44","#e6dcc8"],
+  tie:   ["#1f2a44","#6e2a35","#141414","#5e6168","#2f4a3a","#8a6d3b"],
+  zip:   ["#c9ccd1","#c9a24a","#141414","#f3f1ea"]
+};
+function wardKind(key){ return /Pants|Shorts/.test(key) ? "pants" : /Suit|Coat/.test(key) ? "jacket" : /Shoe|Sneaker/.test(key) ? "shoe" : /Tie/.test(key) ? "tie" : /Zipper/.test(key) ? "zip" : "top"; }
+function wardPal(p, key, base){
+  var kind = wardKind(key), seen = {}, out = [];
+  var day = [];
+  [DAY_LOOKS, WINTER_LOOKS].forEach(function(pool){ Object.keys(pool).forEach(function(n){ (pool[n][kind] || []).forEach(function(c){ day.push(c); }); }); });
+  [base].concat(WARD_REAL[kind], day).forEach(function(c){ var k = String(c).toLowerCase(); if (!seen[k] && out.length < 24) { seen[k] = 1; out.push(c); } });
+  return out;
+}
+var WARD_NAMES = { Shirt:"Shirt", Cloth:"Top", Coat:"Coat", Suit:"Jacket", Pants:"Pants", SwappedPants:"Pants", Shoes:"Shoes", SwappedShoes:"Shoes", Sneakers:"Shoes", Tie:"Tie", Zipper:"Zipper" };
+function wardKeys(p){ var c = REAL_MODELS[p.model]; return c && c.tint ? Object.keys(c.tint) : []; }
+function wardApply(p){
+  var tint = (REAL_MODELS[p.model] || {}).tint; if (!tint || !p.root) return;
+  p.root.traverse(function(o){
+    if (!o.isSkinnedMesh) return;
+    var key = Object.keys(tint).find(function(k){ return o.name.indexOf(k) >= 0; });
+    if (key) wardMat(o, p, key, tint[key]);
+  });
+}
+/* paint one garment. The fabric stays (folds, seams: it still looks like real clothes) but in grey, so the garment's
+   own colour no longer tints the new one (khaki came out olive), and the grey is evened out to the garment's average
+   tone, measured only where the garment's UVs land on the texture, so the colour picked is the colour you see */
+function garmentGray(o){
+  if ("gray" in o.userData) return o.userData.gray;
+  var src = o.userData.map0, out = null;
+  try {
+    var img = src && src.image, uv = o.geometry.attributes.uv;
+    if (img && uv) {
+      var W = Math.min(512, img.width || 512), H = Math.min(512, img.height || 512);
+      var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+      var cx = cv.getContext("2d"); cx.drawImage(img, 0, 0, W, H);
+      var id = cx.getImageData(0, 0, W, H), d = id.data;
+      var lin = function(v){ return Math.pow(v / 255, 2.2); };
+      var sum = 0, n = 0, step = Math.max(1, Math.floor(uv.count / 3000));
+      for (var k = 0; k < uv.count; k += step) {
+        var u = uv.getX(k) % 1, v = uv.getY(k) % 1; if (u < 0) u += 1; if (v < 0) v += 1;
+        var x = Math.min(W - 1, Math.floor(u * W)), y = Math.min(H - 1, Math.floor((src.flipY ? 1 - v : v) * H)), q = (y * W + x) * 4;
+        sum += 0.2126 * lin(d[q]) + 0.7152 * lin(d[q + 1]) + 0.0722 * lin(d[q + 2]); n++;
+      }
+      var avg = n ? Math.max(sum / n, 0.01) : 0;
+      if (avg) {
+        /* grey copy scaled so the garment's average is mid tone 1.0 in linear, capped so highlights do not blow out */
+        var gain = Math.min(1 / avg, 12);
+        for (var q2 = 0; q2 < d.length; q2 += 4) {
+          var L = (0.2126 * lin(d[q2]) + 0.7152 * lin(d[q2 + 1]) + 0.0722 * lin(d[q2 + 2])) * gain;
+          var g = Math.round(255 * Math.pow(Math.min(L, 1), 1 / 2.2)); d[q2] = d[q2 + 1] = d[q2 + 2] = g;
+        }
+        cx.putImageData(id, 0, 0);
+        out = new T.CanvasTexture(cv);
+        out.flipY = src.flipY; out.colorSpace = src.colorSpace; out.wrapS = src.wrapS; out.wrapT = src.wrapT; out.channel = src.channel;
+      }
+    }
+  } catch (e) { out = null; }
+  return (o.userData.gray = out);
+}
+function wardMat(o, p, key, base){
+  var W = wardToday(), picked = W[p.id] && W[p.id][key], m = o.material;
+  if (!("map0" in o.userData)) o.userData.map0 = m.map || null;
+  var want = picked ? (o.userData.map0 ? garmentGray(o) : null) : o.userData.map0;
+  if (m.map !== want) { m.map = want; m.needsUpdate = true; }
+  m.color.set(dayTint(p, key, base));
+}
+function wardRender(p){
+  var box = document.getElementById("ward"); if (!box) return;
+  var keys = wardKeys(p);
+  if (!keys.length) { box.hidden = true; return; }
+  box.hidden = false;
+  var mine = wardToday()[p.id] || {}, tint = REAL_MODELS[p.model].tint;
+  box.innerHTML = '<p class="ask-h">Wardrobe</p>' + keys.map(function(k){
+    var cur = dayTint(p, k, tint[k]);
+    return '<div class="wrow"><span>' + (WARD_NAMES[k] || k) + '</span><div class="wsw">' + wardPal(p, k, tint[k]).map(function(c){
+      return '<button type="button" data-k="' + k + '" data-c="' + c + '" style="background:' + c + '" class="' + (c.toLowerCase() === String(cur).toLowerCase() ? "on" : "") + '" aria-label="' + (WARD_NAMES[k] || k) + ' ' + c + '"></button>';
+    }).join("") + '</div></div>';
+  }).join("") + (Object.keys(mine).length ? '<button type="button" class="wreset" id="wReset">Back to today’s outfit</button>' : '') + '<p class="wnote">Changes last until the end of the day.</p>';
+  box.querySelectorAll("[data-k]").forEach(function(b){ b.onclick = function(){
+    var W = wardToday(); (W[p.id] = W[p.id] || {})[b.dataset.k] = b.dataset.c;
+    wardSave(); wardApply(p); wardRender(p);
+  }; });
+  var r = document.getElementById("wReset");
+  if (r) r.onclick = function(){ delete wardToday()[p.id]; wardSave(); wardApply(p); wardRender(p); };
+}
+/* ---------- reactions ----------
+   A viewer opens someone's card and asks them to wave, clap, cheer or dance. Seated people stand up, the chair
+   rolls aside, they step out toward the aisle and turn around, do it, then go back and sit down. Standing people
+   just do it where they are. The reaction is one event (who, what, world time it started), so it can later be
+   shared with every screen as is. It only changes how the person is drawn, never the director's state. */
+var EMOTES = {
+  wave:{ label:"Wave", e:"👋", dur:5 },
+  clap:{ label:"Clap", e:"👏", dur:6 },
+  cheer:{ label:"Cheer", e:"🙌", dur:6.6 },
+  dance:{ label:"Dance", e:"💃", dur:10.6 }
+};
+var EMO_IN = 1.5, EMO_OUT = 1.5, _emoV = new V3(), _emoW = new V3();
+function emoteFree(p){
+  if (!p || p.guest || p.remote || !p.root || !p.root.visible) return false;
+  return p.state === "sit" || p.state === "stay" || p.state === "visit";
+}
+function emoteStart(p, n, t0){
+  if (!emoteFree(p) || !EMOTES[n]) return false;
+  var seated = p.state === "sit";
+  p.emo = { n:n, t0:t0 === undefined ? WT() : t0, st:p.state, seated:seated, D:EMOTES[n].dur + (seated ? EMO_IN + EMO_OUT : 0.8) };
+  return true;
+}
+/* weights at world time t: up = standing up out of the chair, out = stepped into the aisle and turned around,
+   pw = the move itself, u = seconds into the move */
+function emoteAt(p, t){
+  var e = p.emo, o = emoteAt.o;
+  o.on = false; o.up = 0; o.out = 0; o.pw = 0; o.u = 0;
+  if (!e) return o;
+  var k = t - e.t0;
+  if (k < 0) return o;
+  if (k > e.D || p.state !== e.st || !p.root.visible) { p.emo = null; emoteEnd(p); return o; }
+  o.on = true;
+  if (e.seated) {
+    o.up = clamp(k / 0.7, 0, 1) * clamp((e.D - k) / 0.7, 0, 1);
+    o.out = clamp((k - 0.45) / 0.95, 0, 1) * clamp((e.D - 0.45 - k) / 0.95, 0, 1);
+    o.pw = bump(k, EMO_IN - 0.2, e.D - EMO_OUT + 0.2, 0.35);
+    o.u = k - EMO_IN;
+  } else {
+    o.up = 0; o.out = 0;
+    o.pw = bump(k, 0, e.D, 0.4);
+    o.u = k - 0.4;
+  }
+  return o;
+}
+emoteAt.o = { on:false, up:0, out:0, pw:0, u:0 };
+function emoteEnd(p){
+  p.emoW = 0; p.emoYaw = 0; p.emoY = 0; p.emoKnee = 0; p.emoTilt = 0; p.emoMute = 0;
+  if (p.chairG && p.chairBase && !(p.roll > 0.01)) p.chairG.position.copy(p.chairBase);
+}
+/* drawing, after the body is placed for the frame: out of the chair, chair aside, a step toward the aisle */
+function emoteTick(p, t, dt){
+  var s = emoteAt(p, t);
+  if (!s.on) { if (p.emoW) emoteEnd(p); return; }
+  var r = p.rig, up = ease(s.up), out = ease(s.out);
+  p.emoW = s.pw; p.emoMute = Math.max(s.up, s.out, s.pw);
+  p.smileUntil = t + 0.5;
+  if (p.emo.seated) {
+    r.sit = Math.min(r.sit, 1 - up);
+    p.typeAmp = 0; p.mouseAmp = 0;
+    p.swivel = lerp(p.swivel || 0, 0, 1 - Math.exp(-dt * 6)); if (p.chairG) p.chairG.rotation.y = p.swivel;
+    /* the chair rolls back and to the side, out of the way */
+    if (p.chairG && p.chairBase && p.chairG.parent && !(p.roll > 0.01)) {
+      p.chairG.parent.localToWorld(_emoW.copy(p.chairBase));
+      /* to the side away from whoever they turn to (or toward the back of the room) */
+      var csd = p.emo.to && p.emo.to.root ? (p.emo.to.root.position.z > p.seat.z ? -1 : 1) : 1;
+      _emoW.x -= p.side * 0.3 * up; _emoW.z += 0.62 * csd * up;
+      p.chairG.position.copy(p.chairG.parent.worldToLocal(_emoW));
+    }
+    /* one step toward the aisle, turned to face it */
+    p.root.position.x -= p.side * 0.5 * out;
+    p.emoYaw = Math.PI * out;
+    /* greeting someone: turn toward them instead of straight to the aisle */
+    if (p.emo.to && p.emo.to.root) {
+      var to = p.emo.to.root.position, want = Math.atan2(to.x - p.root.position.x, to.z - p.root.position.z) - p.heading, dw = Math.atan2(Math.sin(want - Math.PI), Math.cos(want - Math.PI));
+      p.emoYaw = (Math.PI + dw) * out;
+    }
+  } else p.emoYaw = 0;
+  /* the dance moves side to side and spins once at the end */
+  var mv = emoteBody(p, t, s), side = mv.x;
+  if (side) { var hd = p.heading + p.emoYaw; p.root.position.x += Math.cos(hd) * side; p.root.position.z -= Math.sin(hd) * side; }
+  p.emoYaw += mv.spin;
+  p.emoY = mv.y; p.emoKnee = mv.knee; p.emoTilt = mv.tilt;
+}
+/* whole body: sideways shift (m, positive to their left), extra turn, height (jumps and knee bends) */
+function emoteBody(p, t, s){
+  var o = emoteBody.o, u = s.u, w = s.pw, n = p.emo.n;
+  o.x = 0; o.spin = 0; o.y = 0; o.knee = 0; o.tilt = 0;
+  if (w <= 0.001) return o;
+  if (n === "dance") {
+    var bt = Math.max(0, u) / MAC_B;
+    if (bt < 12) { o.knee = 0.16 * Math.abs(Math.sin(Math.PI * bt)); o.x = 0.025 * Math.sin(Math.PI * bt); o.tilt = 0.025 * Math.sin(Math.PI * bt); }
+    else if (bt < 15) { var hs = Math.sin(Math.PI * (bt - 12)); o.x = 0.07 * hs; o.tilt = 0.07 * hs; o.knee = 0.22; }
+    else {
+      /* the "hey!" hop with a quarter turn */
+      var hb = bt - 15;
+      if (hb < 0.3) o.knee = 0.22 + 0.5 * ease(hb / 0.3);
+      else if (hb < 0.9) { var ha = (hb - 0.3) / 0.6; o.y = 0.13 * Math.sin(Math.PI * ha); o.knee = 0.72 * (1 - ease(ha / 0.3)); }
+      else o.knee = 0.45 * Math.sin(Math.PI * clamp((hb - 0.9) / 0.8, 0, 1));
+      o.spin = Math.PI / 2 * ease(clamp((hb - 0.25) / 0.7, 0, 1));
+    }
+  } else if (n === "cheer") {
+    if (u < 3.6) {
+      /* three jumps: crouch, up, land soft */
+      var c = (Math.max(0, u) % 1.2) / 1.2;
+      if (c < 0.28) o.knee = ease(c / 0.28) * 0.9;
+      else if (c < 0.68) { var a = (c - 0.28) / 0.4; o.y = 0.2 * Math.sin(Math.PI * a); o.knee = 0.9 * (1 - ease(a / 0.25)) + 0.15 * a; }
+      else if (c < 0.85) o.knee = 0.7 * Math.sin(Math.PI * (c - 0.68) / 0.34);
+      else o.knee = 0.7 * Math.sin(Math.PI * (c - 0.68) / 0.34) * clamp((1 - c) / 0.15, 0, 1);
+    } else o.knee = 0.2 * Math.abs(Math.sin((u - 3.6) * 5.5));
+  } else if (n === "clap") {
+    o.knee = 0.12 * Math.abs(Math.sin(u * Math.PI * 1.6));
+  } else if (n === "wave") {
+    o.tilt = 0.03 * Math.sin(u * 3);
+  }
+  o.x *= w; o.spin *= clamp(w * 3, 0, 1); o.y *= w; o.knee *= w; o.tilt *= w;
+  /* knees bent lower the hips: thigh and shin tilt the same angle */
+  var ang = Math.atan(0.6 * o.knee), lg = 0.86 * (p.scale || 1);
+  o.y -= lg * (1 - Math.cos(ang));
+  return o;
+}
+emoteBody.o = { x:0, spin:0, y:0, knee:0, tilt:0 };
+/* the limbs, after everything else has posed the body (aim directions: x to their left, y up, z forward) */
+function emotePose(p, t, b, rq){
+  if (!p.emo || !(p.emoW > 0.001)) return;
+  var s = emoteAt(p, t); if (!s.on) return;
+  var w = s.pw, u = s.u, n = p.emo.n, kn = p.emoKnee || 0, A = function(bn, x, y, z, ww){ aim(b[bn], b[CHILD[bn]], [x, y, z], (ww === undefined ? 1 : ww) * w, rq); };
+  /* legs: straight under the body, knees forward when they bend, feet flat */
+  if (kn > 0.01 || n === "dance" || n === "cheer") {
+    var sx = n === "dance" ? 0.12 : 0.08;
+    A("LeftUpLeg", sx * 0.5, -1, 0.6 * kn); A("LeftLeg", 0, -1, -0.6 * kn); A("LeftFoot", 0.06, -0.55, 1);
+    A("RightUpLeg", -sx * 0.5, -1, 0.6 * kn); A("RightLeg", 0, -1, -0.6 * kn); A("RightFoot", -0.06, -0.55, 1);
+  }
+  if (n === "wave") {
+    /* a big friendly wave from the elbow, the body leaning into it */
+    var sw = Math.sin(u * 8.5);
+    A("RightArm", -0.78, 0.62, 0.22); A("RightForeArm", -0.12 + 0.42 * sw, 1, 0.12); A("RightHand", -0.1 + 0.5 * sw, 1, 0.25);
+    A("LeftArm", 0.16, -1, 0.05, 0.7); A("LeftForeArm", 0.05, -0.75, 0.6, 0.7);
+    A("Spine1", -0.08, 1, -0.02); A("Head", 0.1 + 0.04 * Math.sin(u * 3), 1, 0.05);
+  } else if (n === "clap") {
+    /* claps in front of the chest, then over the head for the big finish */
+    var hi = ease(clamp((u - 3.4) / 0.5, 0, 1)), rate = u < 3.4 ? 3.1 : 3.8;
+    var c = 1 - Math.pow(Math.abs(Math.sin(u * Math.PI * rate)), 0.55);
+    A("LeftArm", lerp(0.32, 0.22, hi), lerp(-0.5, 1, hi), lerp(0.8, 0.22, hi)); A("RightArm", -lerp(0.32, 0.22, hi), lerp(-0.5, 1, hi), lerp(0.8, 0.22, hi));
+    A("LeftForeArm", lerp(-0.12, -0.7, c), lerp(0.45, 1.3, hi), lerp(1, 0.6, c) * (1 - 0.6 * hi)); A("RightForeArm", -lerp(-0.12, -0.7, c), lerp(0.45, 1.3, hi), lerp(1, 0.6, c) * (1 - 0.6 * hi));
+    A("LeftHand", lerp(-0.2, -1, c), 0.6, 0.6); A("RightHand", lerp(0.2, 1, c), 0.6, 0.6);
+    A("Head", 0, 1, 0.06 + 0.1 * c * (1 - hi) - 0.18 * hi);
+  } else if (n === "cheer") {
+    if (u < 3.6) {
+      /* arms swing back on the crouch and shoot up into a V on the jump */
+      var cc = (Math.max(0, u) % 1.2) / 1.2, upA = cc < 0.28 ? 0 : cc < 0.42 ? ease((cc - 0.28) / 0.14) : cc < 0.85 ? 1 : 1 - ease((cc - 0.85) / 0.15) * 0.6;
+      A("LeftArm", lerp(0.25, 0.5, upA), lerp(-0.9, 0.85, upA), lerp(-0.35, 0.15, upA)); A("RightArm", -lerp(0.25, 0.5, upA), lerp(-0.9, 0.85, upA), lerp(-0.35, 0.15, upA));
+      A("LeftForeArm", lerp(0.1, 0.42, upA), lerp(-0.9, 1, upA), lerp(-0.1, 0.1, upA)); A("RightForeArm", -lerp(0.1, 0.42, upA), lerp(-0.9, 1, upA), lerp(-0.1, 0.1, upA));
+      A("Spine1", 0, 1, lerp(0.25, -0.08, upA)); A("Head", 0, 1, lerp(0.2, -0.3, upA));
+    } else {
+      /* then the fist pumps */
+      var fp = Math.abs(Math.sin((u - 3.6) * 5.5));
+      A("RightArm", -0.55, 0.5 + 0.35 * fp, 0.25); A("RightForeArm", -0.12, 1, 0.1 - 0.3 * fp);
+      A("LeftArm", 0.3, -0.35, 0.7); A("LeftForeArm", -0.3, 0.9, 0.3);
+      A("Head", 0, 1, -0.2 + 0.1 * fp);
+    }
+  } else if (n === "dance") {
+    var bt2 = Math.max(0, u) / MAC_B;
+    macArm(p, b, rq, bt2, false, w); macArm(p, b, rq, bt2, true, w);
+    A("Head", 0, 1, 0.04 + 0.06 * Math.abs(Math.sin(Math.PI * bt2)));
+  }
+}
+/* ---------- the dance: a Macarena ----------
+   One move per beat, right arm first then the left: arm out palm down, palm up, hand on the other shoulder,
+   hand behind the head, hand on the other front hip, hand on the back pocket. Then three hip sways and the
+   "hey!" hop with a clap and a quarter turn. The hands are placed with arm IK on points of the body, so they
+   really land on the shoulder, the head and the hips of each model. Offsets are for the right arm, in the body
+   frame (x to their left, y up, z forward); the left arm mirrors x. */
+var MAC_B = 0.6;
+var MAC_POSES = [
+  /* 0 rest */      { at:"own",   off:[-0.05, -0.5, 0.06],  pole:[-0.2, 0, -1],     dir:[0, -1, 0.1],     roll:0 },
+  /* 1 out down */  { at:"own",   off:[0.05, -0.05, 0.55],  pole:[-0.3, -1, 0],     dir:[0, -0.05, 1],    roll:0 },
+  /* 2 out up */    { at:"own",   off:[0.05, -0.05, 0.55],  pole:[-0.3, -1, 0],     dir:[0, -0.05, 1],    roll:1 },
+  /* 3 shoulder */  { at:"other", off:[-0.03, -0.03, 0.09], pole:[-0.5, -0.8, 0.3], dir:[1, 0.25, -0.35], roll:0 },
+  /* 4 head */      { at:"head",  off:[-0.05, 0.08, -0.11], pole:[-1, 0.35, 0],     dir:[1, 0.15, -0.25], roll:0 },
+  /* 5 front hip */ { at:"hips",  off:[0.1, 0.1, 0.16],    pole:[-0.9, -0.3, 0.3], dir:[0.6, -0.75, 0.1], roll:0 },
+  /* 6 back hip */  { at:"hips",  off:[-0.13, -0.02, -0.15], pole:[-0.6, -0.2, -0.8], dir:[0.1, -1, -0.25], roll:0 },
+  /* 7 clap */      { at:"chest", off:[-0.02, 0.0, 0.32],   pole:[-1, -0.5, 0],     dir:[0.55, 0.65, 0.5], roll:0 }
+];
+/* [beat it starts, pose] for the right arm; the left arm runs one beat later, both clap on beat 15 */
+var MAC_SEQ = [[0, 1], [2, 2], [4, 3], [6, 4], [8, 5], [10, 6], [15, 7], [16.3, 0]];
+var _mT = new V3(), _mT2 = new V3(), _mO = new V3(), _mP = new V3(), _mP2 = new V3(), _mD = new V3(), _mD2 = new V3(), _mH = new V3(), _mF = new V3();
+function macPoseAt(beat, left){
+  var lag = left ? 1 : 0, prev = 0, cur = 0, start = -9;
+  for (var i = 0; i < MAC_SEQ.length; i++) {
+    var st = MAC_SEQ[i][0] + (MAC_SEQ[i][1] === 7 || MAC_SEQ[i][1] === 0 ? 0 : lag);
+    if (beat >= st) { prev = cur; cur = MAC_SEQ[i][1]; start = st; }
+  }
+  macPoseAt.o.a = prev; macPoseAt.o.b = cur; macPoseAt.o.s = clamp((beat - start) / 0.55, 0, 1);
+  return macPoseAt.o;
+}
+macPoseAt.o = { a:0, b:0, s:1 };
+function macTarget(b, rq, k, m, out, pole, dir){
+  var P = MAC_POSES[k], base = P.at === "own" ? (m > 0 ? b.RightArm : b.LeftArm) : P.at === "other" ? (m > 0 ? b.LeftArm : b.RightArm) : P.at === "head" ? b.Head : P.at === "hips" ? b.Hips : b.Spine2;
+  base.getWorldPosition(out);
+  out.add(_mO.set(P.off[0] * m, P.off[1], P.off[2]).applyQuaternion(rq));
+  pole.set(P.pole[0] * m, P.pole[1], P.pole[2]).applyQuaternion(rq);
+  dir.set(P.dir[0] * m, P.dir[1], P.dir[2]).applyQuaternion(rq);
+  return P.roll;
+}
+/* turn a bone around a world axis (the hand around its own length, for the palm up) */
+function macRoll(bone, axisW, ang){
+  _q.setFromAxisAngle(axisW, ang);
+  bone.matrixWorld.decompose(_dp, _wq, _ds); _wq.premultiply(_q);
+  bone.parent.matrixWorld.decompose(_dp, _pq, _ds);
+  bone.quaternion.copy(_pq.invert().multiply(_wq));
+  bone.updateMatrixWorld(true);
+}
+function macArm(p, b, rq, beat, left, w){
+  var S = macPoseAt(beat, left), s = ease(S.s), a = S.a, c = S.b, m = left ? -1 : 1;
+  var A = left ? b.LeftArm : b.RightArm, F = left ? b.LeftForeArm : b.RightForeArm, H = left ? b.LeftHand : b.RightHand, HM = left ? b.LeftHandMiddle1 : b.RightHandMiddle1;
+  var r1 = macTarget(b, rq, a, m, _mT, _mP, _mD), r2 = macTarget(b, rq, c, m, _mT2, _mP2, _mD2);
+  _mT.lerp(_mT2, s); _mP.lerp(_mP2, s).normalize(); _mD.lerp(_mD2, s).normalize();
+  /* moving between two spots on the body the hand swings out in front, never through the chest */
+  if (s > 0 && s < 1 && a !== c) _mT.add(_mO.set(0, 0, 0.14 * Math.sin(Math.PI * s)).applyQuaternion(rq));
+  H.getWorldPosition(_mH); _mH.lerp(_mT, w);
+  armIK(A, F, H, _mH, _mP);
+  HM.getWorldPosition(_mF); H.getWorldPosition(_mH); _mF.sub(_mH).normalize();
+  aimW(H, HM, _mF.lerp(_mD, w));
+  /* the palm turns up: a half turn of the hand and the forearm around the arm */
+  var roll = lerp(r1, r2, s) * Math.PI * w;
+  if (roll > 0.001) { HM.getWorldPosition(_mF); H.getWorldPosition(_mH); macRoll(H, _mF.sub(_mH).normalize(), roll * -m); }
+}
+/* ---------- birthdays ----------
+   On someone's birthday their desk gets a cake with candles and three balloons, and through the day each
+   coworker stands up at their own desk, turns to them and waves "Happy birthday!". The greetings run on a
+   world schedule (the same minutes on every screen), so everyone sees the same thing. ?bday=<id> previews it. */
+var BIRTHDAYS = { luis:[12, 22] };
+var BDAY_FORCE = (/[?&]bday=([a-z]+)/.exec(location.search || "") || [])[1];
+var BDAY = { fired:{}, day:null };
+function bdayToday(p){
+  if (BDAY_FORCE) return p.id === BDAY_FORCE;
+  var b = BIRTHDAYS[p.id]; if (!b) return false;
+  var d = worldDate(); return d.getMonth() + 1 === b[0] && d.getDate() === b[1];
+}
+function bdayDeco(p){
+  if (p.bdayG || !p.deskGroup) return p.bdayG;
+  var g = new T.Group(), dg = p.deskGroup;
+  /* the cake on a plate, white frosting with a red band, three candles */
+  add(G.cyl, M("#f4f1ea", { roughness:0.4 }), 0.14, 0.012, 0.14, -0.42, 0.766, -0.6, g);
+  add(G.cyl, M("#fbf6ec", { roughness:0.7 }), 0.105, 0.085, 0.105, -0.42, 0.815, -0.6, g);
+  add(G.cyl, M("#e31837", { roughness:0.6 }), 0.107, 0.018, 0.107, -0.42, 0.8, -0.6, g, false);
+  var flames = [];
+  [[-0.035, 0], [0.035, 0], [0, 0.04]].forEach(function(c){
+    add(G.cyl, M(c[1] ? "#e0b13a" : "#7fb4e8", { roughness:0.5 }), 0.006, 0.05, 0.006, -0.42 + c[0], 0.883, -0.6 + c[1] - 0.015, g, false);
+    var f = add(G.sph, new T.MeshBasicMaterial({ color:0xffc04a, toneMapped:false }), 0.008, 0.014, 0.008, -0.42 + c[0], 0.92, -0.6 + c[1] - 0.015, g, false);
+    flames.push(f);
+  });
+  /* three balloons tied to the back corner of the desk */
+  var anchor = new V3(-0.78, 0.77, -0.82), balls = [];
+  [["#e31837", 0, 1.62, 0.05], ["#e0b13a", -0.18, 1.78, -0.02], ["#f4f1ea", 0.14, 1.52, -0.12]].forEach(function(c, i){
+    var b = add(G.sph, M(c[0], { roughness:0.25, metalness:0.05 }), 0.12, 0.145, 0.12, anchor.x + c[1], c[2], anchor.z + c[3], g);
+    var knot = add(G.sph, M(c[0], { roughness:0.4 }), 0.018, 0.022, 0.018, 0, -0.15, 0, b, false); knot.scale.set(0.15, 0.15, 0.15);
+    var lg = new T.BufferGeometry().setFromPoints([anchor.clone(), b.position.clone()]);
+    var ln = new T.Line(lg, new T.LineBasicMaterial({ color:0x8a8a8a }));
+    g.add(ln);
+    balls.push({ m:b, line:ln, base:b.position.clone(), ph:i * 2.1 });
+  });
+  g.traverse(function(o){ o.userData.dyn = true; });
+  g.userData = { flames:flames, balls:balls, anchor:anchor };
+  g.visible = false;
+  dg.add(g);
+  p.bdayG = g;
+  return g;
+}
+/* who greets and when: everyone with a desk, spread over the day from 9:10, a few minutes apart, in a fixed order */
+function bdayPlan(b){
+  var who = PEOPLE.filter(function(q){ return q !== b && !q.guest && !q.remote && q.deskGroup; });
+  return who.map(function(q, i){ return { q:q, at:9 * 3600 + 600 + i * 1500 + (hkey(q.id + b.id) % 300) }; });
+}
+var BDAY_LINES = ["Happy birthday, {n}! 🎂", "Happy birthday! 🎉", "HBD {n}! 🥳", "Happy birthday, {n}! Cake later? 🍰"];
+function bdayTick(t, dt){
+  var dk = worldDateKey();
+  if (BDAY.day !== dk) { BDAY.day = dk; BDAY.fired = {}; }
+  PEOPLE.forEach(function(b){
+    var on = bdayToday(b) && !b.guest && !b.remote;
+    if (!on) { if (b.bdayG) b.bdayG.visible = false; return; }
+    var g = bdayDeco(b); if (!g) return;
+    g.visible = true;
+    var u = g.userData;
+    u.flames.forEach(function(f, i){ var s = 1 + 0.25 * Math.sin(t * 13 + i * 2) + 0.1 * Math.sin(t * 29 + i); f.scale.set(0.008 * s, 0.014 * s * 1.2, 0.008 * s); });
+    u.balls.forEach(function(c){
+      c.m.position.set(c.base.x + 0.03 * Math.sin(t * 0.7 + c.ph), c.base.y + 0.025 * Math.sin(t * 0.9 + c.ph * 1.3), c.base.z + 0.03 * Math.cos(t * 0.6 + c.ph));
+      c.m.rotation.z = 0.08 * Math.sin(t * 0.7 + c.ph);
+      var pos = c.line.geometry.attributes.position; pos.setXYZ(1, c.m.position.x, c.m.position.y - 0.17, c.m.position.z); pos.needsUpdate = true;
+    });
+    /* the greetings: only while the birthday person is in, each one once, a couple of seconds of slack */
+    if (b.state !== "sit" || !visAt(b, t)) return;
+    bdayPlan(b).forEach(function(x, i){
+      var key = b.id + ":" + x.q.id;
+      if (BDAY.fired[key] || t < x.at || t > x.at + 2) return;
+      BDAY.fired[key] = true;
+      if (!emoteStart(x.q, "wave", t)) return;
+      x.q.emo.to = b;
+      var line = BDAY_LINES[i % BDAY_LINES.length].replace("{n}", b.name);
+      FXSAYS.push({ p:x.q, t0:t + 1.4, t1:t + 4.6, text:line });
+      FXSAYS.push({ p:b, t0:t + 4.2, t1:t + 6.6, text:"Thank you, " + x.q.name + "! 😊" });
+    });
+  });
+}
+function emoteRender(p){
+  var box = document.getElementById("emo"); if (!box) return;
+  if (!p || p.guest || p.remote) { box.hidden = true; return; }
+  box.hidden = false;
+  box.innerHTML = '<p class="ask-h">Get ' + p.name + ' to</p><div class="emo-row">' + Object.keys(EMOTES).map(function(k){
+    return '<button type="button" data-emo="' + k + '"><span aria-hidden="true">' + EMOTES[k].e + '</span>' + EMOTES[k].label + '</button>';
+  }).join("") + '</div><p class="wnote" id="emoNote"></p>';
+  box.querySelectorAll("[data-emo]").forEach(function(btn){ btn.onclick = function(){
+    var note = document.getElementById("emoNote");
+    if (p.emo && WT() - p.emo.t0 < p.emo.D) { note.textContent = p.name + " is still on it."; return; }
+    if (!emoteStart(p, btn.dataset.emo)) { note.textContent = p.name + " is busy right now. Try again in a moment."; return; }
+    note.textContent = "";
+  }; });
+}
 function dayTint(p, key, base){
+  var W = wardToday(); if (W[p.id] && W[p.id][key]) return W[p.id][key];
   var kind = /Pants|Shorts/.test(key) ? "pants" : /Suit|Coat/.test(key) ? "jacket" : /Shirt|Cloth|Top/.test(key) ? "top" : /Shoe|Sneaker/.test(key) ? "shoe" : null;
   if (!kind) return base;
   var L = dayLook(p);
@@ -4800,7 +5213,7 @@ function makeRig(p, sc){
       o.castShadow = /Body|Shirt|Suit|Coat|Cloth|Pants|Shorts/.test(o.name); o.receiveShadow = false; o.frustumCulled = false;
       if (REAL_MODELS[p.model].ownHair && /Hair/.test(o.name)) { o.visible = false; return; }
       var tint = REAL_MODELS[p.model].tint || {}, key = Object.keys(tint).find(function(k){ return o.name.indexOf(k) >= 0; });
-      if (key) { o.material = o.material.clone(); o.material.color.set(dayTint(p, key, tint[key])); }
+      if (key) { o.material = o.material.clone(); wardMat(o, p, key, tint[key]); }
       return;
     }
     if (o.isSkinnedMesh) {
@@ -4870,16 +5283,16 @@ function updateRig(p, t, dt){
      so the shoe never ends up smaller than the foot inside it */
   if (p.footScale && r.b.LeftFoot && r.b.RightFoot) { r.b.LeftFoot.scale.setScalar(p.footScale); r.b.RightFoot.scale.setScalar(p.footScale); }
   var sit = ease(r.sit);
-  r.model.position.y = -(p.seatDrop || SEAT_DROP) * sit - (p.footDrop || 0) - (p.footFix || 0) * (1 - sit) + (p.seatFix || 0) * sit;
+  r.model.position.y = -(p.seatDrop || SEAT_DROP) * sit - (p.footDrop || 0) - (p.footFix || 0) * (1 - sit) + (p.seatFix || 0) * sit + (p.emoY || 0);
   r.proxy.scale.y = 1 - 0.3 * sit; r.proxy.position.y = 0.9 * (1 - 0.3 * sit);
-  r.root.rotation.y = p.heading + p.swivel;
+  r.root.rotation.y = p.heading + p.swivel + (p.emoYaw || 0);
   /* leaning back too far on the chair: the whole body tips, wobbles and comes back */
   var tilt = 0;
   if (p.act && p.act.n === "wobble") { var wu = t - p.act.t0; tilt = -0.2 * bump(wu, 0.05, p.act.dur - 0.5, 0.35) * (1 + 0.35 * Math.sin(wu * 13)); }
   r.root.rotation.x = tilt;
   /* standing still: the weight moves from one foot to the other */
   var standing = (p.state === "visit" || p.state === "stay" || (p.standW || 0) > 0.6) && !p.remote;
-  r.root.rotation.z = standing ? 0.022 * Math.sin(t * 0.42 + (p.mSeed || 0)) : 0;
+  r.root.rotation.z = (standing ? 0.022 * Math.sin(t * 0.42 + (p.mSeed || 0)) : 0) + (p.emoTilt || 0);
   r.root.updateMatrixWorld(true);
   _rq.copy(r.root.quaternion);
   var b = r.b, i, n;
@@ -4939,7 +5352,7 @@ function updateRig(p, t, dt){
   }
   var a = p.act;
   if (a) {
-    var u = t - a.t0, w = bump(u, 0, a.dur, 0.45);
+    var u = t - a.t0, w = bump(u, 0, a.dur, 0.45) * (1 - (p.emoMute || 0));
     if (w > 0.001) {
       var set = ACTS[a.n] || {};
       for (i = 0; i < ORDER.length; i++) {
@@ -5039,6 +5452,7 @@ function updateRig(p, t, dt){
   if (a && a.n === "eat" && p.lunchBox && lunchNow(p) === "desk" && !p.remote && b.Head) eatArm(p, t, a);
   /* carrying the fireplace box: both hands on it */
   if (p.trip && p.trip.carry && p.state === "walk" && !p.remote) carryArms(p, t);
+  emotePose(p, t, b, _rq);
   /* breathing */
   if (r.walkW < 0.5) { b.Spine2.rotation.x += 0.014 * Math.sin(t * 1.45 + (p.mSeed || 0)); }
   /* a laugh: head back, shoulders bouncing */
@@ -5202,7 +5616,7 @@ var POSTURE_FORCE = (/[?&]posture=(\w+)/.exec(location.search || "") || [])[1];
 /* which way they sit at world time t: a new pick every few minutes from a world schedule (the same on every
    screen, nothing for the director to step), and the plain way while they are not simply sitting */
 function postureAt(p, t){
-  var seated = p.state === "sit" && visAt(p, t) && !p.remote && !(rollAt(p, t) > 0.01) && !(p.act && p.act.n === "wobble" && t - p.act.t0 <= p.act.dur + 0.5) && !(standW(p, t) > 0.02);
+  var seated = p.state === "sit" && !p.emo && visAt(p, t) && !p.remote && !(rollAt(p, t) > 0.01) && !(p.act && p.act.n === "wobble" && t - p.act.t0 <= p.act.dur + 0.5) && !(standW(p, t) > 0.02);
   if (!seated) return null;
   if (POSTURE_FORCE && POSTURE[POSTURE_FORCE]) return POSTURE_FORCE;
   var h = SITS[p.id] || SITS._, key = "post" + p.id, k = gridAt(key, t, (h.every[0] + h.every[1]) / 2, 0.8);
@@ -9331,6 +9745,7 @@ function poseAgent(p, t, dt){
       }
     } else { r.sit = 0; smoothTurn(p, headAt(p, t), dt, 5); }
   }
+  emoteTick(p, t, dt);
   var kind = tr ? tr.kind : "";
   if (p.lunchBox) p.lunchBox.visible = st === "sit" && lunchNow(p) === "desk";
   if (p.lunchCard) { var away2 = (kind === "lunch" || kind === "meeting") && !tr.back; if (away2) cardFor(p, kind); p.lunchCard.visible = away2; }
@@ -10141,7 +10556,7 @@ function focusOn(p){
   cStatus.textContent = p.statusNow || p.status || "";
   askH.textContent = "Ask " + p.name;
   askIn.placeholder = "Ask " + p.name + " something";
-  renderLog(p); renderSugg(p);
+  renderLog(p); renderSugg(p); wardRender(p); emoteRender(p);
   card.hidden = false;
   ptile.hidden = false; pName.textContent = p.fullName || p.name;
   p.chip.scrollIntoView({ block:"nearest", inline:"nearest" });
@@ -11557,6 +11972,7 @@ function frame(){
   /* the world first (whole ticks up to this world second), then everyone is drawn from it */
   simTo(t);
   PEOPLE.forEach(function(p){ poseAgent(p, t, dt); });
+  bdayTick(t, dt);
   renderPerceive(t, dt);
   mark("agents", m0); m0 = performance.now();
   /* people off screen animate at a third of the rate */
