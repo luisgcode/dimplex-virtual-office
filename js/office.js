@@ -409,8 +409,9 @@ var WX_FIRST = wxFetch(); setInterval(wxFetch, 15 * 60 * 1000);
    each), written every morning by the GitHub Action in tools/world-news.mjs into world-news.json.
    Four news chats an hour: slot k opens at 9:00 + k * 15 min (32 slots, to 16:45), one story per slot (if a day has
    fewer stories, their extra chats, when there are any, fill the rest). Each chat is told once, and the five tellers take equal turns */
-/* 3 Dec (Luis): the news has to be talked about a lot. One news chat every 5 minutes (up to 96 a day: 32 stories with 3 chats each) */
-var WNEWS = null, WNEWS_USED = {}, WNEWS_SLOT0 = 9 * 3600, WNEWS_GAP = 5 * 60, WNEWS_SLOTS = 96, WNEWS_END = 17 * 3600;
+/* 10 Dec (Luis): every 5 minutes was too much, they told 5 stories in a row. One news chat every 15 minutes (32 a day),
+   and a slot nobody told within 10 minutes is dropped, so missed stories never pile up and come out back to back */
+var WNEWS = null, WNEWS_USED = {}, WNEWS_SLOT0 = 9 * 3600, WNEWS_GAP = 15 * 60, WNEWS_SLOTS = 32, WNEWS_LIFE = 10 * 60, WNEWS_END = 17 * 3600;
 var WNEWS_TELLERS = ["carla", "erica", "olivia", "stephanie", "debbie"];
 function wnewsToday(){
   if (!WNEWS || !SIM.day) return null;
@@ -429,7 +430,7 @@ function wnewsDue(t){
     for (var j = 0; j < it.chats.length; j++) {
       if (WNEWS_USED[i + "_" + j]) continue;
       var k = j * W.length + i, open = WNEWS_SLOT0 + k * WNEWS_GAP;
-      if (k < WNEWS_SLOTS && t >= open) out.push({ wk:i + "_" + j, lines:it.chats[j].slice(0, 3), open:open, teller:WNEWS_TELLERS[k % WNEWS_TELLERS.length] });
+      if (k < WNEWS_SLOTS && t >= open && t < open + WNEWS_LIFE) out.push({ wk:i + "_" + j, lines:it.chats[j].slice(0, 3), open:open, teller:WNEWS_TELLERS[k % WNEWS_TELLERS.length] });
       break;
     }
   });
