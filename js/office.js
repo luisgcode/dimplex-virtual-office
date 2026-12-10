@@ -6793,7 +6793,7 @@ function carryArms(p, t){
    Everyone at the office gets up, they stand in a ring in the aisle, do it for a minute or so, and go back. */
 var GAME = { day:-1, slots:[], k:0, cur:null };
 var GAME_KINDS = ["chat", "trivia", "stretch", "toast", "chat", "trivia"], GAME_C = new V3(0, 0, 3.5);
-var GAME_LABEL = { chat:"Chatting with the team in the hallway", trivia:"Product trivia in the hallway", stretch:"Group stretch in the hallway", toast:"Coffee toast with the team" };
+var GAME_LABEL = { chat:"Chatting with the team in the hallway", trivia:"Trivia in the hallway", stretch:"Group stretch in the hallway", toast:"Coffee toast with the team" };
 window.__game = function(){ var G2 = GAME.cur; return { slots:GAME.slots.map(function(x){ return fmtH(x.at / 3600) + " " + x.kind; }), k:GAME.k, ph:G2 && G2.ph, kind:G2 && G2.kind, team:G2 ? G2.team.map(function(q){ return q.id + ":" + q.state; }) : [] }; };
 function gameSlots(dk){
   if (GAME.day === dk) return;
@@ -6815,12 +6815,113 @@ var GAME_CHAT = [
   ["Has anyone tried the new place across the street?", "The sandwiches are huge.", "We should do a team lunch there.", "Next week, let's book it."],
   ["What's everyone watching these days?", "I just started a new series. No sleep.", "Send me the name!", "Same, I need something new."]
 ];
+/* the trivia bank: 3 questions per round, 2 rounds a day. The bank is shuffled once (the same order on every screen)
+   and each round takes the next 3, so nothing repeats for about 3 weeks of workdays. [question, answer, reaction] */
 var GAME_TRIVIA = [
-  ["Trivia time! Which of our flames uses real water mist?", "Opti-myst!", "Correct! Point for you."],
-  ["Next one. Which fireplace line has the most realistic logs and flame?", "Revillusion!", "Yes! Easy one."],
-  ["Last question. What do our baseboards do best?", "Keep the whole room warm all winter.", "Perfect answer. Everyone wins!"],
-  ["Bonus! What do we always say to fix first, the site or Plytix?", "Plytix first, always.", "You've been listening!"]
+  ["Which of our flames uses real water mist?", "Opti-myst!", "Correct! Point for you."],
+  ["Which fireplace line has the most realistic logs and flame?", "Revillusion!", "Yes! Easy one."],
+  ["What do we always fix first, the site or Plytix?", "Plytix first, always.", "You've been listening!"],
+  ["Which of our brands is the one from Quebec?", "Convectair!", "Exactly."],
+  ["Which of our brands started in Washington State?", "Cadet!", "Yes, out west."],
+  ["What does BTU stand for?", "British Thermal Unit.", "Look at you, engineer."],
+  ["How many watts in one kilowatt?", "A thousand.", "Too easy lol"],
+  ["What city is our office in?", "Cambridge, Ontario.", "Correct, home sweet home."],
+  ["What's the capital of Canada?", "Ottawa!", "Yes! Not Toronto lol"],
+  ["How many provinces does Canada have?", "Ten!", "And three territories. Nice."],
+  ["What's the smallest province in Canada?", "Prince Edward Island.", "Correct!"],
+  ["Which Canadian province has the most people?", "Ontario!", "Yes, that's us."],
+  ["What's the tallest mountain in Canada?", "Mount Logan!", "Wow, nobody gets that one."],
+  ["How many Great Lakes are there?", "Five!", "Correct, and we're close to two of them."],
+  ["Which Great Lake is the smallest by area?", "Lake Ontario.", "Yes! Our own lake."],
+  ["What year did Canada become a country?", "1867.", "Correct, Confederation!"],
+  ["Which animal is on the Canadian nickel?", "A beaver!", "Yes, the classic."],
+  ["What's on the Canadian loonie?", "A loon!", "That's why it's called that lol"],
+  ["What's the national winter sport of Canada?", "Hockey!", "Obviously."],
+  ["What's the most popular Christmas song ever sold?", "White Christmas, Bing Crosby.", "Correct! Old but gold."],
+  ["In Home Alone, where are the McCallisters flying to?", "Paris!", "Yes! And they forgot Kevin."],
+  ["How many reindeer pull Santa's sleigh, with Rudolph?", "Nine!", "Correct, Rudolph leads."],
+  ["Which country gave London the Trafalgar Square Christmas tree every year?", "Norway!", "Yes, every year since 1947."],
+  ["In the song, what did my true love give me on the fifth day?", "Five golden rings!", "Everyone sang that in their head lol"],
+  ["What's the name of the Grinch's dog?", "Max!", "Yes! Best character."],
+  ["Which plant do people kiss under at Christmas?", "Mistletoe!", "Correct, careful in the office lol"],
+  ["What holiday drink is made with milk, eggs and nutmeg?", "Eggnog!", "Yes, love it or hate it."],
+  ["Who wrote A Christmas Carol?", "Charles Dickens.", "Correct!"],
+  ["In Elf, what does Buddy put on his spaghetti?", "Maple syrup!", "Yes, and candy lol"],
+  ["What's the shortest day of the year called?", "The winter solstice.", "Correct, December 21 this year."],
+  ["What temperature is the same in Celsius and Fahrenheit?", "Minus forty.", "Yes! Hope we never feel it."],
+  ["At what temperature does water freeze in Fahrenheit?", "32 degrees.", "Correct!"],
+  ["What's the hottest planet in the solar system?", "Venus!", "Yes, not Mercury. Tricky one."],
+  ["How many planets in the solar system?", "Eight.", "Correct, sorry Pluto."],
+  ["What's the largest ocean?", "The Pacific.", "Yes!"],
+  ["What's the longest river in the world?", "The Nile.", "Correct, the Amazon is close."],
+  ["How many continents are there?", "Seven.", "Yes!"],
+  ["What's the largest country in the world?", "Russia.", "Correct, Canada is second!"],
+  ["Which country has the most lakes?", "Canada!", "Yes! More than every other country together."],
+  ["How many bones in the adult human body?", "206.", "Correct, science people!"],
+  ["What's the hardest natural material?", "Diamond.", "Yes!"],
+  ["What gas do plants breathe in?", "Carbon dioxide.", "Correct."],
+  ["What's H2O?", "Water lol", "Free point."],
+  ["What's the chemical symbol for gold?", "Au.", "Yes!"],
+  ["Who painted the Mona Lisa?", "Leonardo da Vinci.", "Correct!"],
+  ["How many strings on a standard guitar?", "Six.", "Yes!"],
+  ["Which band sang Bohemian Rhapsody?", "Queen!", "Correct, now it's stuck in my head."],
+  ["Which singer is known as the Queen of Pop?", "Madonna.", "Yes!"],
+  ["Which Canadian singer sang My Heart Will Go On?", "Celine Dion!", "Yes, from Quebec."],
+  ["Which Canadian rapper started on Degrassi?", "Drake!", "Correct lol"],
+  ["Which Canadian singer was discovered on YouTube as a kid?", "Justin Bieber.", "Yes, from Stratford, right next door."],
+  ["Which Canadian singer sang Summer of '69?", "Bryan Adams!", "Correct, now we all have it stuck lol"],
+  ["What's the most watched sport event in the US every year?", "The Super Bowl.", "Yes!"],
+  ["How many players on a hockey team on the ice, with the goalie?", "Six.", "Correct!"],
+  ["How many points is a touchdown worth?", "Six.", "Yes!"],
+  ["Who invented basketball, and where was he from?", "James Naismith, from Ontario!", "Yes!! Love that one."],
+  ["Which city has the CN Tower?", "Toronto!", "Too easy."],
+  ["How many minutes in a day?", "1,440.", "Wow, quick math."],
+  ["How many hours in a week?", "168.", "Correct!"],
+  ["Which planet has the most moons?", "Saturn.", "Yes, it passed Jupiter."],
+  ["What's the fastest land animal?", "The cheetah.", "Correct!"],
+  ["What's the largest mammal?", "The blue whale.", "Yes!"],
+  ["How many legs does a spider have?", "Eight.", "Correct!"],
+  ["What do bees make?", "Honey!", "Yes, and they work harder than us lol"],
+  ["Which fruit has its seeds on the outside?", "Strawberry!", "Correct!"],
+  ["What's the main ingredient in guacamole?", "Avocado!", "Yes, now I'm hungry."],
+  ["Which country is pizza from?", "Italy!", "Yes, pineapple debate later lol"],
+  ["Which country is sushi from?", "Japan!", "Correct."],
+  ["What's poutine made of?", "Fries, cheese curds and gravy.", "Yes! Best Canadian food."],
+  ["Which Canadian chain is famous for the double double?", "Tim Hortons!", "Obviously lol"],
+  ["What's a Timbit?", "A donut hole from Tim's.", "Correct!"],
+  ["Which famous Canadian treat has a coconut base and custard layer?", "Nanaimo bars!", "Yes! From BC."],
+  ["How many sides does a hexagon have?", "Six.", "Correct!"],
+  ["What's the square root of 144?", "Twelve.", "Yes!"],
+  ["What's 15% of 200?", "Thirty.", "Correct, good tip math."],
+  ["What does www stand for?", "World Wide Web.", "Yes!"],
+  ["What does PDF stand for?", "Portable Document Format.", "Correct, we make enough of them lol"],
+  ["What does SEO stand for?", "Search Engine Optimization.", "Yes, marketing team!"],
+  ["What does CTA mean on a web page?", "Call to action.", "Correct!"],
+  ["What does RGB stand for?", "Red, green, blue.", "Yes, designers know."],
+  ["What does CMYK stand for, the K part?", "Key, it's the black.", "Wow, correct!"],
+  ["Which company makes the iPhone?", "Apple!", "Free point."],
+  ["Which year did the first iPhone come out?", "2007.", "Correct!"],
+  ["What's the most visited website in the world?", "Google.", "Yes!"],
+  ["Which social network has the little blue bird logo, the old one?", "Twitter!", "Correct, now it's X."],
+  ["Which movie has the line, I'll be back?", "The Terminator.", "Yes! Arnold."],
+  ["Which movie won the first Oscar for Best Animated Feature?", "Shrek!", "Correct! Nobody knows that."],
+  ["What's the name of the snowman in Frozen?", "Olaf!", "Yes, some people are worth melting for."],
+  ["In which movie does Tim Allen accidentally become Santa?", "The Santa Clause!", "Yes!"],
+  ["Which film has a bus that can't go under 50 miles an hour?", "Speed!", "Correct, Keanu."],
+  ["Which TV show has a coffee shop called Central Perk?", "Friends!", "Yes, could it BE any easier lol"],
+  ["Which TV office is in Scranton?", "The Office, Dunder Mifflin.", "Correct, that's us without the paper."],
+  ["Which show has the Upside Down?", "Stranger Things.", "Yes!"],
+  ["What's the name of the coffee size between tall and venti at Starbucks?", "Grande.", "Correct!"]
 ];
+function triviaRound(){
+  /* which round: the workday number since Dec 10, 2026, and the 1st or 2nd trivia of today */
+  var d = SIM.day || {}, days = Math.round((Date.UTC(d.y || 2026, (d.mo || 12) - 1, d.d || 10) - Date.UTC(2026, 11, 10)) / 864e5);
+  var tn = Math.max(0, GAME.slots.slice(0, GAME.k).filter(function(x){ return x.kind === "trivia"; }).length - 1);
+  if (!triviaRound.order) { var r = seeded(20261210), o = GAME_TRIVIA.map(function(x, i){ return i; }); for (var i = o.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), x = o[i]; o[i] = o[j]; o[j] = x; } triviaRound.order = o; }
+  var o2 = triviaRound.order, N = o2.length, k0 = ((days * 2 + tn) * 3) % N, out = [];
+  for (var n = 0; n < 3; n++) out.push(GAME_TRIVIA[o2[((k0 + n) % N + N) % N]]);
+  return out.map(function(qa, n){ return [["Trivia time! ", "Next one. ", "Last question. "][n] + qa[0], qa[1], qa[2]]; });
+}
 var GAME_TOAST = ["To a great week, everyone!", "To the best team in the building!", "To all the boxes we moved today!", "To coffee, the real MVP!"];
 /* the script of each activity: [seconds after it starts, what happens] */
 function gameScript(G2, t){
@@ -6839,7 +6940,7 @@ function gameScript(G2, t){
     S.push([51, function(t2){ sayLater(host, "Okay, back to it. Good chat, team!", t2, 3); }]);
     S.push([55, null]);
   } else if (k === "trivia") {
-    var Q = GAME_TRIVIA.slice(); Q.splice(Math.floor(R() * Q.length), 1);
+    var Q = triviaRound();
     Q.forEach(function(qa, n){
       var b = 1 + n * 12;
       S.push([b, function(t2){ sayLater(host, qa[0], t2, 3.6); }]);
@@ -6847,7 +6948,7 @@ function gameScript(G2, t){
       S.push([b + 8, function(t2){ sayLater(host, qa[2], t2, 2.8); laugh(t2); }]);
     });
     var TE = Math.max(40, 1 + Q.length * 12);
-    S.push([TE, function(t2){ sayLater(host, "And that's the trivia! You all know your products.", t2, 3); laugh(t2); }]);
+    S.push([TE, function(t2){ sayLater(host, "And that's the trivia! Not bad, team.", t2, 3); laugh(t2); }]);
     S.push([TE + 4, function(t2){ var q = gamePick(G2, host); if (q) sayLater(q, choose(["Who's keeping score?", "I want a prize lol", "Harder questions next time!"]), t2, 2.8); }]);
     S.push([TE + 8, function(t2){ sayLater(host, choose(["Next week, harder ones. Promise.", "Prize is bragging rights.", "Okay, back to work, product experts."]), t2, 3); }]);
     S.push([Math.max(55, TE + 12), null]);
