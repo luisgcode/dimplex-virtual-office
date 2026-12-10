@@ -8240,13 +8240,25 @@ var EP = { day:-1, id:null, beats:[], k:0, cur:null, flood:0, taken:0, stack:nul
 var THERMO = { pos:new V3(-2.77, 1.42, 6.2), spot:new V3(-2.3, 0, 6.2), g:null };
 var EP_DATES = { 20261203:"printer", 20261204:"thermo", 20261207:"cake", 20261208:"coffee", 20261209:"mug", 20261210:"printer2" };
 var EP_TEST = ((location.search || "").match(/[?&]ep=(\w+)/) || [])[1];
-window.__ep = function(){ var C = EP.cur; return { eaten:EP.eaten, reveal:EP.reveal, cakeOn:!!(EP.cake && EP.cake.g.visible), id:EP.id, k:EP.k, n:EP.beats.length, cur:C ? fmtH(C.b.h) + " step " + C.i : null, flood:!!EP.flood, taken:!!EP.taken, h:+DAY.h.toFixed(3), says:SAYS.slice(-6).map(function(x){ return (x.p && x.p.id) + ": " + x.text; }), carla:BY.carla && BY.carla.state, sam:BY.itsam && BY.itsam.state }; };
+window.__ep = function(){ var C = EP.cur; return { missed:EP.missed, eaten:EP.eaten, reveal:EP.reveal, cakeOn:!!(EP.cake && EP.cake.g.visible), id:EP.id, k:EP.k, n:EP.beats.length, cur:C ? fmtH(C.b.h) + " step " + C.i : null, flood:!!EP.flood, taken:!!EP.taken, h:+DAY.h.toFixed(3), says:SAYS.slice(-6).map(function(x){ return (x.p && x.p.id) + ": " + x.text; }), carla:BY.carla && BY.carla.state, sam:BY.itsam && BY.itsam.state }; };
 function epOk(q, t){ return q && !q.remote && q.state === "sit" && !q.trip && visAt(q, t) && !q.chatWith && !q.answering && !(q.busyUntil > t) && !(rollAt(q, t) > 0) && !(q.act && (q.act.plan || q.act.n === "vcall")); }
 function epSlots(dk){
   if (EP.day === dk) return;
-  EP.day = dk; EP.k = 0; EP.cur = null; EP.flood = 0; EP.taken = 0; EP.eaten = 0; EP.reveal = false;
+  EP.day = dk; EP.k = 0; EP.missed = []; EP.cur = null; EP.flood = 0; EP.taken = 0; EP.eaten = 0; EP.reveal = false;
   EP.id = EP_TEST || EP_DATES[worldDateKey()] || null;
   EP.beats = EP.id && EP_SCRIPTS[EP.id] ? EP_SCRIPTS[EP.id].slice().sort(function(a, b){ return a.h - b.h; }) : [];
+}
+/* 10 Dec: someone in a beat is working from home or out today. Instead of losing the beat, someone free in the office
+   takes their part (never Luis or Allyson as a stand in, and never a visitor). Same pick on every screen (it uses R) */
+function epSub(b, t){
+  var out = b.who.filter(function(id){ var q = BY[id]; return !q || q.remote || homeNow(q); });
+  if (!out.length) return null;
+  var pool = PEOPLE.filter(function(q){ return !q.guest && !q.remote && q.id !== "luis" && q.id !== "allyson" && b.who.indexOf(q.id) < 0 && !homeNow(q); });
+  if (pool.length < out.length) return null;
+  var map = {};
+  out.forEach(function(id){ var k = Math.floor(R() * pool.length); map[id] = pool[k].id; pool.splice(k, 1); });
+  var sw = function(x){ return typeof x === "string" && map[x] ? map[x] : x; };
+  return { h:b.h, sub:true, who:b.who.map(sw), guest:b.guest, miss:b.miss, s:b.s.map(function(st){ return st.map(sw); }) };
 }
 function epIsPrinter(){ return EP.id === "printer" || EP.id === "printer2"; }
 function epPrinterDown(){ return epIsPrinter() && !EP.flood && EP.day === dayKey(); }
@@ -8270,8 +8282,9 @@ function epTick(t, dk){
   if (!C) {
     var b = EP.beats[EP.k]; if (!b) return;
     var at = b.h * 3600;
-    if (t > at + 1500) { EP.k++; if (b.miss) b.miss(t); return; }
+    if (t > at + 1500) { EP.k++; (EP.missed = EP.missed || []).push(fmtH(b.h) + " " + b.who.join("+")); if (b.miss) b.miss(t); return; }
     if (t < at || DAY.closed || DRILL.cur || RACE.cur || GAME.cur || teamCallNow()) return;
+    if (!b.sub) { var nb = epSub(b, t); if (nb) { b = EP.beats[EP.k] = nb; } }
     if (!b.who.every(function(id){ return epOk(BY[id], t); })) return;
     if (b.guest && (!BY[b.guest] || BY[b.guest].state !== "gone" || GUESTS.cur)) return;
     EP.k++;
