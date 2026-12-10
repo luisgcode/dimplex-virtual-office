@@ -1,8 +1,12 @@
 name: World news for the office
 on:
   schedule:
-    - cron: "30 10 * * 1-5"   # 5:30 am Toronto in winter, 6:30 am in summer, weekdays
-    - cron: "7 11,12,13 * * 1-5"   # backups: GitHub often runs the first one hours late; the writer skips if today is done
+    # the evening before each workday (Toronto 5 pm to 10 pm), so the news is ready when the office opens.
+    # GitHub often runs schedules hours late, so there are several; the writer skips when that day is already written
+    - cron: "7 22,23 * * 0-4"
+    - cron: "7 0,1,2,3 * * 1-5"
+    # morning safety net in case every evening run failed
+    - cron: "7 11,13 * * 1-5"
   workflow_dispatch:
   push:
     branches: [main]

@@ -5887,6 +5887,10 @@ function chatter(a, b, t, casualOnly){
 
 /* ---------- chats with a rare small bubble ---------- */
 var chats = [];
+/* 10 Dec (Luis): the office has to feel alive. When no chat has shown bubbles for a few seconds, the next person who
+   decides something prefers to talk to a neighbour, so a visible conversation starts about every 20 seconds */
+var CHATQ = { end:0, gap:6 };
+window.__chatq = CHATQ;
 /* what someone says out loud is world state: it comes from the director's chats and SAYS, so sayAt(p, t) is the
    same on every screen (season small talk and Pixel included). A line that is only a look on one screen would go
    to p.fxSay / FXSAYS, which never feed back into the world. */
@@ -5946,6 +5950,7 @@ function startChat(a, b, t, dur, lines){
   }
   a.met[b.id] = (a.met[b.id] || 0) + 1; b.met[a.id] = (b.met[a.id] || 0) + 1;
   chats.push({ a:a, b:b, t0:t, dur:dur, bubbles:talky, lines:lines });
+  if (talky) { CHATQ.end = Math.max(CHATQ.end, t + dur); CHATQ.log = (CHATQ.log || []).concat([[Math.round(t), a.id, b.id, lines[0]]]).slice(-40); }
   if (b.id === "luis" && luisDeepWork(b)) moodShift(b, -0.2, "I got pulled out of the zone");
   else moodShift(b, 0.08, "I just had a good chat with " + a.name);
   moodShift(a, 0.08, "I just had a good chat with " + b.name);
@@ -6086,8 +6091,9 @@ function decide(p, t){
     if (sc > bs) { bs = sc; best = q; }
   }
   var newsy = !withdrawn && wnewsMine(p, t) ? 3 : 0;
+  var quiet = t > CHATQ.end + CHATQ.gap && !chats.some(function(c){ return c.bubbles; }) && !p.guest && DAY.h > 8.3 && DAY.h < 17.2 && !lunchNow(p) ? 4 : 0;
   if (best && !withdrawn) opts.push({ k:"visit", s:bs * 0.45 + newsy * 0.5, q:best });
-  if (nbs.length && !withdrawn) { var tq = pickByAff(p, nbs); opts.push({ k:"talk", s:n.social * w.shop * 1.1 * sociable * (0.7 + 0.3 * aff(p, tq)) + rand(0, 0.3) + newsy, q:tq }); }
+  if (nbs.length && !withdrawn) { var tq = pickByAff(p, nbs); opts.push({ k:"talk", s:n.social * w.shop * 1.1 * sociable * (0.7 + 0.3 * aff(p, tq)) + rand(0, 0.3) + newsy + quiet, q:tq }); }
   /* Carla checks on anyone who seems down */
   /* Carla checks on someone who seems down, but rarely and never the same person twice within the hour */
   if (p.id === "carla" && R() < 0.25) PEOPLE.forEach(function(q){
@@ -8903,8 +8909,8 @@ function simAgent(p, t, dt){
       var pc = p.plan.call; pc.done = true;
       if (DAY.h - pc.at < 0.2) { p.typeOn = false; p.mouseOn = false; startAct(p, "call", t, pc.dur); p.act.plan = true; p.decideAt = t + pc.dur + 2; }
     } else if (t >= p.decideAt && !p.act && !p.chatWith && !p.visitor && !p.answering) {
-      /* calmer office: a decision every 16 to 32 seconds */
-      p.decideAt = t + rand(16, 32);
+      /* a decision every 16 to 32 seconds, sooner while nobody is talking (10 Dec: livelier office) */
+      p.decideAt = t + (t > CHATQ.end + CHATQ.gap ? rand(7, 14) : rand(16, 32));
       decide(p, t);
     }
     if (p.state === "sit") {
@@ -11114,7 +11120,7 @@ function resetWorld(){
     SIM.rng = wrng("director");
     if (!BASE_KEYS) { BASE_KEYS = {}; ALL.forEach(function(p){ var k = {}; Object.keys(p).forEach(function(n){ k[n] = 1; }); BASE_KEYS[p.id] = k; }); }
     ALL.forEach(function(p){ var bk = BASE_KEYS[p.id]; Object.keys(p).forEach(function(n){ if (!bk[n] && !KEEP_KEYS[n]) p[n] = undefined; }); });
-    chats = []; SAYS.length = 0; CHAT_RECENT.length = 0; WATCHN.n = 0; WATCHN.used = {}; WATCHN.last = 0; WATCHN.am = 0; WATCHN.pm = 0; OFFICE_EV.length = 0; POI = [];
+    chats = []; CHATQ.end = 0; SAYS.length = 0; CHAT_RECENT.length = 0; WATCHN.n = 0; WATCHN.used = {}; WATCHN.last = 0; WATCHN.am = 0; WATCHN.pm = 0; OFFICE_EV.length = 0; POI = [];
     KNOW = {}; KNOWFROM = {}; RIT_DONE = {}; WNEWS_USED = {}; perceive.wx = undefined; chatter.retry = false;
     HUDDLE.next = 0; HUDDLE.on = null; GUESTS.next = 0; GUESTS.cur = null;
     MISHAP.next = 0; MISHAP.cur = null; MISHAP.book.down = false; MISHAP.book.backAt = 0;

@@ -1,5 +1,5 @@
 /* Curious news of the day for the office chats.
-   Runs every morning (GitHub Action .github/workflows/world-news.yml): reads a few feeds of light, curious news,
+   Runs the evening before each workday (GitHub Action .github/workflows/world-news.yml): reads a few feeds of light, curious news,
    asks Claude to keep up to 5 stories people talk about (shows, movies, celebrities, music) and write
    one short chat for each one,
    and writes world-news.json. The office reads that file once and tells each story once, at its own hour.
@@ -45,9 +45,18 @@ async function readFeed(url) {
   } catch { return []; }
 }
 
-const torontoDate = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
-/* 9 Dec: GitHub runs the schedule hours late, so there are backup runs. If today's news is already written, stop here (no API call) */
-try { if (!process.argv.includes("--force") && JSON.parse(readFileSync(new URL("../world-news.json", import.meta.url), "utf8")).date === torontoDate()) { console.log("Today's news is already written."); process.exit(0); } } catch (e) {}
+/* the workday this news is for. 10 Dec: GitHub runs the morning schedule hours late (news landed at 10 am, 2 pm, even
+   5 pm), so the news is now written the evening before: after 4 pm Toronto it is for the next workday, and a weekend
+   run writes Monday's. The office already has it when it opens at 8 */
+const torontoNow = () => { const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map((x) => [x.type, x.value])); return { y: +p.year, m: +p.month, d: +p.day, h: +p.hour }; };
+const newsDate = () => {
+  const n = torontoNow(), dt = new Date(Date.UTC(n.y, n.m - 1, n.d));
+  if (n.h >= 16) dt.setUTCDate(dt.getUTCDate() + 1);
+  while (dt.getUTCDay() === 0 || dt.getUTCDay() === 6) dt.setUTCDate(dt.getUTCDate() + 1);
+  return dt.toISOString().slice(0, 10);
+};
+/* backup runs: if that day's news is already written, stop here (no API call) */
+try { if (!process.argv.includes("--force") && JSON.parse(readFileSync(new URL("../world-news.json", import.meta.url), "utf8")).date === newsDate()) { console.log("The news for " + newsDate() + " is already written."); process.exit(0); } } catch (e) {}
 
 const stories = (await Promise.all(FEEDS.map(readFeed))).flat();
 for (let i = stories.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [stories[i], stories[j]] = [stories[j], stories[i]]; }
@@ -93,6 +102,6 @@ for (const p of picked) {
   items.push({ title: s.title, source: s.source, chats });
   if (items.length >= MAX) break;
 }
-const out = { date: torontoDate(), items };
+const out = { date: newsDate(), items };
 console.log(JSON.stringify(out, null, 2));
 if (!process.argv.includes("--dry")) writeFileSync(new URL("../world-news.json", import.meta.url), JSON.stringify(out, null, 2) + "\n");
