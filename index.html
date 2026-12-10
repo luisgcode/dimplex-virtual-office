@@ -2912,7 +2912,7 @@ function dayRand(p, salt){
   var r = seeded((key * 7919 + hs * 104729) % 2147483646 + 1); r(); r(); return r();
 }
 /* days at home, only when Luis asks (YYYY-MM-DD: ids) */
-var WFH_DAYS = { "2026-11-17":["olivia"], "2026-12-09":["erica","allyson","carla"] };
+var WFH_DAYS = { "2026-11-17":["olivia"], "2026-12-09":["erica","allyson","carla"], "2026-12-10":["erica"] };
 /* out of office days, only when Luis asks (YYYY-MM-DD: ids). Away all day, shown as Out of office */
 var OOO_DAYS = {};
 function oooToday(p){ var o = OOO_DAYS[dateKeyStr()]; return !!o && o.indexOf(p.id) >= 0; }
