@@ -589,6 +589,7 @@ body > header{display:none !important}
 .pview[data-away="1"] .live{display:none}
 
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.aw-cd{margin:10px 0 6px;padding:12px 10px;border-radius:12px;background:linear-gradient(135deg,#1d1440,#3b1f6e);color:#fff;text-align:center;box-shadow:0 4px 14px rgba(40,20,90,.25)}.aw-cd-l{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}.aw-cd-n{display:block;margin-top:4px;font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;color:#ffd257;text-shadow:0 0 12px rgba(255,210,87,.45)}
 </style>
 
 </head>
@@ -3541,7 +3542,7 @@ function simSeason(t){
   if (t < SEASONW.next || t <= SEASONW.until) return;
   var CAKEDAY = EP.id === "cake" && EP.day === dayKey() && DAY.h >= 8.4 && DAY.h < 16.6;
   var COFDAY = EP.id === "coffee" && EP.day === dayKey() && DAY.h >= 8.2 && DAY.h < 16.6;
-  var MUGD = EP.id === "mug" && EP.day === dayKey() && DAY.h >= 8.2 && DAY.h < 16.6;
+  var MUGD = (EP.id === "mug" || EP.id === "printer2") && EP.day === dayKey() && DAY.h >= 8.2 && DAY.h < 16.6;
   SEASONW.next = t + (CAKEDAY ? rand(6, 10) : MUGD ? rand(30, 50) : rand(35, 75));
   var who = PEOPLE.filter(function(q){ return q.state === "sit" && !q.guest && !(MUGD && q.remote) && visAt(q, t) && !q.chatWith && !sayAt(q, t) && !q.answering; });
   if (!who.length || teamCallNow() || chats.some(function(c){ return c.bubbles; })) return;
@@ -3596,6 +3597,20 @@ function simSeason(t){
     if (a0.id === "olivia") MG = MG.filter(function(x){ return !/Olivia|mug/i.test(x[0] + x[1]); });
     var MG2 = MG.filter(function(x){ return CHAT_RECENT.indexOf("mg:" + x[0]) < 0; }); if (!MG2.length) { CHAT_RECENT = CHAT_RECENT.filter(function(k){ return k.indexOf("mg:") !== 0; }); MG2 = MG; }
     var pk3 = choose(MG2); CHAT_RECENT.push("mg:" + pk3[0]); text = pk3[0]; reply = pk3[1]; if (!b0) { var nb2 = near.filter(function(q){ return q.id !== "olivia" && q !== a0; }); if (nb2.length) b0 = choose(nb2); } SEASONW.mg = t + rand(45, 70);
+  }
+  /* Dec 10 episode: the printer is down again, the topic of the day */
+  var PR2DAY = EP.id === "printer2" && EP.day === dayKey() && DAY.h >= 8.2 && DAY.h < 16.6;
+  if (PR2DAY && t >= (SEASONW.pr || 0)) {
+    var PRL = EP.flood ? [["The printer works!", "And it printed last week too lol"], ["Four hundred brochures now.", "Very prepared lol"], ["Did Carla get her certificates?", "At the very bottom lol"], ["214 jobs. All at once.", "Poor printer lol"],
+         ["My printout from nine finally came out.", "Seven hours later lol"], ["Should we put a sign on the printer?", "Please don't send 214 jobs lol"], ["Same time next Thursday?", "Please no lol"], ["Sam saved us again.", "Two weeks in a row lol"]]
+      : [["Is the printer still orange?", "Still orange lol"], ["Didn't Sam fix it last week?", "He did. It lasted a week lol"], ["Printer update?", "No printer update lol"], ["I sent one page. One.", "Still inside lol"],
+         ["Déjà vu, right?", "Same printer, same light lol"], ["Did anyone get a printout today?", "Not a single page lol"], ["I can see the orange light from here.", "Don't look at it lol"], ["Carla needs those certificates.", "Poor Carla lol"],
+         ["Maybe the printer hates Thursdays.", "Relatable lol"], ["Is it warming up again?", "Forever warming up lol"], ["Tray 5? We don't have a tray 5.", "That's what I said lol"], ["Who's calling Sam?", "Carla already did lol"],
+         ["How many trips to the printer today?", "I lost count lol"], ["Did you try turning it off and on?", "Debbie did. And talked to it lol"], ["The printer is winning again.", "Two weeks undefeated lol"], ["Should we write the certificates by hand?", "Not with my handwriting lol"],
+         ["The upstairs printer?", "They're using ours lol"], ["What does the screen say now?", "Warming up lol"], ["Last week the brochures, this week the certificates.", "Classic December lol"], ["I'm not even sending anything today.", "Smart lol"]];
+    if (DAY.h >= 13.4 && !EP.flood) PRL = PRL.concat([["214 jobs in the queue??", "Someone is printing a book lol"], ["Is Sam still at the printer?", "Clearing the queue lol"], ["What if it prints everything at once?", "Stand back lol"]]);
+    var PR3 = PRL.filter(function(x){ return CHAT_RECENT.indexOf("pr:" + x[0]) < 0; }); if (!PR3.length) { CHAT_RECENT = CHAT_RECENT.filter(function(k){ return k.indexOf("pr:") !== 0; }); PR3 = PRL; }
+    var pk4 = choose(PR3); CHAT_RECENT.push("pr:" + pk4[0]); text = pk4[0]; reply = pk4[1]; if (!b0 && near.length) b0 = choose(near); SEASONW.pr = t + rand(45, 70);
   }
   sayLater(a0, text, t, 2.4);
   if (b0) sayLater(b0, reply, t + 3.6, 2.4);
@@ -6488,6 +6503,17 @@ function chatter(a, b, t, casualOnly){
       add(1.2, "cf8", [["Did you see that line for coffee?", "How many coffees since it got fixed?", "We need a note on that machine."], ["Biggest line of the year lol", "Two. Making up for lost time lol", "Push the button at the back lol"], ["Worth it lol", "Same lol", "With a big arrow lol"]]);
     }
   }
+  /* Dec 10 episode: desk chats about the printer being down again */
+  if (EP.id === "printer2" && EP.day === dayKey() && !a.remote && !b.remote && !a.guest && !b.guest && DAY.h >= 8.2 && DAY.h < 16.6) {
+    if (!EP.flood) {
+      add(2, "pr1", [["Is the printer down again?", "Did you see the printer? Orange again.", "Any news on the printer?"], ["Again lol", "Same as last week lol", "Still orange lol"], ["Classic lol", "Poor Carla lol", "Somebody call Sam lol"]]);
+      add(1.6, "pr2", [["I walked to the printer for nothing.", "I sent a page this morning.", "I tried the printer again."], ["Anything?", "And?", "Any luck?"], ["Nothing lol", "Still inside lol", "It blinked at me lol"]]);
+      add(1.6, "pr3", [["Didn't Sam fix it last week?", "Do you think it's the same problem?", "Why does it always break on a Thursday?"], ["It lasted a week lol", "Same light, same problem lol", "It hates Thursdays lol"], ["True lol", "Classic lol", "Relatable lol"]]);
+      add(1.5, "pr5", [["Carla really needs those certificates.", "Did Carla get anything printed?", "How is Carla holding up?"], ["Not a single page lol", "Not yet lol", "She's very calm lol"], ["Poor Carla lol", "Soon lol", "Hero lol"]]);
+    } else {
+      add(3, "pr4", [["The printer works again!", "Did you hear what it printed?", "Carla got her certificates!"], ["And last week's brochures lol", "Two hundred brochures, again lol", "At the very bottom lol"], ["Classic lol", "Of course lol", "Happy ending lol"]]);
+    }
+  }
   /* Dec 9 episode: desk chats about Olivia's lost blue mug */
   if (EP.id === "mug" && EP.day === dayKey() && !a.remote && !b.remote && !a.guest && !b.guest && DAY.h >= 8.2 && DAY.h < 16.6) {
     if (!EP.reveal) {
@@ -8885,7 +8911,7 @@ function itfixDue(T, next){
 var EP = { day:-1, id:null, beats:[], k:0, cur:null, flood:0, taken:0, stack:null };
 /* the office thermostat, on the left wall near the entrance (the Dec 4 episode is about it) */
 var THERMO = { pos:new V3(-2.77, 1.42, 6.2), spot:new V3(-2.3, 0, 6.2), g:null };
-var EP_DATES = { 20261203:"printer", 20261204:"thermo", 20261207:"cake", 20261208:"coffee", 20261209:"mug" };
+var EP_DATES = { 20261203:"printer", 20261204:"thermo", 20261207:"cake", 20261208:"coffee", 20261209:"mug", 20261210:"printer2" };
 var EP_TEST = ((location.search || "").match(/[?&]ep=(\w+)/) || [])[1];
 window.__ep = function(){ var C = EP.cur; return { eaten:EP.eaten, reveal:EP.reveal, cakeOn:!!(EP.cake && EP.cake.g.visible), id:EP.id, k:EP.k, n:EP.beats.length, cur:C ? fmtH(C.b.h) + " step " + C.i : null, flood:!!EP.flood, taken:!!EP.taken, h:+DAY.h.toFixed(3), says:SAYS.slice(-6).map(function(x){ return (x.p && x.p.id) + ": " + x.text; }), carla:BY.carla && BY.carla.state, sam:BY.itsam && BY.itsam.state }; };
 function epOk(q, t){ return q && !q.remote && q.state === "sit" && !q.trip && visAt(q, t) && !q.chatWith && !q.answering && !(q.busyUntil > t) && !(rollAt(q, t) > 0) && !(q.act && (q.act.plan || q.act.n === "vcall")); }
@@ -8895,7 +8921,8 @@ function epSlots(dk){
   EP.id = EP_TEST || EP_DATES[worldDateKey()] || null;
   EP.beats = EP.id && EP_SCRIPTS[EP.id] ? EP_SCRIPTS[EP.id].slice().sort(function(a, b){ return a.h - b.h; }) : [];
 }
-function epPrinterDown(){ return EP.id === "printer" && !EP.flood && EP.day === dayKey(); }
+function epIsPrinter(){ return EP.id === "printer" || EP.id === "printer2"; }
+function epPrinterDown(){ return epIsPrinter() && !EP.flood && EP.day === dayKey(); }
 /* where a walk goes: a spot and what to face */
 function epWhere(q, w, off){
   if (w === "printer") { var pr = LIFE.printers[1]; return { spot:pr.spot.clone().add(new V3(off || 0, 0, 0)), face:pr.g.position.clone() }; }
@@ -8970,7 +8997,7 @@ function epDraw(t){
   if (!THERMO.g && typeof scene !== "undefined") thermoBuild();
   cakeDraw();
   mugDraw();
-  if (EP.id !== "printer" || !LIFE.printers.length) { if (EP.stack) EP.stack.visible = false; return; }
+  if (!epIsPrinter() || !LIFE.printers.length) { if (EP.stack) EP.stack.visible = false; return; }
   var pr1 = LIFE.printers[1];
   if (!EP.stack) { EP.stack = add(G.box, M("#f4f3ee", { roughness:0.75 }), 0.21, 0.1, 0.28, 0, 0.7, -0.3, pr1.g, false); EP.stack.userData.dyn = true; EP.stack.visible = false; }
   LIFE.printers.forEach(function(pr){
@@ -9177,6 +9204,50 @@ EP_SCRIPTS.coffee = EP_SCRIPTS.coffee.concat([
   { h:15.45, who:["debbie", "erica"], s:[["say", "erica", "Debbie! I heard you fixed the coffee!"], ["say", "debbie", "One button at the back. That's it.", 3.0], ["say", "erica", "We all walked past it all day lol"], ["say", "debbie", "A hundred times lol"], ["say", "erica", "You deserve the first cup lol"]] },
   { h:16.1, who:["carla", "luis"], s:[["say", "carla", "I bought coffee for everyone at lunch, and then it got fixed lol", 3.4], ["say", "luis", "Two coffees today then."], ["say", "carla", "Double coffee day lol"], ["say", "luis", "Best kind of day lol"]] }
 ]).sort(function(a, b){ return a.h - b.h; });
+/* Dec 10 episode (Luis): the printer is down AGAIN, a week after Sam fixed it. Carla needs the awards
+   certificates. Payoff 3:40: Sam clears the queue and it prints last week's 200 brochures again. */
+EP_SCRIPTS.printer2 = [
+  { h:8.22, who:["debbie", "olivia"], s:[["walk", "debbie", "printer", 8, "Printing the morning report"], ["back", "debbie"], ["say", "olivia", "Got it?"], ["say", "debbie", "The orange light is back lol"], ["say", "olivia", "Oh no. Not again lol"]] },
+  { h:8.38, who:["carla", "stephanie"], s:[["say", "carla", "Please tell me the printer works today."], ["say", "stephanie", "Debbie says the orange light is back."], ["say", "carla", "I have the awards certificates to print!", 3.2], ["say", "stephanie", "Of course you do lol"]] },
+  { h:8.45, who:["luis", "olivia"], s:[["walk", "luis", "printer", 9, "Checking the printer"], ["back", "luis"], ["say", "olivia", "Well?"], ["say", "luis", "Same blinking as last week. Exactly the same lol", 3.2]] },
+  { h:8.6, who:["erica", "allyson"], s:[["say", "erica", "Didn't Sam fix the printer last week?"], ["say", "allyson", "He did. It lasted a week lol"], ["say", "erica", "A whole week. New record lol"]] },
+  { h:9.6, who:["carla", "debbie"], s:[["walk", "carla", "printer", 10, "Printing the awards certificates"], ["back", "carla"], ["say", "debbie", "Anything?"], ["say", "carla", "It says warming up. It said that last week too lol", 3.2]] },
+  { h:9.8, who:["stephanie", "olivia"], s:[["say", "stephanie", "Déjà vu, right?"], ["say", "olivia", "Same printer, same light, same us lol"], ["say", "stephanie", "Same Thursday feeling lol"]] },
+  { h:10.05, who:["olivia", "erica"], s:[["walk", "olivia", "printer", 8, "Waiting for a printout"], ["back", "olivia"], ["say", "erica", "Printout?"], ["say", "olivia", "Printing... in its dreams lol"]] },
+  { h:8.75, who:["debbie", "stephanie"], s:[["say", "debbie", "Okay, nobody touch the printer until after the awards.", 3.2], ["say", "stephanie", "Deal. Awards first, printer later lol"]] },
+  { h:9.4, who:["stephanie", "debbie"], s:[["say", "stephanie", "What a reveal! Now back to the printer drama lol", 3.2], ["say", "debbie", "Still orange. I checked on the way back lol"]] },
+  { h:10.3, who:["stephanie", "carla"], s:[["walk", "stephanie", "printer", 9, "Trying the printer again"], ["back", "stephanie"], ["say", "carla", "Any change?"], ["say", "stephanie", "It blinked faster. Is that good?", 3.0], ["say", "carla", "Nobody knows lol"]] },
+  { h:10.7, who:["erica", "allyson"], s:[["walk", "erica", "printer", 4, "Sending a printout on the way to a meeting"], ["arrive", "erica"], ["say", "erica", "I'll get it after my meeting!"], ["back", "erica"], ["say", "allyson", "Brave lol"]] },
+  { h:10.9, who:["olivia", "debbie"], s:[["say", "olivia", "I printed a single page at nine."], ["say", "debbie", "Is it out?"], ["say", "olivia", "It's somewhere inside, thinking about it lol", 3.2]] },
+  { h:11.1, who:["carla", "olivia"], s:[["walk", "carla", "printer", 12, "Refilling the printer paper", "fixprinter"], ["back", "carla"], ["say", "carla", "Paper in every tray. Now it wants tray 5.", 3.2], ["say", "olivia", "There is no tray 5 lol"], ["say", "carla", "I know lol"]] },
+  { h:11.3, who:["luis", "stephanie"], s:[["say", "luis", "Same problem as last week, same day of the week.", 3.0], ["say", "stephanie", "Maybe it hates Thursdays."], ["say", "luis", "Relatable lol"]] },
+  { h:11.5, who:["allyson", "carla"], s:[["say", "allyson", "Carla, is the upstairs printer working?"], ["say", "carla", "I asked. They're using ours lol"], ["say", "allyson", "Which doesn't work lol"]] },
+  { h:11.7, who:["debbie", "luis"], s:[["walk", "debbie", "printer", 10, "Turning the printer off and on", "fixprinter"], ["back", "debbie"], ["say", "luis", "Off and on?"], ["say", "debbie", "Off, on, and a little talk lol"]] },
+  { h:11.9, who:["olivia", "stephanie"], s:[["say", "olivia", "Should we just write the certificates by hand?", 3.0], ["say", "stephanie", "With nice handwriting?"], ["say", "olivia", "Mine is not nice lol"]] },
+  { h:12.15, who:["carla", "erica"], s:[["say", "carla", "I'm calling IT again. Same ticket, round two.", 3.2], ["say", "erica", "Tell Sam we missed him lol"]] },
+  { h:12.4, who:["olivia", "luis"], s:[["say", "olivia", "Luis, want to try the printer again? Last time you almost had it.", 3.4], ["say", "luis", "Almost is generous lol"], ["walk", "luis", "printer", 11, "Taking another look at the printer", "fixprinter"], ["back", "luis"], ["say", "olivia", "And?"], ["say", "luis", "It blinked at me. Twice lol"]] },
+  { h:12.75, who:["stephanie", "debbie"], s:[["say", "stephanie", "How many people walked to the printer today?"], ["say", "debbie", "All of us. Some twice lol"], ["say", "stephanie", "And how many pages came out?"], ["say", "debbie", "Zero lol"]] },
+  { h:13.0, who:["carla", "debbie"], s:[["say", "carla", "Sam's coming after lunch. Same as last week.", 3.0], ["say", "debbie", "Same time, same printer lol"], ["say", "carla", "He's going to laugh at us lol"]] },
+  { h:13.2, who:["erica", "allyson"], s:[["walk", "erica", "printer", 6, "Checking on a printout"], ["back", "erica"], ["say", "allyson", "Got your agenda?"], ["say", "erica", "From this morning? No lol"]] },
+  { h:13.4, who:["olivia", "carla"], s:[["walk", "olivia", "printer", 8, "Looking at the printer screen"], ["back", "olivia"], ["say", "carla", "What does the screen say?"], ["say", "olivia", "Printing job 1 of 214 lol"], ["say", "carla", "214?? lol"]] },
+  { h:13.6, who:["carla", "stephanie"], s:[["say", "carla", "Who sent 214 jobs to the printer?"], ["say", "stephanie", "Not me! I sent one!"], ["say", "carla", "Everyone sent one, apparently lol"]] },
+  { h:13.8, who:["luis", "debbie"], s:[["say", "luis", "214 jobs. Is someone printing a book?"], ["say", "debbie", "A very long book lol"], ["say", "luis", "Maybe it's a holiday novel lol"]] },
+  { h:14.05, who:["carla", "erica"], guest:"itsam", s:[["walk", "itsam", "printer", 30, "Fixing the printer, again", "fixprinter"], ["arrive", "itsam"], ["walk", "carla", "printer", 24, "Watching Sam fix the printer", null, 0.65], ["arrive", "carla"], ["back", "carla"], ["say", "carla", "Sam says hi. And sorry lol"], ["say", "erica", "Sorry for what?"], ["say", "carla", "He'll explain lol"]] },
+  { h:14.3, who:["debbie", "olivia"], s:[["say", "debbie", "Is it fixed?"], ["say", "olivia", "Sam says it's clearing the queue."], ["say", "debbie", "All 214? lol"], ["say", "olivia", "All 214 lol"]] },
+  { h:14.5, who:["stephanie", "carla"], s:[["walk", "stephanie", "printer", 8, "Checking the printer"], ["back", "stephanie"], ["say", "carla", "Still clearing?"], ["say", "stephanie", "Job 40 of 214. We're getting there lol"]] },
+  { h:14.7, who:["luis", "allyson"], s:[["say", "allyson", "Luis, do you know what's in the queue?"], ["say", "luis", "Sam says some of it is from last week.", 3.0], ["say", "allyson", "Last week?? lol"]] },
+  { h:14.9, who:["olivia", "debbie"], s:[["say", "olivia", "If last week is in the queue... the brochures?", 3.2], ["say", "debbie", "Oh no. The two hundred brochures? lol"], ["say", "olivia", "Carla is going to love this lol"]] },
+  { h:15.1, who:["carla", "stephanie"], s:[["walk", "carla", "printer", 10, "Waiting for the awards certificates"], ["back", "carla"], ["say", "stephanie", "Certificates?"], ["say", "carla", "Not yet. Job 150 lol"]] },
+  { h:15.3, who:["erica", "allyson"], s:[["say", "erica", "Should we all stand back from the printer?"], ["say", "allyson", "Safety distance lol"], ["say", "erica", "I'm serious lol"]] },
+  { h:15.6, who:["carla", "debbie", "olivia"], miss:function(t){ if (!EP.flood) EP.flood = t; EP.taken = t; },
+    s:[["do", function(t){ EP.flood = t; }], ["wait", 4], ["say", "debbie", "Wait... it's printing!"], ["say", "carla", "My certificates!!"],
+       ["walk", "carla", "printer", 40, "Picking up the printouts"], ["arrive", "carla"], ["wait", 38], ["do", function(t){ EP.taken = t; BY.carla.carryPaper = true; }], ["back", "carla"],
+       ["say", "carla", "Two hundred brochures. From last week. AGAIN lol", 3.4], ["say", "olivia", "And the certificates?"], ["say", "carla", "At the very bottom lol"]] },
+  { h:15.85, who:["carla", "olivia"], s:[["do", function(){ BY.carla.carryPaper = true; }], ["walk", "carla", "olivia", 7, "Handing out printouts"], ["arrive", "carla"], ["say", "carla", "Here's yours. From nine this morning lol"], ["say", "olivia", "A classic lol"], ["back", "carla"]] },
+  { h:15.95, who:["luis", "stephanie"], s:[["say", "luis", "So we have four hundred brochures now."], ["say", "stephanie", "For one event lol"], ["say", "luis", "Very prepared lol"]] },
+  { h:16.2, who:["debbie", "carla"], s:[["say", "debbie", "Same time next Thursday?"], ["say", "carla", "Please no lol"], ["say", "debbie", "I'll warm up the printer lol"]] },
+  { h:16.4, who:["erica", "allyson"], s:[["walk", "erica", "printer", 5, "Picking up a printout"], ["arrive", "erica"], ["say", "erica", "My agenda! Seven hours later!"], ["do", function(){ BY.erica.carryPaper = true; }], ["back", "erica"], ["say", "allyson", "Right on time lol"]] }
+];
 /* Dec 9 episode: Olivia's blue mug (the one from coffee day) goes missing, the whole office searches, it was in the dishwasher */
 EP_SCRIPTS.mug = [
   { h:8.2, who:["olivia", "debbie"], s:[["say", "olivia", "Has anyone seen my blue mug? It was right here."], ["say", "debbie", "The nice one from yesterday?"], ["say", "olivia", "That one. Blue, white handle."], ["say", "debbie", "It'll turn up lol"]] },
@@ -9456,7 +9527,7 @@ function renderLife(t, dt){
     /* printout in hand on the way back */
     if (p.carryPaper && p.state !== "sit") { if (b) { b.RightHand.getWorldPosition(LIFE.sheet.position); LIFE.sheet.position.y -= 0.04; LIFE.sheet.rotation.set(1.2, p.heading, 0); LIFE.sheet.visible = true; } }
     /* the stack of brochures from the printer payoff: thick, carried flat */
-    if (p.id === "carla") { var stk = p.carryPaper && EP.id === "printer" && EP.taken && WT() - EP.taken < 120; LIFE.sheet.scale.y = stk ? 22 : 1; if (stk && p.state !== "sit") LIFE.sheet.rotation.set(0, p.heading, 0); }
+    if (p.id === "carla") { var stk = p.carryPaper && epIsPrinter() && EP.taken && WT() - EP.taken < 120; LIFE.sheet.scale.y = stk ? 22 : 1; if (stk && p.state !== "sit") LIFE.sheet.rotation.set(0, p.heading, 0); }
     /* the cup goes back down after a sip, a little off from where it was */
     if (p.act && p.act.n === "sip" && p.state === "sit") p.lastSipR = p.act;
     if (p.lastSipR && p.act !== p.lastSipR && p.cup && p.cupBase && !(MISHAP.cur && MISHAP.cur.cup === p.cup)) { var cs = (p.lastSipR.t0 * 7.13 + p.idx) % 1; p.lastSipR = null; p.cup.position.set(p.cupBase.x - 0.06 + 0.12 * cs, p.cupBase.y, p.cupBase.z - 0.05 + 0.09 * ((cs * 3.7) % 1)); }
@@ -10814,7 +10885,7 @@ var PETS = {
 function goatCard(){
   var L = goatLeader(), who = awHideBoard() ? "Hidden until the reveal" : L ? (BY[L.id] ? BY[L.id].name : L.id) + ", " + L.n + " points" : "Nobody yet";
   PETS.goat = { tag:"The prize", no:"", img:"img/goat-trophy.jpg", name:"The GOAT Trophy", role:"1st place in the missions tournament takes it home", wide:true, tall:true,
-    rows:[["First place now", who], ["When", "Thursday, December 10 at 10 am, together at the office"]] };
+    rows:[["First place now", who], ["When", "Thursday, December 10 at 9 am, together at the office"]] };
   petCard(true, "goat");
 }
 function petCard(on, id){
@@ -10903,7 +10974,7 @@ function chalScores(raw){
   var sc = {}; chalPlayers().forEach(function(q){ sc[q.id] = 0; });
   /* everyone in the photo gets the points, not only the one who sent it */
   CH.st.done.forEach(function(d){ (d.team || [d.who]).forEach(function(id){ sc[id] = (sc[id] || 0) + d.pts; }); });
-  /* after the reveal (Dec 10, 10 am) the award points are part of the table; raw = missions only, for the reveal itself */
+  /* after the reveal (Dec 10, 9 am) the award points are part of the table; raw = missions only, for the reveal itself */
   if (!raw && typeof AW_LIVE !== "undefined" && AW_LIVE && AW.final && awRevealed()) { var ad = awAwardPoints(AW.ballots); Object.keys(ad).forEach(function(id){ sc[id] = (sc[id] || 0) + ad[id]; }); }
   return chalPlayers().map(function(q){ return { p:q, n:sc[q.id] || 0 }; }).sort(function(a, b){ return b.n - a.n || a.p.name.localeCompare(b.p.name); });
 }
@@ -11038,7 +11109,15 @@ function chalRender(){
     /* voting closed: the final table is the end of the awards reveal, so it stays hidden until you watch it */
     var hb = el("div", "ms"); hb.appendChild(el("span", "ms-label", "Awards 2026"));
     hb.appendChild(el("p", "ms-title", "The final table is hidden"));
-    if (!awRevealed()) hb.appendChild(el("p", "ms-meta", awState() !== "closed" ? "Last day! The table is hidden so the final is a surprise. Photos and votes are open until midnight. The winners and the final table are revealed together at the office on Thursday, December 10 at 10 am." : "The tournament is over. The winners and the final table are revealed together at the office on Thursday, December 10 at 10 am."));
+    if (!awRevealed()) { /* Luis, Dec 10: a live countdown to the reveal so anyone who opens Missions sees how long is left */
+      var cdw = el("div", "aw-cd"); cdw.appendChild(el("span", "aw-cd-l", "Final results in"));
+      var cdn = el("span", "aw-cd-n", ""); cdn.setAttribute("aria-live", "off"); cdw.appendChild(cdn); hb.appendChild(cdw);
+      var cdTick = function(){ if (!cdn.isConnected) { clearInterval(cdIv); return; } var ms = AW_REVEAL - Date.now();
+        if (ms <= 0) { clearInterval(cdIv); cdn.textContent = "Now!"; setTimeout(function(){ if (cdn.isConnected) chalRender(); }, 1500); return; }
+        var sec = Math.floor(ms / 1000), d = Math.floor(sec / 86400), hh = Math.floor(sec % 86400 / 3600), mm = Math.floor(sec % 3600 / 60), ss = sec % 60, z = function(n){ return (n < 10 ? "0" : "") + n; };
+        cdn.textContent = (d ? d + "d " : "") + z(hh) + ":" + z(mm) + ":" + z(ss); };
+      var cdIv = setInterval(cdTick, 1000); setTimeout(cdTick, 0); }
+    if (!awRevealed()) hb.appendChild(el("p", "ms-meta", awState() !== "closed" ? "Last day! The table is hidden so the final is a surprise. Photos and votes are open until midnight. The winners and the final table are revealed together at the office on Thursday, December 10 at 9 am." : "The tournament is over. The winners and the final table are revealed together at the office on Thursday, December 10 at 9 am."));
     else {
       hb.appendChild(el("p", "ms-meta", "The awards are in. Watch the results to see who won and the final table."));
       var wb0 = el("button", "go", "Watch the results"); wb0.type = "button"; wb0.addEventListener("click", function(){ chalShow(false); wrapShow(); }); hb.appendChild(wb0);
@@ -11077,7 +11156,7 @@ function chalRender(){
   /* one rules card: the countdown on top, then the 3 rules, all in the same style so nothing competes */
   var left = chalDaysLeft(), rc = el("div", "rules"), rt = el("div", "r-top");
   rt.appendChild(el("b", "", left > 1 ? left + " days left" : left === 1 ? "Last day!" : "The tournament is over"));
-  rt.appendChild(el("span", "", left ? "Last day to send photos: Dec 9, 2026, until midnight. Winners revealed together at the office on Thursday, Dec 10 at 10 am. Most points wins." : "No more photos. Winners revealed together at the office on Thursday, Dec 10 at 10 am."));
+  rt.appendChild(el("span", "", left ? "Last day to send photos: Dec 9, 2026, until midnight. Winners revealed together at the office on Thursday, Dec 10 at 9 am. Most points wins." : "No more photos. Winners revealed together at the office on Thursday, Dec 10 at 9 am."));
   rc.appendChild(rt);
   var ru = el("ul");
   function rule(h, t){ var li = el("li"); li.appendChild(el("b", "", h)); li.appendChild(document.createTextNode(" " + t)); ru.appendChild(li); }
@@ -11579,8 +11658,8 @@ var AW = {
    start. Before Dec 13 everyone can open the board, read how it works and look at the gallery, but not vote.
    Voting can be tried early only on a local copy or with ?awtest=1 */
 var AW_OPEN = new Date(2026, 11, 3, 0, 0, 0).getTime(), AW_CLOSE = new Date(2026, 11, 10, 0, 0, 0).getTime();
-/* the reveal: Thursday Dec 10 at 10 am (moved from 11 am on 9 Dec, Luis), watched together at the office */
-var AW_REVEAL = new Date(2026, 11, 10, 10, 0, 0).getTime();
+/* the reveal: Thursday Dec 10 at 9 am (moved from 11 am on 9 Dec, Luis), watched together at the office */
+var AW_REVEAL = new Date(2026, 11, 10, 9, 0, 0).getTime();
 /* Luis, 7 Dec: the standings are hidden from Wednesday Dec 9 (last day) until each person watches the reveal */
 var AW_HIDE = new Date(2026, 11, 9, 0, 0, 0).getTime();
 /* test mode only on a local copy (never on the public site): try voting, and ?awclosed=1 for the simulated results */
@@ -11588,7 +11667,7 @@ var AW_TEST = !/[?&]awtest=0/.test(location.search || "") && /^(127\.0\.0\.1|loc
 /* votes live in Supabase since 3 Dec (voting opened early, Luis): false would block voting on the public site */
 var AW_DB_READY = true;
 /* live votes (3 Dec, Luis): saved in Supabase (award_votes, nobody can read it). award_ballots() says who voted in which
-   category, and the choice only from Dec 10 at 10 am Toronto. Your own picks are remembered in this browser to show them */
+   category, and the choice only from Dec 10 at 9 am Toronto. Your own picks are remembered in this browser to show them */
 var AW_LIVE = AW_DB_READY && !AW_TEST && !!SB;
 AW.ballots = {}; AW.final = false;
 function awMineLoad(){ try { return JSON.parse(localStorage.getItem("awards_mine_2026")) || {}; } catch (e) { return {}; } }
@@ -11613,7 +11692,7 @@ function awSchedule(){
   var tb = el("ol", "aw-sched"), now = Date.now();
   [["Until Wed, Dec 9", "Last day to send mission photos and play the games (until midnight).", CHAL_END + 86400000 + 5 * 3600000],
    ["Now to Wed, Dec 9", "Vote for the best photos and the best players. Votes are secret, nobody sees them until the reveal.", AW_CLOSE],
-   ["Thu, Dec 10 at 10 am", "We watch the results together at the office: the awards, the champion and the final table.", AW_REVEAL + 3 * 3600000]
+   ["Thu, Dec 10 at 9 am", "We watch the results together at the office: the awards, the champion and the final table.", AW_REVEAL + 3 * 3600000]
   ].forEach(function(r, k){
     var li = el("li", now > r[2] ? "past" : ""); li.appendChild(el("b", "", r[0])); li.appendChild(el("span", "", r[1])); tb.appendChild(li);
   });
@@ -11795,7 +11874,6 @@ function awTabs(){
 }
 function awRender(){
   awLeftRender(); awBody.textContent = ""; awTabs();
-  if (AW_TEST) awBody.appendChild(el("p", "warn", "Test version: votes are saved only in this browser." + (awState() === "soon" ? " Voting really opens on December 13; you can try it now." : "")));
   if (AW.tab === "gallery") return awGallery();
   if (AW.tab === "results") return awResults();
   if (awCanVote() && !AW.voter) return awWho();
@@ -12128,14 +12206,14 @@ function awResults(){
   if (!awRevealed()) {
     var wt = el("div", "ms"); wt.appendChild(el("span", "ms-label", "Awards 2026"));
     wt.appendChild(el("p", "ms-title", "Voting is closed"));
-    wt.appendChild(el("p", "ms-meta", "The winners are revealed together at the office on Thursday, December 10 at 10 am."));
+    wt.appendChild(el("p", "ms-meta", "The winners are revealed together at the office on Thursday, December 10 at 9 am."));
     awBody.appendChild(wt); return;
   }
   /* closed: only the final result. Never who voted for whom, and no vote counts */
   var v = awVotes(), photos = awPhotos();
   if (AW_SIM) awBody.appendChild(el("p", "warn", "Simulation: voting closed, with made-up votes from everyone. Nothing here is real."));
   var box = el("div", "ms"); box.appendChild(el("span", "ms-label", "Awards 2026"));
-  box.appendChild(el("p", "ms-title", "The winners")); box.appendChild(el("p", "ms-meta", "Voting closed on " + awClose() + ". Revealed together at the office on Thursday, December 10 at 10 am."));
+  box.appendChild(el("p", "ms-title", "The winners")); box.appendChild(el("p", "ms-meta", "Voting closed on " + awClose() + ". Revealed together at the office on Thursday, December 10 at 9 am."));
   var wb = el("button", "go", awSeen() ? "Watch it again" : "Watch the results"); wb.type = "button"; wb.addEventListener("click", function(){ wrapShow(); }); box.appendChild(wb);
   awBody.appendChild(box);
   if (!awSeen()) { box.querySelector(".ms-title").textContent = "The results are ready"; box.querySelector(".ms-meta").textContent = "Voting is closed. Watch the results to see the winners and the final table."; return; }
