@@ -590,6 +590,7 @@ body > header{display:none !important}
 
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 .aw-cd{margin:10px 0 6px;padding:12px 10px;border-radius:12px;background:linear-gradient(135deg,#1d1440,#3b1f6e);color:#fff;text-align:center;box-shadow:0 4px 14px rgba(40,20,90,.25)}.aw-cd-l{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}.aw-cd-n{display:block;margin-top:4px;font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;color:#ffd257;text-shadow:0 0 12px rgba(255,210,87,.45)}
+.chal .gameover{background:linear-gradient(135deg,#2a1d55,#6b2a86 60%,#a8324f);border:none;text-align:center;align-items:center;color:#fff;box-shadow:0 6px 18px rgba(60,20,110,.35)}.chal .gameover .ms-label{color:#ffd257}.chal .gameover .ms-meta{color:#f1e9ff}.chal .gameover .go-conf{font-size:26px;letter-spacing:6px}.chal .final-tb{margin-top:14px;width:100%}.chal .final-tb td,.chal .final-tb th{padding-left:10px;padding-right:10px}.chal .final-tb tr.champ td{padding-top:10px;padding-bottom:10px;background:linear-gradient(90deg,rgba(255,210,87,.22),rgba(255,210,87,.05))}.chal .final-tb tr.champ td .pn{font-size:22px;font-weight:800;color:#ffd257}.chal .final-tb tr.champ td.n{font-size:20px;font-weight:800;color:#ffd257}.chal .final-tb tr.champ td.rk{font-size:22px}.chal .final-tb td.rk{font-size:16px}
 </style>
 
 </head>
@@ -3451,9 +3452,8 @@ function buildSeason(){
     [-1, 1].forEach(function(sd){ rod(new V3(0.3, 1.03, sd * 0.02), new V3(0.26, 1.25, sd * 0.1)); rod(new V3(0.28, 1.15, sd * 0.06), new V3(0.36, 1.22, sd * 0.09)); rod(new V3(0.26, 1.25, sd * 0.1), new V3(0.18, 1.3, sd * 0.12)); });
     rod(new V3(-0.23, 0.66, 0), new V3(-0.3, 0.74, 0));
     rd.traverse(function(o){ o.userData.dyn = true; });
-    /* stockings on a small garland under the logo, right half */
-    garland([new V3(0.05, 1.52, -3.98), new V3(1.15, 1.52, -3.98)], 0.04);
-    [0.2, 0.47, 0.74, 1.01].forEach(function(x, k){
+    /* stockings on a small garland under the logo: removed Dec 10 (Luis), they covered the Missions board */
+    [].forEach(function(x, k){
       var sg = new T.Group(); sg.position.set(x, 1.47, -3.95); scene.add(sg);
       var col = M(k % 2 ? "#f4f1ea" : "#c8101f", { roughness:0.9 }), cuff = M(k % 2 ? "#c8101f" : "#f4f1ea", { roughness:1 });
       add(G.box, col, 0.09, 0.2, 0.03, 0, -0.12, 0, sg, false); add(G.box, col, 0.14, 0.07, 0.03, 0.025, -0.235, 0, sg, false); add(G.box, cuff, 0.1, 0.05, 0.035, 0, -0.01, 0, sg, false);
@@ -11076,6 +11076,7 @@ document.getElementById("chalClose").addEventListener("click", function(){ chalS
 window.addEventListener("keydown", function(e){ if (e.key === "Escape" && !chalEl.hidden) { if (CH.view) { CH.view = null; chalRender(); } else chalShow(false); } });
 function chalRender(){
   var Lf = document.getElementById("chalLeft"), B = document.getElementById("chalBody");
+  var GAMEOVER = typeof awRevealed === "function" && awRevealed(), FINAL = null;
   /* the refresh every 20 s redraws the same view: keep where the person was reading. A new view starts at the top */
   var cols = B.closest(".ch-cols") || B.parentNode;
   var vkey = CH.view ? JSON.stringify(CH.view) : "list", same = CH.lastView === vkey;
@@ -11097,7 +11098,7 @@ function chalRender(){
   var th0 = el("thead"); th0.appendChild(hd); tb.appendChild(th0); var bd = el("tbody");
   var moves = chalMoves();
   chalScores().forEach(function(r, i){
-    var tr = el("tr", r.n > 0 && CH.leaders.indexOf(r.p.id) >= 0 ? "lead crown" : ""), rk = el("td", "rk", String(i + 1)), mvn = moves[r.p.id] || 0;
+    var tr = el("tr", (r.n > 0 && CH.leaders.indexOf(r.p.id) >= 0 ? "lead crown" : "") + (GAMEOVER && i === 0 ? " champ" : "")), rk = el("td", "rk", GAMEOVER && i < 3 ? ["🥇", "🥈", "🥉"][i] : String(i + 1)), mvn = GAMEOVER ? 0 : (moves[r.p.id] || 0);
     if (mvn) { var ar = el("span", "mv " + (mvn > 0 ? "up" : "down"), mvn > 0 ? "▲" : "▼"); ar.title = mvn > 0 ? "Moved up" : "Moved down"; ar.setAttribute("aria-label", ar.title); rk.appendChild(ar); }
     tr.appendChild(rk); /* a click on a name lists the missions that person completed, so anyone can see where the points came from */
     var nt = el("td"), nb = el("button", "pn", r.p.name); nb.type = "button"; nb.setAttribute("aria-label", "Missions completed by " + r.p.name);
@@ -11123,7 +11124,13 @@ function chalRender(){
       var wb0 = el("button", "go", "Watch the results"); wb0.type = "button"; wb0.addEventListener("click", function(){ chalShow(false); wrapShow(); }); hb.appendChild(wb0);
     }
     Lf.appendChild(hb);
-  } else Lf.appendChild(tb);
+  } else {
+    /* Luis, Dec 10: after the reveal the game is over, only the final table and the results to watch again */
+    if (GAMEOVER) { tb.className = "final-tb"; var go0 = el("div", "ms gameover"); go0.appendChild(el("span", "go-conf", "🎉 🏆 🎊")); go0.appendChild(el("span", "ms-label", "Missions 2026 · Final standings")); go0.appendChild(el("p", "ms-title", "The game is over")); go0.appendChild(el("p", "ms-meta", "This is how we finished. Thanks for playing!"));
+      var wb1 = el("button", "go", "Watch the final wrap"); wb1.type = "button"; wb1.addEventListener("click", function(){ chalShow(false); wrapShow(); }); go0.appendChild(wb1); FINAL = [go0, tb]; }
+    else Lf.appendChild(tb);
+  }
+  if (!GAMEOVER) {
   Lf.appendChild(el("h3", "sec", "Achieved"));
   if (!CH.st.done.length) Lf.appendChild(el("p", "empty", "Nothing achieved yet."));
   var seenImg = {};
@@ -11137,11 +11144,20 @@ function chalRender(){
     bt.addEventListener("click", function(){ CH.view = { kind:"proof", i:i }; chalRender(); });
     Lf.appendChild(bt);
   });
+  }
   /* right: the missions, how it works, sending a photo, a proof, or the review */
   if (CH.view && CH.view.kind === "send") return chalSendForm(B, CH.view.id);
   if (CH.view && CH.view.kind === "proof") return chalProof(B, CH.view.i);
   if (CH.view && CH.view.kind === "person") return chalPerson(B, CH.view.id);
   if (CH.view && CH.view.kind === "review") return chalReview(B);
+  if (GAMEOVER && FINAL) { B.appendChild(FINAL[0]); B.appendChild(FINAL[1]); return; }
+  if (GAMEOVER) {
+    var gb = el("div", "ms gameover"); gb.appendChild(el("span", "go-conf", "🎉 🏆 🎊")); gb.appendChild(el("span", "ms-label", "Missions 2026"));
+    gb.appendChild(el("p", "ms-title", "The game is over"));
+    gb.appendChild(el("p", "ms-meta", awSeen() ? "The missions are closed. The final table is on the left: this is how we finished. Thanks for playing!" : "The missions are closed. Watch the results to see the winners and the final table."));
+    var wb2 = el("button", "go", awSeen() ? "Watch the final wrap" : "Watch the results"); wb2.type = "button"; wb2.addEventListener("click", function(){ chalShow(false); wrapShow(); }); gb.appendChild(wb2);
+    B.appendChild(gb); return;
+  }
   if (CHAL_ADMIN) {
     var rv = el("button", "go ghost", "Review photos (" + CH.st.subs.length + ")"); rv.type = "button";
     rv.addEventListener("click", function(){ CH.view = { kind:"review" }; chalRender(); }); B.appendChild(rv);
@@ -11572,7 +11588,7 @@ var MRACE = { skip:{ allyson:1, marissa:1 }, col:["#3d6fb0","#d0802c","#b83c4c",
   var face = new T.Mesh(G.plane, new T.MeshBasicMaterial({ map:tex, toneMapped:false })); face.scale.set(0.24, 0.17, 1); face.position.z = 0.012; face.userData.dyn = true; gr.add(face);
   /* narrower than the "?" hit box so the two never overlap */
   var hitM = new T.Mesh(G.plane, new T.MeshBasicMaterial({ visible:false })); hitM.scale.set(0.26, 0.42, 1); hitM.position.set(-0.02, 0, 0.02); gr.add(hitM);
-  MRACE.hit = hitM;
+  MRACE.hit = hitM; MRACE.gr = gr;
 })();
 var mraceEl = document.getElementById("race"), mraceBoard = document.getElementById("raceBoard"), mraceSlider = document.getElementById("raceSlider"), mraceSpeed = document.getElementById("raceSpeed"), mracePlay = document.getElementById("racePlay");
 var MRACE_ROW = 44;
@@ -12480,9 +12496,12 @@ function awBoardDraw(){
   var frame = add(G.box, M("#2b3038", { roughness:0.5 }), 0.27, 0.2, 0.02, 0, 0, 0, gr, false); frame.userData.dyn = true;
   var face = new T.Mesh(G.plane, new T.MeshBasicMaterial({ map:tex, toneMapped:false })); face.scale.set(0.24, 0.17, 1); face.position.z = 0.012; face.userData.dyn = true; gr.add(face);
   var hitM = new T.Mesh(G.plane, new T.MeshBasicMaterial({ visible:false })); hitM.scale.set(0.26, 0.42, 1); hitM.position.set(0.02, 0, 0.02); gr.add(hitM);
-  AW.board = { c:c, g:c.getContext("2d"), tex:tex }; AW.hit = hitM;
+  AW.board = { c:c, g:c.getContext("2d"), tex:tex }; AW.hit = hitM; AW.gr = gr;
   awBoardDraw();
 })();
+/* Luis, Dec 10: after the reveal only the Missions board stays on the wall (no voting board, no race chart) */
+(function(){ function off(){ if (MRACE.gr) MRACE.gr.visible = false; MRACE.hit = null; if (AW.gr) AW.gr.visible = false; AW.hit = null; }
+  var ms = AW_REVEAL - Date.now(); if (ms <= 0) off(); else if (ms < 864e5) setTimeout(off, ms); })();
 window.__aw = { open:function(){ awShow(true); }, st:AW, wrap:function(){ wrapShow(); } };
 mraceSlider.addEventListener("input", function(){ mraceStop(); MRACE.i = +mraceSlider.value; mraceDraw(MRACE.i); });
 document.getElementById("raceClose").addEventListener("click", function(){ mraceShow(false); });
@@ -12686,7 +12705,9 @@ var WALL_PHOTOS = [
   { id:"bb26", img:"img/team-plants.jpg", px:[1100, 467], z:-3.12, y:1.82, w:0.38, name:"Bad Bunny Halloween 2026", role:"The Dimplex team at the office" },
   { id:"arcade", img:"img/team-arcade.jpg", px:[560, 995], z:-2.66, y:1.62, w:0.2, name:"Arcade day", role:"The Dimplex team out of the office" },
   /* 27 Nov (Luis): his photo with Sherif, the hardest mission so far */
-  { id:"sherif", img:"img/luis-sherif.jpg", px:[768, 1024], z:-2.33, y:1.86, w:0.17, name:"Luis and Sherif", role:"A photo with Sherif, just the two of them. The hardest mission so far" }
+  { id:"sherif", img:"img/luis-sherif.jpg", px:[768, 1024], z:-2.33, y:1.86, w:0.17, name:"Luis and Sherif", role:"A photo with Sherif, just the two of them. The hardest mission so far" },
+  /* Dec 10 (Luis): the champion, her box mission photo */
+  { id:"champ26", img:"img/debbie-champion.jpg", px:[576, 1024], z:-3.1, y:1.45, w:0.24, name:"Debbie, Missions Champion 2026", role:"Winner of the GOAT Trophy, Office Missions 2026" }
 ];
 var PHOTO_HITS = [];
 WALL_PHOTOS.forEach(function(ph){
