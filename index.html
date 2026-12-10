@@ -10814,7 +10814,7 @@ var PETS = {
 function goatCard(){
   var L = goatLeader(), who = awHideBoard() ? "Hidden until the reveal" : L ? (BY[L.id] ? BY[L.id].name : L.id) + ", " + L.n + " points" : "Nobody yet";
   PETS.goat = { tag:"The prize", no:"", img:"img/goat-trophy.jpg", name:"The GOAT Trophy", role:"1st place in the missions tournament takes it home", wide:true, tall:true,
-    rows:[["First place now", who], ["When", "Thursday, December 10 at 11 am, together at the office"]] };
+    rows:[["First place now", who], ["When", "Thursday, December 10 at 10 am, together at the office"]] };
   petCard(true, "goat");
 }
 function petCard(on, id){
@@ -10903,7 +10903,7 @@ function chalScores(raw){
   var sc = {}; chalPlayers().forEach(function(q){ sc[q.id] = 0; });
   /* everyone in the photo gets the points, not only the one who sent it */
   CH.st.done.forEach(function(d){ (d.team || [d.who]).forEach(function(id){ sc[id] = (sc[id] || 0) + d.pts; }); });
-  /* after the reveal (Dec 10, 11 am) the award points are part of the table; raw = missions only, for the reveal itself */
+  /* after the reveal (Dec 10, 10 am) the award points are part of the table; raw = missions only, for the reveal itself */
   if (!raw && typeof AW_LIVE !== "undefined" && AW_LIVE && AW.final && awRevealed()) { var ad = awAwardPoints(AW.ballots); Object.keys(ad).forEach(function(id){ sc[id] = (sc[id] || 0) + ad[id]; }); }
   return chalPlayers().map(function(q){ return { p:q, n:sc[q.id] || 0 }; }).sort(function(a, b){ return b.n - a.n || a.p.name.localeCompare(b.p.name); });
 }
@@ -11038,7 +11038,7 @@ function chalRender(){
     /* voting closed: the final table is the end of the awards reveal, so it stays hidden until you watch it */
     var hb = el("div", "ms"); hb.appendChild(el("span", "ms-label", "Awards 2026"));
     hb.appendChild(el("p", "ms-title", "The final table is hidden"));
-    if (!awRevealed()) hb.appendChild(el("p", "ms-meta", awState() !== "closed" ? "Last day! The table is hidden so the final is a surprise. Photos and votes are open until midnight. The winners and the final table are revealed together at the office on Thursday, December 10 at 11 am." : "The tournament is over. The winners and the final table are revealed together at the office on Thursday, December 10 at 11 am."));
+    if (!awRevealed()) hb.appendChild(el("p", "ms-meta", awState() !== "closed" ? "Last day! The table is hidden so the final is a surprise. Photos and votes are open until midnight. The winners and the final table are revealed together at the office on Thursday, December 10 at 10 am." : "The tournament is over. The winners and the final table are revealed together at the office on Thursday, December 10 at 10 am."));
     else {
       hb.appendChild(el("p", "ms-meta", "The awards are in. Watch the results to see who won and the final table."));
       var wb0 = el("button", "go", "Watch the results"); wb0.type = "button"; wb0.addEventListener("click", function(){ chalShow(false); wrapShow(); }); hb.appendChild(wb0);
@@ -11077,7 +11077,7 @@ function chalRender(){
   /* one rules card: the countdown on top, then the 3 rules, all in the same style so nothing competes */
   var left = chalDaysLeft(), rc = el("div", "rules"), rt = el("div", "r-top");
   rt.appendChild(el("b", "", left > 1 ? left + " days left" : left === 1 ? "Last day!" : "The tournament is over"));
-  rt.appendChild(el("span", "", left ? "Last day to send photos: Dec 9, 2026, until midnight. Winners revealed together at the office on Thursday, Dec 10 at 11 am. Most points wins." : "No more photos. Winners revealed together at the office on Thursday, Dec 10 at 11 am."));
+  rt.appendChild(el("span", "", left ? "Last day to send photos: Dec 9, 2026, until midnight. Winners revealed together at the office on Thursday, Dec 10 at 10 am. Most points wins." : "No more photos. Winners revealed together at the office on Thursday, Dec 10 at 10 am."));
   rc.appendChild(rt);
   var ru = el("ul");
   function rule(h, t){ var li = el("li"); li.appendChild(el("b", "", h)); li.appendChild(document.createTextNode(" " + t)); ru.appendChild(li); }
@@ -11579,8 +11579,8 @@ var AW = {
    start. Before Dec 13 everyone can open the board, read how it works and look at the gallery, but not vote.
    Voting can be tried early only on a local copy or with ?awtest=1 */
 var AW_OPEN = new Date(2026, 11, 3, 0, 0, 0).getTime(), AW_CLOSE = new Date(2026, 11, 10, 0, 0, 0).getTime();
-/* the reveal: Thursday Dec 10 at 11 am (moved from 11 on 3 Dec), watched together at the office */
-var AW_REVEAL = new Date(2026, 11, 10, 11, 0, 0).getTime();
+/* the reveal: Thursday Dec 10 at 10 am (moved from 11 am on 9 Dec, Luis), watched together at the office */
+var AW_REVEAL = new Date(2026, 11, 10, 10, 0, 0).getTime();
 /* Luis, 7 Dec: the standings are hidden from Wednesday Dec 9 (last day) until each person watches the reveal */
 var AW_HIDE = new Date(2026, 11, 9, 0, 0, 0).getTime();
 /* test mode only on a local copy (never on the public site): try voting, and ?awclosed=1 for the simulated results */
@@ -11588,7 +11588,7 @@ var AW_TEST = !/[?&]awtest=0/.test(location.search || "") && /^(127\.0\.0\.1|loc
 /* votes live in Supabase since 3 Dec (voting opened early, Luis): false would block voting on the public site */
 var AW_DB_READY = true;
 /* live votes (3 Dec, Luis): saved in Supabase (award_votes, nobody can read it). award_ballots() says who voted in which
-   category, and the choice only from Dec 10 at 11 am Toronto. Your own picks are remembered in this browser to show them */
+   category, and the choice only from Dec 10 at 10 am Toronto. Your own picks are remembered in this browser to show them */
 var AW_LIVE = AW_DB_READY && !AW_TEST && !!SB;
 AW.ballots = {}; AW.final = false;
 function awMineLoad(){ try { return JSON.parse(localStorage.getItem("awards_mine_2026")) || {}; } catch (e) { return {}; } }
@@ -11613,7 +11613,7 @@ function awSchedule(){
   var tb = el("ol", "aw-sched"), now = Date.now();
   [["Until Wed, Dec 9", "Last day to send mission photos and play the games (until midnight).", CHAL_END + 86400000 + 5 * 3600000],
    ["Now to Wed, Dec 9", "Vote for the best photos and the best players. Votes are secret, nobody sees them until the reveal.", AW_CLOSE],
-   ["Thu, Dec 10 at 11 am", "We watch the results together at the office: the awards, the champion and the final table.", AW_REVEAL + 3 * 3600000]
+   ["Thu, Dec 10 at 10 am", "We watch the results together at the office: the awards, the champion and the final table.", AW_REVEAL + 3 * 3600000]
   ].forEach(function(r, k){
     var li = el("li", now > r[2] ? "past" : ""); li.appendChild(el("b", "", r[0])); li.appendChild(el("span", "", r[1])); tb.appendChild(li);
   });
@@ -12128,14 +12128,14 @@ function awResults(){
   if (!awRevealed()) {
     var wt = el("div", "ms"); wt.appendChild(el("span", "ms-label", "Awards 2026"));
     wt.appendChild(el("p", "ms-title", "Voting is closed"));
-    wt.appendChild(el("p", "ms-meta", "The winners are revealed together at the office on Thursday, December 10 at 11 am."));
+    wt.appendChild(el("p", "ms-meta", "The winners are revealed together at the office on Thursday, December 10 at 10 am."));
     awBody.appendChild(wt); return;
   }
   /* closed: only the final result. Never who voted for whom, and no vote counts */
   var v = awVotes(), photos = awPhotos();
   if (AW_SIM) awBody.appendChild(el("p", "warn", "Simulation: voting closed, with made-up votes from everyone. Nothing here is real."));
   var box = el("div", "ms"); box.appendChild(el("span", "ms-label", "Awards 2026"));
-  box.appendChild(el("p", "ms-title", "The winners")); box.appendChild(el("p", "ms-meta", "Voting closed on " + awClose() + ". Revealed together at the office on Thursday, December 10 at 11 am."));
+  box.appendChild(el("p", "ms-title", "The winners")); box.appendChild(el("p", "ms-meta", "Voting closed on " + awClose() + ". Revealed together at the office on Thursday, December 10 at 10 am."));
   var wb = el("button", "go", awSeen() ? "Watch it again" : "Watch the results"); wb.type = "button"; wb.addEventListener("click", function(){ wrapShow(); }); box.appendChild(wb);
   awBody.appendChild(box);
   if (!awSeen()) { box.querySelector(".ms-title").textContent = "The results are ready"; box.querySelector(".ms-meta").textContent = "Voting is closed. Watch the results to see the winners and the final table."; return; }
@@ -12219,16 +12219,26 @@ function wrapShow(){
   var bars = el("div", "wr-bars"); WRAP.slides.forEach(function(){ var b = el("i"); b.appendChild(el("b")); bars.appendChild(b); }); o.appendChild(bars);
   var x = el("button", "wr-x", "×"); x.type = "button"; x.setAttribute("aria-label", "Close"); x.addEventListener("click", function(e){ e.stopPropagation(); wrapClose(); }); o.appendChild(x);
   var mu = el("button", "wr-x wr-mute", WRAP.muted ? "Sound off" : "Sound on"); mu.type = "button"; mu.setAttribute("aria-pressed", WRAP.muted ? "false" : "true");
-  mu.addEventListener("click", function(e){ e.stopPropagation(); WRAP.muted = !WRAP.muted; if (WRAP.music) WRAP.music.muted = WRAP.muted; mu.textContent = WRAP.muted ? "Sound off" : "Sound on"; mu.setAttribute("aria-pressed", WRAP.muted ? "false" : "true"); });
+  mu.addEventListener("click", function(e){ e.stopPropagation(); WRAP.muted = !WRAP.muted; if (WRAP.music) WRAP.music.muted = WRAP.muted; Object.keys(WRAP_SFX).forEach(function(k){ WRAP_SFX[k].muted = WRAP.muted; }); mu.textContent = WRAP.muted ? "Sound off" : "Sound on"; mu.setAttribute("aria-pressed", WRAP.muted ? "false" : "true"); });
   o.appendChild(mu);
   o.appendChild(el("div", "wr-stage"));
   /* tap the right side for the next one, the left side to go back */
   o.addEventListener("click", function(e){ if (e.target.closest(".wr-x")) return; var r = o.getBoundingClientRect(); wrapGo(e.clientX - r.left < r.width * 0.3 ? -1 : 1); });
   document.body.appendChild(o); WRAP.el = o;
+  ["drumroll", "yay"].forEach(function(k){ if (!WRAP_SFX[k]) { WRAP_SFX[k] = new Audio("audio/" + k + ".mp3"); WRAP_SFX[k].preload = "auto"; WRAP_SFX[k].load(); } });
   wrapMusic(true); wrapRender();
 }
 /* the winner's face on the coin: one photo per person, chosen by Luis (img/coin/<id>.jpg). Without one, the initials */
 var AW_FACES = {};
+/* sound effects for the champion (Luis, 9 Dec): a drum roll while the coin spins (its crash lands on the hit at 3.55 s),
+   then kids cheering when the name appears. They follow the Sound on / off button; the music, if any, ducks under them */
+var WRAP_SFX = {};
+function wrapSfx(name, delay){
+  var a = WRAP_SFX[name]; if (!a) { a = WRAP_SFX[name] = new Audio("audio/" + name + ".mp3"); a.preload = "auto"; }
+  var id = setTimeout(function(){ if (!WRAP.el) return; a.muted = WRAP.muted; a.volume = 1; a.currentTime = 0; var p = a.play(); if (p && p.catch) p.catch(function(){}); }, delay || 0);
+  (WRAP.sfxT = WRAP.sfxT || []).push(id);
+}
+function wrapSfxStop(){ (WRAP.sfxT || []).forEach(clearTimeout); WRAP.sfxT = []; Object.keys(WRAP_SFX).forEach(function(k){ WRAP_SFX[k].pause(); }); }
 function wrapChampion(r, then){
   /* three beats: suspense (the coin spins faster and faster, light rays, a teaser line), the hit (flash, shock ring,
      confetti bursting out, the coin slams down on the winner), then the name and the points counting up */
@@ -12243,16 +12253,17 @@ function wrapChampion(r, then){
   bob.appendChild(inner); coin.appendChild(bob); coin.appendChild(el("i", "wr-ring")); ov.appendChild(coin);
   /* confetti: a burst from the coin, then a slow rain */
   var conf = el("div", "wr-confetti"), cols = ["#e31837", "#f4c84a", "#ffffff", "#2a9d8f", "#3d6fb0", "#d4a72c", "#f0364f"];
-  for (var i = 0; i < 70; i++) {
-    var c = el("i", "burst"), a = Math.random() * Math.PI * 2, d = 30 + Math.random() * 45;
-    c.style.background = cols[i % cols.length]; c.style.animationDelay = (T0 + Math.random() * 0.15) + "s";
+  /* Luis, 9 Dec: lots more confetti. Three bursts from the coin (on the hit and two more), then a long heavy rain */
+  for (var i = 0; i < 240; i++) {
+    var c = el("i", "burst"), a = Math.random() * Math.PI * 2, d = 30 + Math.random() * 55;
+    c.style.background = cols[i % cols.length]; c.style.animationDelay = (T0 + (i < 120 ? 0 : i < 180 ? 0.9 : 1.8) + Math.random() * 0.2) + "s";
     c.style.setProperty("--bx", Math.cos(a) * d + "vw"); c.style.setProperty("--by", Math.sin(a) * d * 0.7 - 10 + "vh"); c.style.setProperty("--rz", (Math.random() * 1440 - 720) + "deg");
     if (i % 3 === 0) { c.style.width = "7px"; c.style.height = "15px"; }
     conf.appendChild(c);
   }
-  for (var j = 0; j < 80; j++) {
+  for (var j = 0; j < 320; j++) {
     var f = el("i", "rain"); f.style.left = (Math.random() * 100) + "%"; f.style.background = cols[j % cols.length];
-    f.style.animationDelay = (T0 + 0.4 + Math.random() * 3) + "s"; f.style.animationDuration = (3 + Math.random() * 2.5) + "s";
+    f.style.animationDelay = (T0 + 0.2 + Math.random() * 6) + "s"; f.style.animationDuration = (3 + Math.random() * 2.5) + "s";
     f.style.setProperty("--dx", (Math.random() * 160 - 80) + "px"); f.style.setProperty("--rz", (Math.random() * 1080 - 540) + "deg");
     if (j % 3 === 0) { f.style.width = "7px"; f.style.height = "14px"; }
     conf.appendChild(f);
@@ -12270,12 +12281,14 @@ function wrapChampion(r, then){
   ov.appendChild(see);
   ov.addEventListener("click", function(e){ e.stopPropagation(); });
   WRAP.el.querySelector(".wr-stage").appendChild(ov);
+  wrapSfx("drumroll", 0); wrapSfx("yay", (T0 + 0.35) * 1000);
+  if (WRAP.music) { WRAP.music.volume = 0.15; setTimeout(function(){ if (WRAP.music && WRAP.el) WRAP.music.volume = 0.6; }, (T0 + 4) * 1000); }
   /* the points count up right after the hit */
   setTimeout(function(){ var t0 = performance.now(); (function tick(){ var k = Math.min(1, (performance.now() - t0) / 1600); num.textContent = Math.round(r.after * (1 - Math.pow(1 - k, 3))); if (k < 1 && WRAP.el) requestAnimationFrame(tick); })(); }, (T0 + 0.8) * 1000);
   /* if nobody taps, the table comes on its own */
   var auto = setTimeout(finish, (T0 + 8) * 1000);
 }
-function wrapClose(){ WRAP.closedAt = Date.now(); clearTimeout(WRAP.timer); wrapMusic(false); if (WRAP.el) WRAP.el.remove(); WRAP.el = null; if (!awEl.hidden) awRender(); if (!chalEl.hidden) chalRender(); }
+function wrapClose(){ WRAP.closedAt = Date.now(); clearTimeout(WRAP.timer); wrapMusic(false); wrapSfxStop(); if (WRAP.el) WRAP.el.remove(); WRAP.el = null; if (!awEl.hidden) awRender(); if (!chalEl.hidden) chalRender(); }
 function wrapGo(d){ var n = WRAP.i + d; if (n < 0) n = 0; if (n >= WRAP.slides.length) return; WRAP.i = n; wrapRender(); }
 window.addEventListener("keydown", function(e){
   if (!WRAP.el) return;
