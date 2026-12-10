@@ -2087,7 +2087,8 @@ function arriveH(p){
     var S = SCHEDULE[p.id];
     p.arriveKey = key; p.arriveAt = S ? lerp(S.arrive[0], S.arrive[1], Math.pow(r(), 1.5)) : 8 + 0.5 * Math.pow(r(), 1.8);
   }
-  return p.arriveAt;
+  var wu = wfhUntil(p);
+  return wu ? Math.max(p.arriveAt, wu) : p.arriveAt;
 }
 /* each person's week: when they usually come in and leave. Nobody works from home unless Luis asks for it (then a WFH_DAYS entry, 20 Nov) */
 var SCHEDULE = {
@@ -2118,7 +2119,9 @@ function dayRand(p, salt){
   var r = seeded((key * 7919 + hs * 104729) % 2147483646 + 1); r(); r(); return r();
 }
 /* days at home, only when Luis asks (YYYY-MM-DD: ids) */
-var WFH_DAYS = { "2026-11-17":["olivia"], "2026-12-09":["erica","allyson","carla"], "2026-12-10":["erica"] };
+/* "id@13" = at home in the morning, walks in at 1 pm */
+var WFH_DAYS = { "2026-12-10":["erica@13"] };
+function wfhUntil(p){ var e = WFH_DAYS[dateKeyStr()], m = null; (e || []).forEach(function(x){ var a = x.split("@"); if (a[0] === p.id && a[1]) m = +a[1]; }); return m || 0; }
 /* out of office days, only when Luis asks (YYYY-MM-DD: ids). Away all day, shown as Out of office */
 var OOO_DAYS = {};
 function oooToday(p){ var o = OOO_DAYS[dateKeyStr()]; return !!o && o.indexOf(p.id) >= 0; }
@@ -2128,6 +2131,7 @@ function wfhToday(p){
   if (oooToday(p)) return true;
   var extra = WFH_DAYS[dateKeyStr()];
   if (extra && extra.indexOf(p.id) >= 0) return true;
+  var wu = wfhUntil(p); if (wu) return DAY.h < wu;
   var S = SCHEDULE[p.id]; return !!S && !!S.wfh && S.wfh.indexOf(DAY.wd) >= 0;
 }
 /* now and then someone stays late to finish one last thing */
@@ -9054,7 +9058,7 @@ function simAgent(p, t, dt){
       p.pendingCoffee = 0;
       var buddy = p.coffeeWith; p.coffeeWith = null;
       if (!p.chatWith && (buddy || !PEOPLE.some(function(q){ return q.trip && q.trip.kind === "coffee"; }))) { p.act = null; goTrip(p, t, "coffee", null, aislePath(p.seat, p.side, COFFEE_SPOT, 0)); }
-    } else if (p.cal && t >= p.cal.next && !p.act && !p.chatWith && !p.answering) {
+    } else if (p.cal && t >= p.cal.next && !p.act && !p.chatWith && !p.answering && !(wfhUntil(p) && DAY.h < wfhUntil(p) + 0.75)) {
       if (bossAway(p) && R() < 0.85) p.cal.next = t + rand(10, 25);
       else goTrip(p, t, "meeting", null, aislePath(p.seat, p.side, EXIT_SPOT, 0));
     } else if (!p.guest && planOf(p).call && !p.plan.call.done && DAY.h >= p.plan.call.at && !p.act && !p.chatWith && !p.visitor && !p.answering) {
@@ -9090,7 +9094,7 @@ function simAgent(p, t, dt){
  else if (st === "away" && tr && tr.kind === "home") {
     if (!homeNow(p)) startReturn(p, t);
     /* at home: next look at arrival time (or never today) */
-    else NAPS[p.idx] = !DAY.closed && !wfhToday(p) && t < arriveH(p) * 3600 ? arriveH(p) * 3600 : Infinity;
+    else NAPS[p.idx] = !DAY.closed && (!wfhToday(p) || wfhUntil(p)) && t < arriveH(p) * 3600 ? arriveH(p) * 3600 : Infinity;
   } else if (st === "away" && tr && tr.kind === "lunch") {
     if (lunchNow(p) !== "out") { p.needs.energy = Math.min(1, p.needs.energy + 0.4); moodShift(p, 0.2, "lunch was great"); logEvent("lunch", p, t); startReturn(p, t); }
     else NAPS[p.idx] = LUNCH[p.id] ? Math.max(t + dt, LUNCH[p.id][1] * 3600) : t + dt;
