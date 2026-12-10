@@ -12707,7 +12707,7 @@ var WALL_PHOTOS = [
   /* 27 Nov (Luis): his photo with Sherif, the hardest mission so far */
   { id:"sherif", img:"img/luis-sherif.jpg", px:[768, 1024], z:-2.33, y:1.86, w:0.17, name:"Luis and Sherif", role:"A photo with Sherif, just the two of them. The hardest mission so far" },
   /* Dec 10 (Luis): the champion, her box mission photo */
-  { id:"champ26", img:"img/debbie-champion.jpg", px:[576, 1024], z:-3.1, y:1.45, w:0.24, name:"Debbie, Missions Champion 2026", role:"Winner of the GOAT Trophy, Office Missions 2026" }
+  { id:"champ26", img:"img/debbie-champion.jpg", px:[576, 1024], z:-3.22, y:1.36, w:0.22, glow:true, name:"Debbie, Missions Champion 2026", role:"Winner of the GOAT Trophy, Office Missions 2026" }
 ];
 var PHOTO_HITS = [];
 WALL_PHOTOS.forEach(function(ph){
@@ -12723,7 +12723,22 @@ WALL_PHOTOS.forEach(function(ph){
   pic.position.z = 0.012; gr.add(pic);
   var hitM = new T.Mesh(new T.PlaneGeometry(fw + 0.06, fh + 0.06), new T.MeshBasicMaterial({ visible:false })); hitM.position.z = 0.03; gr.add(hitM);
   hitM.userData.photo = "photo_" + ph.id; PHOTO_HITS.push(hitM);
+  if (ph.glow) photoGlow(gr, fw + 0.04, fh + 0.04);
 });
+/* Dec 10 (Luis): the champion photo gets a gold frame and two sparkles running around it, so people click it */
+function photoGlow(gr, W, H){
+  var gold = new T.MeshBasicMaterial({ color:0xffcf4a, toneMapped:false });
+  [[W + 0.02, 0.012, 0, H / 2 + 0.006], [W + 0.02, 0.012, 0, -H / 2 - 0.006], [0.012, H, W / 2 + 0.006, 0], [0.012, H, -W / 2 - 0.006, 0]].forEach(function(b){
+    var m = new T.Mesh(new T.PlaneGeometry(b[0], b[1]), gold); m.position.set(b[2], b[3], 0.0115); gr.add(m); });
+  var c = document.createElement("canvas"); c.width = c.height = 64; var g = c.getContext("2d"), rg = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  rg.addColorStop(0, "rgba(255,255,255,1)"); rg.addColorStop(0.25, "rgba(255,230,140,0.95)"); rg.addColorStop(1, "rgba(255,200,60,0)"); g.fillStyle = rg; g.fillRect(0, 0, 64, 64);
+  var tx = new T.CanvasTexture(c), sps = [0, 0.5].map(function(){ var sp = new T.Sprite(new T.SpriteMaterial({ map:tx, transparent:true, depthWrite:false, blending:T.AdditiveBlending, toneMapped:false })); sp.scale.set(0.09, 0.09, 1); gr.add(sp); return sp; });
+  var P = 2 * (W + H);
+  function at(u){ var d = ((u % 1) + 1) % 1 * P, x, y;
+    if (d < W) { x = -W / 2 + d; y = H / 2; } else if ((d -= W) < H) { x = W / 2; y = H / 2 - d; } else if ((d -= H) < W) { x = W / 2 - d; y = -H / 2; } else { d -= W; x = -W / 2; y = -H / 2 + d; }
+    return [x, y]; }
+  (function spin(){ var t = performance.now() / 1000; sps.forEach(function(sp, k){ var q = at(t / 4 + k * 0.5); sp.position.set(q[0], q[1], 0.02); var s = 0.075 + 0.025 * Math.sin(t * 6 + k * 3); sp.scale.set(s, s, 1); }); requestAnimationFrame(spin); })();
+}
 function pick(e){
   var rect = canvas.getBoundingClientRect();
   ndc.set(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1);
