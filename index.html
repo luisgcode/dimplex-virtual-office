@@ -2574,6 +2574,7 @@ var heatStrips = [], heatMotes = [], heatLight;
 plant(-2.45, 5.8, 0.85); plant(2.45, 5.8, 0.85); plant(MARISSA_IN ? -0.85 : -2.45, -3.7, 0.8); plant(2.45, -3.7, 0.8);
 
 /* the photo TV canvas: 16:9, redrawn only when the photo changes */
+var PHOTOTV_ON = false;
 var PHOTOTV = (function(){
   var c = document.createElement("canvas"); c.width = 1024; c.height = 576;
   var tex = new T.CanvasTexture(c); tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = maxAniso;
@@ -2599,18 +2600,21 @@ var PHOTOTV = (function(){
   add(G.box, kraft, 0.42, 0.3, 0.3, 0.5, 0.15, -0.85, dgc);
   add(G.box, kraft, 0.38, 0.26, 0.28, 0.48, 0.43, -0.85, dgc);
   add(G.box, M("#ffffff", { roughness:0.6 }), 0.2, 0.01, 0.14, 0.48, 0.565, -0.85, dgc, false);
-  /* the TV where the events calendar used to hang (Luis, 19 Nov): it plays the approved mission photos */
+  /* the TV where the events calendar used to hang (Luis, 19 Nov): it played the approved mission photos.
+     Removed Dec 10 (Luis): the missions are over, nothing left to show */
+  if (PHOTOTV_ON) {
   var tvFrame = add(G.box, M("#111316", { roughness:0.35, metalness:0.4 }), 0.05, 0.82, 1.42, -2.79, 2.05, 2.65, scene, false);
   tvFrame.userData.dyn = true;
   var tvScr = new T.Mesh(G.plane, new T.MeshBasicMaterial({ map:PHOTOTV.tex, toneMapped:false }));
   tvScr.scale.set(1.34, 0.754, 1); tvScr.position.set(-2.762, 2.05, 2.65); tvScr.rotation.y = Math.PI / 2; tvScr.userData.dyn = true; scene.add(tvScr); elecReg(tvScr.material);
   var tvLed = add(G.box, M("#e31837", { emissive:"#e31837", emissiveIntensity:1 }), 0.01, 0.012, 0.012, -2.764, 1.656, 3.3, scene, false);
   tvLed.userData.dyn = true; elecReg(tvLed.material);
+  }
 })();
 
 /* ---------- the photo TV: every approved mission photo, one at a time, in a random order that reshuffles each round ---------- */
 /* a new photo every 4 seconds, starting a few seconds after load so the missions have arrived */
-setTimeout(function(){ phototvShow(); setInterval(phototvShow, 4000); }, 3000);
+if (PHOTOTV_ON) setTimeout(function(){ phototvShow(); setInterval(phototvShow, 4000); }, 3000);
 function phototvShuffle(a){ for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 function phototvShow(){
   var P = PHOTOTV, g = P.ctx, w = P.c.width, h = P.c.height;
@@ -3417,7 +3421,7 @@ function buildSeason(){
       var P = [[-hw, -hh], [-hw, hh], [hw, hh], [hw, -hh], [-hw, -hh]].map(function(q){ return axis === "x" ? new V3(c.x, c.y + q[1], c.z + q[0]) : new V3(c.x + q[0], c.y + q[1], c.z); });
       stringLights(P, 0.0, 0.16, "#1f4a2c");
     }
-    frameLights(new V3(-2.74, 2.09, 2.65), 0.76, 0.45, "x");
+    if (PHOTOTV_ON) frameLights(new V3(-2.74, 2.09, 2.65), 0.76, 0.45, "x");
     frameLights(new V3(-1.95, 1.84, -3.93), 0.78, 0.46, "z");
     frameLights(new V3(1.95, 1.84, -3.93), 0.78, 0.46, "z");
     /* a Santa plush sitting next to the small tree by the logo */
