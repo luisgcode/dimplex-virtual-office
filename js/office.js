@@ -4128,7 +4128,7 @@ var MODEL_URL = "models/Xbot.glb";
 var REAL_MODELS = {
   /* each person: an artist-made character, recoloured per garment to match how they dress */
   stephanie:{ url:"models/stephanie.glb", height:1.66, tint:{ Coat:"#2a2a2e", Shirt:"#1d1d20", Pants:"#26304a", SwappedShoes:"#3a3a3a" }, shoesFrom:{ model:"stephanieb", mesh:"Sneakers", hide:["Shoe"] }, glasses:true, ownHair:true, hairScale:[1.0, 0.86, 1.0], hairY:0.13, hairZ:-0.02 },
-  luis:{ url:"models/luis.glb", height:1.76, remap:[{ hue:[150, 215], to:"#34495e", minSat:0.05, midL:0.5 }, { hue:[0, 45], to:"#b98a68", minSat:0.12, midL:0.3, maxL:0.8 }] },
+  luis:{ url:"models/luis.glb", height:1.76, wardBase:{ Shirt:"#34495e", Pants:"#4a4b3f", Shoes:"#1a1a1c" }, remap:[{ hue:[150, 215], to:"#34495e", minSat:0.05, midL:0.5 }, { hue:[0, 45], to:"#b98a68", minSat:0.12, midL:0.3, maxL:0.8 }] },
   carla:{ url:"models/carla.glb", height:1.64, tint:{ Shirt:"#e8b33a", Zipper:"#d9d4ca", Pants:"#2a2f3a", Sneakers:"#ffffff" }, ownHair:true, hairScale:[1.0, 0.88, 1.0], hairY:0.12, hairZ:-0.02 },
   erica:{ footDrop:0.065, url:"models/erica.glb", height:1.66, tint:{ Suit:"#a3a8b0", Shirt:"#a8adb5", Pants:"#1d1f24", SwappedShoes:"#1a1b1e" }, hair:"#6b4630", highlight:"#6b4630", len:1.45, curl:1.6, locks:22, thick:1.1, shoesFrom:{ model:"stephanieb", mesh:"Sneakers", hide:["Heels"] }, ownHair:true, hairScale:[1.0, 0.88, 1.0], hairY:0.12, hairZ:-0.02 },
   allyson:{ url:"models/allyson.glb", height:1.66, tint:{ Shirt:"#7a4d9e", Pants:"#2c2a33", Shoes:"#5a2830" }, ownHair:true, hairScale:[1.0, 0.88, 1.0], hairY:0.12, hairZ:-0.02 },
@@ -4294,8 +4294,12 @@ function wardPal(p, key, base){
   return out;
 }
 var WARD_NAMES = { Shirt:"Shirt", Cloth:"Top", Coat:"Coat", Suit:"Jacket", Pants:"Pants", SwappedPants:"Pants", Shoes:"Shoes", SwappedShoes:"Shoes", Sneakers:"Shoes", Tie:"Tie", Zipper:"Zipper" };
-function wardKeys(p){ var c = REAL_MODELS[p.model]; return c && c.tint ? Object.keys(c.tint) : []; }
+function wardBases(p){ var c = REAL_MODELS[p.model] || {}; return c.tint || c.wardBase || {}; }
+function wardKeys(p){ return Object.keys(wardBases(p)); }
+/* what they wear now: today's pick, else the look of the day (Luis's pants and shoes keep their own colour) */
+function wardCur(p, k){ var c = REAL_MODELS[p.model], W = wardToday(); if (c.wardBase && k !== "Shirt") return (W[p.id] && W[p.id][k]) || c.wardBase[k]; return dayTint(p, k, wardBases(p)[k]); }
 function wardApply(p){
+  if ((REAL_MODELS[p.model] || {}).wardBase) { luisRepaint(p); return; }
   var tint = (REAL_MODELS[p.model] || {}).tint; if (!tint || !p.root) return;
   p.root.traverse(function(o){
     if (!o.isSkinnedMesh) return;
@@ -4351,9 +4355,9 @@ function wardRender(p){
   var keys = wardKeys(p);
   if (!keys.length) { box.hidden = true; return; }
   box.hidden = false;
-  var mine = wardToday()[p.id] || {}, tint = REAL_MODELS[p.model].tint;
+  var mine = wardToday()[p.id] || {}, tint = wardBases(p);
   box.innerHTML = '<p class="ask-h">Wardrobe</p>' + keys.map(function(k){
-    var cur = dayTint(p, k, tint[k]);
+    var cur = wardCur(p, k);
     return '<div class="wrow"><span>' + (WARD_NAMES[k] || k) + '</span><div class="wsw">' + wardPal(p, k, tint[k]).map(function(c){
       return '<button type="button" data-k="' + k + '" data-c="' + c + '" style="background:' + c + '" class="' + (c.toLowerCase() === String(cur).toLowerCase() ? "on" : "") + '" aria-label="' + (WARD_NAMES[k] || k) + ' ' + c + '"></button>';
     }).join("") + '</div></div>';
@@ -5246,6 +5250,7 @@ function makeRig(p, sc){
     if (REAL_MODELS[p.model].earrings) realEarrings(p, model, b.Head);
   }
   buildProps(p, model, b.RightHand);
+  if (real && REAL_MODELS[p.model].wardBase && wardToday()[p.id]) { var _rr = p.root; p.root = model; luisRepaint(p); p.root = _rr; }
   var mixer = new T.AnimationMixer(model), CL = real ? CLIPS_R : CLIPS;
   var idle = mixer.clipAction(CL.idle), walk = mixer.clipAction(CL.walk), nod = mixer.clipAction(CL.agree);
   idle.play(); walk.play(); nod.play();
@@ -11229,12 +11234,45 @@ function shrinkTextures(root, max){
     });
   });
 }
+/* Luis's model is one body with one texture (no separate garment meshes), so his clothes are repainted in the texture:
+   the shirt by its blue, the pants and the shoes by where they sit on the texture. A picked colour keeps the fabric
+   (each pixel keeps its brightness relative to the garment's average), like the other people's garments. */
+function luisRepaint(p){
+  var mesh = null; if (!p.root) return;
+  p.root.traverse(function(o){ if (!mesh && o.isSkinnedMesh && o.material && o.material.userData.orig) mesh = o; });
+  if (!mesh) return;
+  var mat = mesh.material, orig = mat.userData.orig, W = mat.userData.wh[0], H = mat.userData.wh[1], cv = mat.map.image;
+  var W0 = wardToday()[p.id] || {}, base = REAL_MODELS[p.model].wardBase;
+  var cols = { Shirt:W0.Shirt || dayTint(p, "Shirt", base.Shirt), Pants:W0.Pants || null, Shoes:W0.Shoes || null };
+  var sx = 1024 / W, sy = 1024 / H, n = W * H, cls = new Uint8Array(n), sum = [0, 0, 0, 0], cnt = [0, 0, 0, 0], i, x, y, k;
+  function hsl(r, g, b){ var mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, s = mx === mn ? 0 : (l > 0.5 ? (mx - mn) / (2 - mx - mn) : (mx - mn) / (mx + mn)), h = 0; if (mx !== mn) { h = mx === r ? (g - b) / (mx - mn) + (g < b ? 6 : 0) : mx === g ? (b - r) / (mx - mn) + 2 : (r - g) / (mx - mn) + 4; h *= 60; } hsl.h = h; hsl.s = s; hsl.l = l; }
+  for (i = 0; i < n; i++) {
+    x = (i % W) * sx; y = Math.floor(i / W) * sy;
+    var r = orig[i * 4] / 255, g = orig[i * 4 + 1] / 255, b = orig[i * 4 + 2] / 255; hsl(r, g, b);
+    k = 0;
+    if (hsl.h >= 150 && hsl.h <= 215 && hsl.s >= 0.05 && hsl.l >= 0.05 && hsl.l <= 0.95) k = 1;
+    else if (x < 555 && y < 565 && !(hsl.s > 0.3 && hsl.h < 40)) k = 2;
+    else if (x > 560 && x < 985 && y > 215 && y < 560 && hsl.l < 0.3 && !(hsl.s > 0.25 && hsl.h < 45)) k = 3;
+    cls[i] = k; if (k) { sum[k] += hsl.l; cnt[k]++; }
+  }
+  var tc = new T.Color(), tgt = [null, cols.Shirt, cols.Pants, cols.Shoes].map(function(c){ if (!c) return null; tc.set(c); var o = {}; tc.getHSL(o); return o; });
+  var cx = cv.getContext("2d"), d = cx.createImageData(W, H), px = d.data;
+  px.set(orig);
+  for (i = 0; i < n; i++) {
+    k = cls[i]; if (!k || !tgt[k]) continue;
+    var t = tgt[k], r2 = orig[i * 4] / 255, g2 = orig[i * 4 + 1] / 255, b2 = orig[i * 4 + 2] / 255, l0 = (Math.max(r2, g2, b2) + Math.min(r2, g2, b2)) / 2, avg = sum[k] / Math.max(1, cnt[k]);
+    var nl = k === 1 ? clamp(t.l + (l0 - 0.5) * 0.9, 0, 1) : clamp(t.l + (l0 - avg) * 0.9, 0, 1);
+    tc.setHSL(t.h, t.s, nl); px[i * 4] = tc.r * 255; px[i * 4 + 1] = tc.g * 255; px[i * 4 + 2] = tc.b * 255;
+  }
+  cx.putImageData(d, 0, 0);
+  mat.map.needsUpdate = true;
+}
 function remapTexture(root, rules){
   root.traverse(function(o){
     if (!o.isSkinnedMesh || !o.material.map || !o.material.map.image || o.userData.remapped) return;
     var mat = o.material, img = mat.map.image, W = img.width, H = img.height;
     var c = document.createElement("canvas"); c.width = W; c.height = H; var g = c.getContext("2d"); g.drawImage(img, 0, 0);
-    var d = g.getImageData(0, 0, W, H), px = d.data, tc = new T.Color(), hsl = {}, ths = rules.map(function(r){ tc.set(r.to); var o2 = {}; tc.getHSL(o2); return o2; });
+    var d = g.getImageData(0, 0, W, H), px = d.data, orig = new Uint8ClampedArray(px), tc = new T.Color(), hsl = {}, ths = rules.map(function(r){ tc.set(r.to); var o2 = {}; tc.getHSL(o2); return o2; });
     for (var i = 0; i < px.length; i += 4) {
       var r = px[i] / 255, gg = px[i + 1] / 255, b = px[i + 2] / 255, mx = Math.max(r, gg, b), mn = Math.min(r, gg, b), l = (mx + mn) / 2, sat = mx === mn ? 0 : (l > 0.5 ? (mx - mn) / (2 - mx - mn) : (mx - mn) / (mx + mn));
       var h = 0; if (mx !== mn) { h = mx === r ? (gg - b) / (mx - mn) + (gg < b ? 6 : 0) : mx === gg ? (b - r) / (mx - mn) + 2 : (r - gg) / (mx - mn) + 4; h *= 60; }
@@ -11248,7 +11286,7 @@ function remapTexture(root, rules){
     }
     g.putImageData(d, 0, 0);
     var nt = new T.CanvasTexture(c); nt.flipY = mat.map.flipY; nt.colorSpace = mat.map.colorSpace; nt.wrapS = mat.map.wrapS; nt.wrapT = mat.map.wrapT;
-    o.material = mat.clone(); o.material.map = nt; o.userData.remapped = true;
+    o.material = mat.clone(); o.material.map = nt; o.userData.remapped = true; o.material.userData.orig = orig; o.material.userData.wh = [W, H];
   });
 }
 /* headphones and seasonal hats on an artist-made head that keeps its own hair: built for the mannequin head, then
