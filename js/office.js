@@ -2126,6 +2126,10 @@ var WFH_DAYS = { "2026-12-10":["erica@13"] };
 function wfhUntil(p){ var e = WFH_DAYS[dateKeyStr()], m = null; (e || []).forEach(function(x){ var a = x.split("@"); if (a[0] === p.id && a[1]) m = +a[1]; }); return m || 0; }
 /* out of office days, only when Luis asks (YYYY-MM-DD: ids). Away all day, shown as Out of office */
 var OOO_DAYS = {};
+/* vacations, only when Luis asks (id: [first day, last day], YYYY-MM-DD; "" last day = until Luis says she is back). A remote colleague on vacation has the TV off all day */
+var VACATIONS = { stephanieb:["2026-12-14", ""] };
+function onVacation(p){ var v = VACATIONS[p.id], k = dateKeyStr(); return !!v && k >= v[0] && (!v[1] || k <= v[1]); }
+function remoteOffNow(p){ return !!DAY.closed || DAY.h >= 17 || DAY.h < arriveH(p) || onVacation(p); }
 function oooToday(p){ var o = OOO_DAYS[dateKeyStr()]; return !!o && o.indexOf(p.id) >= 0; }
 function dateKeyStr(){ var d = DAY.d || worldDate(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
 function wfhToday(p){
@@ -5889,7 +5893,7 @@ function posAt(p, t, out){
 }
 /* on the floor and visible at world time t */
 function visAt(p, t){
-  if (p.remote) return true;
+  if (p.remote) return !onVacation(p);
   var st = p.state;
   if (st === "gone" || st === "away" || st === "coffee" || !st) return false;
   if ((st === "walk" || st === "up") && p.trip && (OUT_KINDS[p.trip.kind] || p.guest) && Math.abs(posAt(p, t, _visV).x) > 4.4) return false;
@@ -6564,7 +6568,7 @@ function decide(p, t){
   });
   /* walk up to a wall screen and talk to a remote colleague */
   REMOTE.forEach(function(rq){
-    if (rq.visitor || rq.chatWith || rq.answering || withdrawn) return;
+    if (rq.visitor || rq.chatWith || rq.answering || withdrawn || remoteOffNow(rq)) return;
     opts.push({ k:"visit", s:(n.social * w.social * 0.95 * sociable + rand(0, 0.3)) * 0.4, q:rq });
   });
   /* stuck on something with a deadline: ask the person they trust most */
@@ -11653,7 +11657,7 @@ function updateRemote(p, t, dt){
   p.typeAmp = lerp(p.typeAmp, p.typeOn && !p.act ? 1 : 0, 1 - Math.exp(-dt * 4));
   p.glowM.opacity = 0.26 + (p.chatWith || p.answering ? 0.18 : 0) + 0.04 * Math.sin(t * 2 + p.sx);
   /* remote colleagues log off at 5 */
-  var offline = (!!DAY.closed || DAY.h >= 17 || DAY.h < arriveH(p));
+  var offline = remoteOffNow(p);
   if (offline !== !!p.offline) {
     /* the call ends: screen goes black, the name caption and the name tag disappear */
     p.offline = offline; p.capM.visible = !offline; p.scrMat.color.setScalar(offline ? 0 : 1);
@@ -11662,7 +11666,7 @@ function updateRemote(p, t, dt){
   if (offline) {
     if (!p.camOff || p.scrMat.map !== p.offTex) { p.camOff = true; p.scrMat.map = p.offTex; }
     p.glowM.opacity = 0;
-    p.statusNow = DAY.wknd || DAY.fri ? "Offline for the weekend" : DAY.holiday ? "Offline, holiday" : "Offline, back tomorrow";
+    p.statusNow = onVacation(p) ? "Out of office, on vacation" : DAY.wknd || DAY.fri ? "Offline for the weekend" : DAY.holiday ? "Offline, holiday" : "Offline, back tomorrow";
     return;
   }
   /* now and then the camera goes off for a while, from a world schedule (?cam=on keeps it on, for checking looks) */
