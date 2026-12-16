@@ -2754,7 +2754,7 @@ function simSeason(t){
   if (t < SEASONW.next || t <= SEASONW.until) return;
   var CAKEDAY = EP.id === "cake" && EP.day === dayKey() && DAY.h >= 8.4 && DAY.h < 16.6;
   var COFDAY = EP.id === "coffee" && EP.day === dayKey() && DAY.h >= 8.2 && DAY.h < 16.6;
-  var MUGD = (EP.id === "mug" || EP.id === "printer2") && EP.day === dayKey() && DAY.h >= 8.2 && DAY.h < 16.6;
+  var MUGD = (EP.id === "mug" || EP.id === "printer2" || !!EP_TALK[EP.id]) && EP.day === dayKey() && DAY.h >= 8.2 && DAY.h < 16.6;
   SEASONW.next = t + (CAKEDAY ? rand(6, 10) : MUGD ? rand(30, 50) : rand(35, 75));
   var who = PEOPLE.filter(function(q){ return q.state === "sit" && !q.guest && !(MUGD && q.remote) && visAt(q, t) && !q.chatWith && !sayAt(q, t) && !q.answering; });
   if (!who.length || teamCallNow() || chats.some(function(c){ return c.bubbles; })) return;
@@ -2823,6 +2823,13 @@ function simSeason(t){
     if (DAY.h >= 13.4 && !EP.flood) PRL = PRL.concat([["214 jobs in the queue??", "Someone is printing a book lol"], ["Is Sam still at the printer?", "Clearing the queue lol"], ["What if it prints everything at once?", "Stand back lol"]]);
     var PR3 = PRL.filter(function(x){ return CHAT_RECENT.indexOf("pr:" + x[0]) < 0; }); if (!PR3.length) { CHAT_RECENT = CHAT_RECENT.filter(function(k){ return k.indexOf("pr:") !== 0; }); PR3 = PRL; }
     var pk4 = choose(PR3); CHAT_RECENT.push("pr:" + pk4[0]); text = pk4[0]; reply = pk4[1]; if (!b0 && near.length) b0 = choose(near); SEASONW.pr = t + rand(45, 70);
+  }
+  /* Dec 16 to 30 episodes: the day's topic from EP_TALK, about once a minute, never the same pair twice in a row */
+  var ETK = EP_TALK[EP.id];
+  if (ETK && EP.day === dayKey() && DAY.h >= (ETK.from || 8.2) && DAY.h < 16.6 && t >= (SEASONW.et || 0)) {
+    var ETL = (EP.reveal && ETK.post) ? ETK.post : ETK.pre;
+    var ET2 = ETL.filter(function(x){ return CHAT_RECENT.indexOf("et:" + x[0]) < 0; }); if (!ET2.length) { CHAT_RECENT = CHAT_RECENT.filter(function(k){ return k.indexOf("et:") !== 0; }); ET2 = ETL; }
+    var pk5 = choose(ET2); CHAT_RECENT.push("et:" + pk5[0]); text = pk5[0]; reply = pk5[1]; if (!b0 && near.length) b0 = choose(near); SEASONW.et = t + rand(45, 70);
   }
   sayLater(a0, text, t, 2.4);
   if (b0) sayLater(b0, reply, t + 3.6, 2.4);
@@ -6174,6 +6181,11 @@ function chatter(a, b, t, casualOnly){
       add(3, "mg4", [["The mug was in the dishwasher!", "Did you hear where the mug was?", "Olivia found her mug!"], ["The one place nobody looked lol", "In the dishwasher lol", "Finally lol"], ["Classic lol", "Of course lol", "Happy ending lol"]]);
     }
   }
+  /* Dec 16 to 30 episodes: desk chats about the day's topic (EP_TALK), about half of the chats */
+  var ETC = EP_TALK[EP.id];
+  if (ETC && ETC.chats && EP.day === dayKey() && !a.remote && !b.remote && !a.guest && !b.guest && DAY.h >= (ETC.from || 8.2) && DAY.h < 16.6) {
+    ((EP.reveal && ETC.chats.post) ? ETC.chats.post : ETC.chats.pre).forEach(function(c){ add(c[0], c[1], c[2]); });
+  }
   /* 2. the time of day */
   var k = DAY.key, BD = cap(bd), COLD = simWx(WT()).temp !== null && simWx(WT()).temp <= 5;
   /* 8 Dec (Luis): every base line renewed, the old ones had been seen too many times */
@@ -8667,7 +8679,8 @@ function itfixDue(T, next){
 var EP = { day:-1, id:null, beats:[], k:0, cur:null, flood:0, taken:0, stack:null };
 /* the office thermostat, on the left wall near the entrance (the Dec 4 episode is about it) */
 var THERMO = { pos:new V3(-2.77, 1.42, 6.2), spot:new V3(-2.3, 0, 6.2), g:null };
-var EP_DATES = { 20261203:"printer", 20261204:"thermo", 20261207:"cake", 20261208:"coffee", 20261209:"mug", 20261210:"printer2" };
+var EP_DATES = { 20261203:"printer", 20261204:"thermo", 20261207:"cake", 20261208:"coffee", 20261209:"mug", 20261210:"printer2",
+  20261216:"gift", 20261217:"wifi", 20261218:"santa", 20261221:"plant", 20261222:"choco", 20261223:"party", 20261229:"sound", 20261230:"lastday" };
 var EP_TEST = ((location.search || "").match(/[?&]ep=(\w+)/) || [])[1];
 window.__ep = function(){ var C = EP.cur; return { missed:EP.missed, eaten:EP.eaten, reveal:EP.reveal, cakeOn:!!(EP.cake && EP.cake.g.visible), id:EP.id, k:EP.k, n:EP.beats.length, cur:C ? fmtH(C.b.h) + " step " + C.i : null, flood:!!EP.flood, taken:!!EP.taken, h:+DAY.h.toFixed(3), says:SAYS.slice(-6).map(function(x){ return (x.p && x.p.id) + ": " + x.text; }), carla:BY.carla && BY.carla.state, sam:BY.itsam && BY.itsam.state }; };
 function epOk(q, t){ return q && !q.remote && q.state === "sit" && !q.trip && visAt(q, t) && !q.chatWith && !q.answering && !(q.busyUntil > t) && !(rollAt(q, t) > 0) && !(q.act && (q.act.plan || q.act.n === "vcall")); }
@@ -8697,6 +8710,7 @@ function epWhere(q, w, off){
   if (w === "cake") return { spot:LIFE.counter.spot.clone().add(new V3(off || 0, 0, 0)), face:LIFE.counter.g.position.clone().setY(0.9) };
   if (w === "coffee") return { spot:LIFE.counter.spot.clone().add(new V3(off || 0, 0, 0)), face:LIFE.counter.g.position.clone().setY(0.9) };
   if (w === "meeting") return { spot:new V3(3.2 + (off || 0), 0, 7.0), face:new V3(6, 1, 7.0) };
+  if (w === "plant") return { spot:new V3(-2.0 + (off || 0) * 0.5, 0, 5.45 - (off || 0) * 0.4), face:new V3(-2.45, 0.5, 5.8) };
   if (w === "thermo") return { spot:THERMO.spot.clone().add(new V3(off || 0, 0, 0)), face:THERMO.pos.clone() };
   var o = BY[w]; return { spot:new V3(o.side * 0.95, 0, o.seat.z + 0.3), face:new V3(o.seat.x + o.side * 0.5, 1, o.seat.z) };
 }
@@ -8766,6 +8780,8 @@ function epDraw(t){
   if (!THERMO.g && typeof scene !== "undefined") thermoBuild();
   cakeDraw();
   mugDraw();
+  giftDraw();
+  puddleDraw();
   if (!epIsPrinter() || !LIFE.printers.length) { if (EP.stack) EP.stack.visible = false; return; }
   var pr1 = LIFE.printers[1];
   if (!EP.stack) { EP.stack = add(G.box, M("#f4f3ee", { roughness:0.75 }), 0.21, 0.1, 0.28, 0, 0.7, -0.3, pr1.g, false); EP.stack.userData.dyn = true; EP.stack.visible = false; }
@@ -9071,6 +9087,415 @@ EP_SCRIPTS.mug = [
   { h:14.35, who:["stephanie", "debbie"], s:[["say", "stephanie", "I keep seeing blue mugs everywhere now."], ["say", "debbie", "None of them are hers though lol"], ["say", "stephanie", "None lol"]] },
   { h:15.45, who:["olivia", "stephanie"], s:[["say", "stephanie", "Olivia! I heard you got your mug back!"], ["say", "olivia", "It was in the dishwasher. I put it there lol", 3.0], ["say", "stephanie", "Mystery solved lol"]] }
 ].sort(function(a, b){ return a.h - b.h; });
+/* ---------- December episodes 16 to 30 (written 16 Dec). Topic talk for these days is data driven: EP_TALK[id] has
+   one liners (pre / post the payoff) and desk chats, read by simSeason and the desk chat picker. ---------- */
+function epChoc(n){ return ["do", function(){ EP.eaten = Math.min(15, (EP.eaten || 0) + (n || 1)); }]; }
+function epRev(){ return ["do", function(){ EP.reveal = true; }]; }
+function epRevMiss(){ EP.reveal = true; }
+
+/* Wed 16: The Mystery Gift. A wrapped box shows up on the counter at lunch, no card. Theories all afternoon.
+   Payoff: the bottom says "For the whole team. Happy holidays!", chocolates inside. Nobody knows who sent it. */
+EP_SCRIPTS.gift = [
+  { h:11.5, who:["debbie", "carla"], s:[["walk", "debbie", "coffee", 6, "Getting a coffee"], ["arrive", "debbie"], ["wait", 3], ["back", "debbie"], ["say", "debbie", "Carla, there's a wrapped gift on the counter.", 3.0], ["say", "carla", "A gift? For who?"], ["say", "debbie", "No card. No name. Nothing.", 3.0], ["say", "carla", "Ooh. A mystery lol"]] },
+  { h:11.62, who:["carla", "olivia"], s:[["walk", "carla", "coffee", 8, "Looking at the mystery gift", "chin"], ["arrive", "carla"], ["wait", 4], ["back", "carla"], ["say", "olivia", "Is it really a gift?"], ["say", "carla", "Red paper, gold ribbon, a big bow. Very fancy.", 3.2], ["say", "olivia", "And no card at all?"], ["say", "carla", "I looked twice lol"]] },
+  { h:11.75, who:["olivia", "stephanie"], s:[["say", "olivia", "Stephanie, did you leave a gift on the counter?"], ["say", "stephanie", "Not me! I wish I was that organised lol", 3.2], ["say", "olivia", "Then who?"], ["say", "stephanie", "Now I want to know too lol"]] },
+  { h:11.9, who:["erica", "allyson"], s:[["say", "erica", "Everyone keeps walking to the kitchen. What's going on?", 3.2], ["say", "allyson", "There's a gift on the counter. No name."], ["say", "erica", "Interesting..."], ["say", "allyson", "Very interesting lol"]] },
+  { h:12.05, who:["stephanie", "debbie"], s:[["walk", "stephanie", "coffee", 7, "Checking the mystery gift", "chin"], ["arrive", "stephanie"], ["wait", 3], ["back", "stephanie"], ["say", "debbie", "Well?"], ["say", "stephanie", "It's heavier than it looks.", 3.0], ["say", "debbie", "You picked it up?!"], ["say", "stephanie", "Just a little lol"]] },
+  { h:12.25, who:["luis", "carla"], s:[["say", "carla", "Luis, did you get a delivery today?"], ["say", "luis", "Only a box of brochures. Why?"], ["say", "carla", "There's a gift on the counter with no name."], ["say", "luis", "Not my brochures, then lol"]] },
+  { h:12.45, who:["debbie", "olivia"], s:[["say", "debbie", "Theory: it's from a supplier.", 3.0], ["say", "olivia", "A supplier would put their logo on it."], ["say", "debbie", "Good point. Theory two: Santa lol"], ["say", "olivia", "Now that I believe lol"]] },
+  { h:12.65, who:["carla", "erica"], s:[["walk", "carla", "erica", 7, "Asking about the gift"], ["arrive", "carla"], ["say", "carla", "Erica, is the gift on the counter from you?"], ["say", "erica", "What gift? I've been in meetings all morning lol", 3.2], ["say", "carla", "Red paper, gold bow. Nobody knows."], ["back", "carla"]] },
+  { h:12.85, who:["olivia", "luis"], s:[["walk", "olivia", "coffee", 6, "Making tea and looking at the gift"], ["arrive", "olivia"], ["wait", 3], ["back", "olivia"], ["say", "olivia", "The gift is still there. Nobody touched it.", 3.0], ["say", "luis", "Maybe it's waiting for the right person lol"], ["say", "olivia", "Very patient gift lol"]] },
+  { h:13.05, who:["stephanie", "allyson"], s:[["say", "stephanie", "Allyson, do you know anything about the gift?"], ["say", "allyson", "Only that everyone is asking me lol"], ["say", "stephanie", "So that's a no?"], ["say", "allyson", "That's a I don't know lol"]] },
+  { h:13.25, who:["debbie", "carla"], s:[["walk", "debbie", "coffee", 8, "Shaking the mystery gift very gently", "chin"], ["arrive", "debbie"], ["wait", 4], ["back", "debbie"], ["say", "carla", "Did you shake it?"], ["say", "debbie", "A tiny bit. It rattles!", 3.0], ["say", "carla", "Like small things inside?"], ["say", "debbie", "Lots of small things lol"]] },
+  { h:13.45, who:["erica", "olivia"], s:[["say", "erica", "Okay, I saw the gift. It's really nice wrapping.", 3.2], ["say", "olivia", "Right? Someone took their time."], ["say", "erica", "Gold ribbon and everything lol"]] },
+  { h:13.65, who:["carla", "stephanie"], s:[["say", "carla", "What if it's for one person and they don't know?", 3.4], ["say", "stephanie", "Then they'd better find it soon lol"], ["say", "carla", "Before Debbie shakes it again lol"]] },
+  { h:13.85, who:["luis", "debbie"], s:[["say", "debbie", "Luis, should we put it on the website? Found: one gift lol", 3.4], ["say", "luis", "Lost and found section, top menu lol"], ["say", "debbie", "With a hero image lol"]] },
+  { h:14.05, who:["olivia", "erica"], s:[["walk", "olivia", "coffee", 7, "Checking the gift for a card"], ["arrive", "olivia"], ["wait", 4], ["back", "olivia"], ["say", "erica", "Card?"], ["say", "olivia", "Still no card. I even looked under the ribbon.", 3.2], ["say", "erica", "Professional work lol"]] },
+  { h:14.25, who:["stephanie", "debbie"], s:[["say", "stephanie", "Did anyone see who put it there?"], ["say", "debbie", "It was there after lunch. That's all we know.", 3.2], ["say", "stephanie", "A lunchtime mystery lol"]] },
+  { h:14.45, who:["allyson", "erica"], s:[["say", "allyson", "Should we just open it?"], ["say", "erica", "What if it's not for us?"], ["say", "allyson", "Fair. Let's give it until three lol"], ["say", "erica", "Deal lol"]] },
+  { h:14.65, who:["carla", "luis"], s:[["say", "carla", "My money is on the Toronto office.", 3.0], ["say", "luis", "They'd send an email first lol"], ["say", "carla", "True. A long one lol"]] },
+  { h:14.85, who:["debbie", "olivia"], s:[["say", "debbie", "Three o'clock. Who's opening it?"], ["say", "olivia", "Not me, I'm nervous lol"], ["say", "debbie", "Let's ask Stephanie, she's brave lol"]] },
+  { h:15.05, who:["stephanie", "debbie", "olivia"], miss:epRevMiss, s:[["walk", "stephanie", "coffee", 22, "Turning the mystery gift over", "fixprinter"], ["walk", "debbie", "coffee", 20, "Watching the gift", null, 0.6], ["walk", "olivia", "coffee", 18, "Watching the gift", null, -0.6], ["arrive", "stephanie"], ["wait", 3],
+    ["say", "stephanie", "Wait. There's writing on the bottom!", 3.0], ["say", "debbie", "What does it say?!"], ["say", "stephanie", "For the whole team. Happy holidays!", 3.2], epRev(), ["say", "olivia", "It's for us! Open it!"], ["say", "stephanie", "Chocolates! A big box of chocolates!", 3.2], ["say", "debbie", "Best mystery of the year lol"],
+    ["back", "stephanie"], ["back", "debbie"], ["back", "olivia"]] },
+  { h:15.3, who:["carla", "erica"], s:[["say", "carla", "Did you hear? The gift was chocolates for the team!", 3.2], ["say", "erica", "That's so nice! From who?"], ["say", "carla", "It just says for the whole team lol"], ["say", "erica", "A mystery Santa lol"]] },
+  { h:15.45, who:["luis", "allyson"], s:[["walk", "luis", "coffee", 6, "Getting a chocolate"], ["arrive", "luis"], ["wait", 2], ["back", "luis"], ["say", "allyson", "Did you get one?"], ["say", "luis", "The caramel one. Excellent choice lol"], ["say", "allyson", "Save me a dark one lol"]] },
+  { h:15.65, who:["olivia", "carla"], s:[["say", "olivia", "We still don't know who sent it."], ["say", "carla", "Maybe that's the best part."], ["say", "olivia", "Whoever you are, thank you lol"]] },
+  { h:15.85, who:["debbie", "stephanie"], s:[["say", "debbie", "I'm keeping the gold ribbon."], ["say", "stephanie", "For the tree?"], ["say", "debbie", "For the tree lol"]] },
+  { h:16.1, who:["erica", "allyson"], s:[["say", "erica", "Okay, who sent the chocolates? Be honest lol", 3.2], ["say", "allyson", "Not me. I promise."], ["say", "erica", "Then we have a secret Santa in the office lol"]] },
+  { h:16.3, who:["carla", "debbie"], s:[["say", "carla", "There are still lots of chocolates left."], ["say", "debbie", "For now lol"], ["say", "carla", "Let's make them last until the holidays lol"]] }
+];
+
+/* Thu 17: The Wi-Fi. It drops right when someone is about to send. People wander for signal, Sam checks the router.
+   Payoff: everyone gives up and goes for coffee, and it comes back, everything sends at once. */
+EP_SCRIPTS.wifi = [
+  { h:8.3, who:["carla", "debbie"], s:[["say", "carla", "Is the internet slow for you?"], ["say", "debbie", "My page is still loading from five minutes ago lol", 3.2], ["say", "carla", "Oh no. Not today."]] },
+  { h:8.5, who:["olivia", "stephanie"], s:[["say", "olivia", "I just clicked send and the Wi-Fi dropped.", 3.0], ["say", "stephanie", "Did it go?"], ["say", "olivia", "No idea. It's just spinning lol"]] },
+  { h:8.7, who:["erica", "allyson"], s:[["say", "erica", "My video call froze on my worst face lol", 3.0], ["say", "allyson", "The Wi-Fi is down?"], ["say", "erica", "Up, down, up, down lol"]] },
+  { h:8.9, who:["debbie", "luis"], s:[["walk", "debbie", "meeting", 9, "Looking for Wi-Fi signal", "phone"], ["arrive", "debbie"], ["wait", 4], ["back", "debbie"], ["say", "luis", "Better signal in the meeting room?"], ["say", "debbie", "One bar. For two seconds lol"], ["say", "luis", "One bar is something lol"]] },
+  { h:9.1, who:["luis", "carla"], s:[["say", "carla", "Luis, is the website down too?"], ["say", "luis", "The website is fine. It's just us lol"], ["say", "carla", "Good. Only half a crisis lol"]] },
+  { h:9.3, who:["stephanie", "olivia"], s:[["walk", "stephanie", "thermo", 7, "Holding the phone up for signal", "phone"], ["arrive", "stephanie"], ["wait", 4], ["back", "stephanie"], ["say", "olivia", "Any luck by the door?"], ["say", "stephanie", "Two bars! Then zero lol"], ["say", "olivia", "So close lol"]] },
+  { h:9.5, who:["carla", "erica"], s:[["say", "carla", "I have to send the booth order before ten.", 3.0], ["say", "erica", "Try now, quick!"], ["say", "carla", "It dropped. Right on send lol"], ["say", "erica", "It knows lol"]] },
+  { h:9.7, who:["allyson", "debbie"], s:[["say", "allyson", "Should we restart the router?"], ["say", "debbie", "Where is the router, anyway?"], ["say", "allyson", "Good question lol"]] },
+  { h:9.9, who:["olivia", "carla"], s:[["walk", "olivia", "printer", 8, "Looking for the router", "chin"], ["arrive", "olivia"], ["wait", 4], ["back", "olivia"], ["say", "carla", "Found it?"], ["say", "olivia", "Found a box of cables. Lots of lights lol", 3.0], ["say", "carla", "Don't touch anything lol"]] },
+  { h:10.1, who:["erica", "stephanie"], s:[["say", "erica", "I'm using my phone as a hotspot now."], ["say", "stephanie", "Smart. Can I join?"], ["say", "erica", "It's called Erica's phone. No password lol"], ["say", "stephanie", "Very secure lol"]] },
+  { h:10.3, who:["debbie", "carla"], s:[["say", "debbie", "Carla, did the booth order go?"], ["say", "carla", "I sent it three times. Maybe it went zero times lol", 3.4], ["say", "debbie", "Or three times lol"]] },
+  { h:10.5, who:["luis", "allyson"], s:[["say", "allyson", "Luis, can you call IT?"], ["say", "luis", "Calling Sam. If the phone works lol"], ["say", "allyson", "Phones still work lol"]] },
+  { h:10.7, who:["stephanie", "debbie"], s:[["walk", "stephanie", "coffee", 8, "Looking for Wi-Fi in the kitchen", "phone"], ["arrive", "stephanie"], ["wait", 4], ["back", "stephanie"], ["say", "debbie", "Kitchen?"], ["say", "stephanie", "Full signal next to the fridge!", 3.0], ["say", "debbie", "Should we all work from the fridge? lol"]] },
+  { h:10.9, who:["olivia", "erica"], s:[["say", "olivia", "Apparently the fridge has the best Wi-Fi."], ["say", "erica", "Then I'm moving my desk there lol"], ["say", "olivia", "With a snack lol"]] },
+  { h:11.1, who:["carla", "olivia"], s:[["walk", "carla", "coffee", 10, "Sending the booth order from the fridge", "phone"], ["arrive", "carla"], ["wait", 5], ["back", "carla"], ["say", "olivia", "Did it send?"], ["say", "carla", "Zero bars by the fridge now lol"], ["say", "olivia", "The fridge betrayed us lol"]] },
+  { h:11.4, who:["debbie", "luis"], s:[["say", "debbie", "Is Sam coming?"], ["say", "luis", "After lunch. He's fixing the Wi-Fi upstairs too.", 3.2], ["say", "debbie", "So it's the whole building lol"]] },
+  { h:12.6, who:["erica", "allyson"], s:[["say", "erica", "I wrote my email offline. It's ready to go."], ["say", "allyson", "Me too. Ten of them lol"], ["say", "erica", "Waiting in the outbox lol"]] },
+  { h:12.85, who:["stephanie", "carla"], s:[["say", "stephanie", "Did you know you can play a game when the internet is down?", 3.4], ["say", "carla", "The little dinosaur?"], ["say", "stephanie", "Two hundred points so far lol"]] },
+  { h:13.1, who:["olivia", "debbie"], s:[["walk", "olivia", "meeting", 9, "Trying the meeting room for signal", "phone"], ["arrive", "olivia"], ["wait", 4], ["back", "olivia"], ["say", "debbie", "Better?"], ["say", "olivia", "It loaded half a picture lol"], ["say", "debbie", "Half is progress lol"]] },
+  { h:13.4, who:["carla", "erica"], guest:"itsam", s:[["walk", "itsam", "printer", 40, "Checking the router", "fixprinter"], ["arrive", "itsam"], ["walk", "carla", "printer", 30, "Watching Sam check the router", null, 0.65], ["arrive", "carla"], ["wait", 6],
+    ["say", "carla", "Sam says the router is fine. It's the building."], ["back", "carla"], ["back", "itsam"], ["say", "erica", "So what do we do?"], ["say", "carla", "He said wait twenty minutes. Classic lol", 3.0]] },
+  { h:13.75, who:["luis", "stephanie"], s:[["say", "stephanie", "Luis, did your upload finish?"], ["say", "luis", "Twelve percent. Since this morning lol"], ["say", "stephanie", "Almost there lol"]] },
+  { h:14.0, who:["allyson", "olivia"], s:[["say", "allyson", "Sam said twenty minutes an hour ago lol"], ["say", "olivia", "IT minutes lol"], ["say", "allyson", "Very long minutes lol"]] },
+  { h:14.25, who:["debbie", "stephanie"], s:[["walk", "debbie", "thermo", 7, "Holding the laptop up for signal", "phone"], ["arrive", "debbie"], ["wait", 4], ["back", "debbie"], ["say", "stephanie", "By the door again?"], ["say", "debbie", "It's always better there in the morning lol"], ["say", "stephanie", "Morning Wi-Fi lol"]] },
+  { h:14.5, who:["carla", "luis"], s:[["say", "carla", "I'm writing the booth order on paper now.", 3.0], ["say", "luis", "Old school. Nice lol"], ["say", "carla", "And the printer works today lol"]] },
+  { h:14.75, who:["erica", "debbie"], s:[["say", "erica", "Okay, I give up. Coffee?"], ["say", "debbie", "Yes. We deserve it lol"], ["say", "erica", "Everyone, coffee break!"]] },
+  { h:14.9, who:["erica", "debbie", "carla", "olivia"], miss:epRevMiss, s:[["walk", "erica", "coffee", 30, "Coffee break, Wi-Fi gave up", "sip"], ["walk", "debbie", "coffee", 30, "Coffee break", "sip", 0.6], ["walk", "carla", "coffee", 28, "Coffee break", "sip", -0.6], ["arrive", "erica"], ["wait", 4],
+    ["say", "debbie", "Wait. My phone is buzzing."], ["say", "carla", "Mine too! Everything is arriving!", 3.0], epRev(), ["say", "erica", "The Wi-Fi is back. Of course it is lol", 3.0], ["say", "debbie", "The second we gave up lol"], ["back", "erica"], ["back", "debbie"], ["back", "carla"],
+    ["say", "olivia", "Did it come back?"], ["say", "carla", "Right when we left our desks lol"]] },
+  { h:15.2, who:["carla", "stephanie"], s:[["say", "carla", "Oh no. The booth order went three times.", 3.0], ["say", "stephanie", "Three booths lol"], ["say", "carla", "Very big stand this year lol"]] },
+  { h:15.4, who:["allyson", "erica"], s:[["say", "allyson", "All ten emails went at once lol"], ["say", "erica", "Mine too. Sorry to everyone's inbox lol"], ["say", "allyson", "Inbox party lol"]] },
+  { h:15.6, who:["luis", "debbie"], s:[["say", "debbie", "Luis, your upload?"], ["say", "luis", "One hundred percent. Finally lol"], ["say", "debbie", "Victory lol"]] },
+  { h:15.8, who:["olivia", "stephanie"], s:[["say", "olivia", "Lesson of the day: when the Wi-Fi drops, go for coffee.", 3.4], ["say", "stephanie", "Best IT advice ever lol"]] },
+  { h:16.05, who:["carla", "debbie"], s:[["say", "carla", "I called them. They only got one booth order.", 3.2], ["say", "debbie", "Phew lol"], ["say", "carla", "Happy ending lol"]] },
+  { h:16.3, who:["erica", "olivia"], s:[["say", "erica", "Do you think it'll work tomorrow?"], ["say", "olivia", "I'm bringing coffee just in case lol"]] }
+];
+
+/* Fri 18: The Secret Santa. Carla runs the draw in the morning, discreet questions all day, exchange at 3.
+   Payoff: Debbie and Stephanie drew each other, and both bought a mug (callback to the lost blue mug). */
+EP_SCRIPTS.santa = [
+  { h:8.3, who:["carla", "olivia"], s:[["say", "carla", "Secret Santa draw today! Exchange at three.", 3.2], ["say", "olivia", "Today? The exchange is today?"], ["say", "carla", "Draw this morning, gifts this afternoon. Fast Santa lol", 3.4], ["say", "olivia", "Very fast lol"]] },
+  { h:8.55, who:["carla", "debbie"], s:[["walk", "carla", "debbie", 8, "Secret Santa draw"], ["arrive", "carla"], ["say", "carla", "Pick a name. No peeking!"], ["say", "debbie", "Okay... oh. Okay lol"], ["say", "carla", "Don't say anything lol"], ["back", "carla"]] },
+  { h:8.7, who:["carla", "stephanie"], s:[["walk", "carla", "stephanie", 8, "Secret Santa draw"], ["arrive", "carla"], ["say", "carla", "Your turn. Pick one."], ["say", "stephanie", "Got it. Interesting lol"], ["say", "carla", "Poker face lol"], ["back", "carla"]] },
+  { h:8.85, who:["carla", "erica"], s:[["walk", "carla", "erica", 8, "Secret Santa draw"], ["arrive", "carla"], ["say", "carla", "Erica, pick a name."], ["say", "erica", "Oh, perfect. I know exactly what to get.", 3.0], ["say", "carla", "Already? lol"], ["back", "carla"]] },
+  { h:9.0, who:["carla", "olivia"], s:[["walk", "carla", "olivia", 8, "Secret Santa draw"], ["arrive", "carla"], ["say", "carla", "Olivia, your turn!"], ["say", "olivia", "Please not myself... okay, good lol"], ["say", "carla", "Not yourself is a good start lol"], ["back", "carla"]] },
+  { h:9.15, who:["carla", "luis"], s:[["walk", "carla", "luis", 8, "Secret Santa draw"], ["arrive", "carla"], ["say", "carla", "Luis, pick a name."], ["say", "luis", "Hmm. This will be hard lol"], ["say", "carla", "You have until three lol"], ["back", "carla"]] },
+  { h:9.3, who:["carla", "allyson"], s:[["walk", "carla", "allyson", 8, "Secret Santa draw"], ["arrive", "carla"], ["say", "carla", "Last name is yours, Allyson."], ["say", "allyson", "And who did you get?"], ["say", "carla", "That's a secret lol"], ["back", "carla"]] },
+  { h:9.5, who:["debbie", "stephanie"], s:[["say", "debbie", "Stephanie, random question. Coffee or tea?", 3.0], ["say", "stephanie", "Tea. Why?"], ["say", "debbie", "No reason lol"], ["say", "stephanie", "Very suspicious lol"]] },
+  { h:9.7, who:["stephanie", "debbie"], s:[["say", "stephanie", "Debbie, random question. Favourite colour?"], ["say", "debbie", "Green. Why?"], ["say", "stephanie", "No reason lol"], ["say", "debbie", "Hmm lol"]] },
+  { h:9.9, who:["erica", "olivia"], s:[["say", "erica", "Olivia, do you like candles?"], ["say", "olivia", "I love candles! Wait, why?"], ["say", "erica", "Just asking lol"], ["say", "olivia", "Erica... lol"]] },
+  { h:10.1, who:["luis", "carla"], s:[["say", "luis", "Carla, is there a budget for the gifts?"], ["say", "carla", "Twenty five dollars. Max!"], ["say", "luis", "Got it. Twenty four ninety nine lol"]] },
+  { h:10.3, who:["olivia", "allyson"], s:[["say", "olivia", "Allyson, do you like chocolate?"], ["say", "allyson", "Who doesn't? Why?"], ["say", "olivia", "Research lol"]] },
+  { h:10.5, who:["debbie", "carla"], s:[["say", "debbie", "Carla, can I swap names?"], ["say", "carla", "No swapping! Why?"], ["say", "debbie", "No reason. All good lol"], ["say", "carla", "Very suspicious lol"]] },
+  { h:10.7, who:["stephanie", "erica"], s:[["say", "stephanie", "Erica, where's a good gift shop near here?", 3.0], ["say", "erica", "The one on the corner has nice mugs.", 3.0], ["say", "stephanie", "Mugs. Perfect. Thanks lol"]] },
+  { h:10.9, who:["allyson", "luis"], s:[["say", "allyson", "Luis, do you like coffee?"], ["say", "luis", "Is that a Secret Santa question? lol"], ["say", "allyson", "Maybe lol"]] },
+  { h:11.1, who:["debbie", "olivia"], s:[["say", "debbie", "Olivia, where did you get your blue mug?"], ["say", "olivia", "The shop on the corner. Why?"], ["say", "debbie", "Just curious lol"]] },
+  { h:11.4, who:["carla", "stephanie"], s:[["say", "carla", "Everyone is asking such weird questions today.", 3.2], ["say", "stephanie", "Debbie asked me coffee or tea lol"], ["say", "carla", "Hmm. Interesting lol"]] },
+  { h:12.55, who:["stephanie", "debbie"], s:[["walk", "stephanie", "thermo", 7, "Back from lunch with a shopping bag"], ["arrive", "stephanie"], ["back", "stephanie"], ["say", "debbie", "Nice bag. Shopping?"], ["say", "stephanie", "Don't look in it lol"], ["say", "debbie", "I'm not looking lol"]] },
+  { h:12.75, who:["debbie", "carla"], s:[["walk", "debbie", "thermo", 7, "Back from lunch with a shopping bag"], ["arrive", "debbie"], ["back", "debbie"], ["say", "carla", "You too? A bag?"], ["say", "debbie", "Lunch shopping lol"], ["say", "carla", "The corner shop is busy today lol"]] },
+  { h:12.95, who:["erica", "allyson"], s:[["say", "erica", "Is the wrapping paper still in the supply room?", 3.0], ["say", "allyson", "Most of it. Everyone's been in there lol"], ["say", "erica", "Two minutes, nobody look lol"]] },
+  { h:13.15, who:["olivia", "luis"], s:[["walk", "olivia", "coffee", 8, "Wrapping a gift in secret", "wipe"], ["arrive", "olivia"], ["wait", 4], ["back", "olivia"], ["say", "luis", "Where were you?"], ["say", "olivia", "Nowhere. Wrapping nothing lol"], ["say", "luis", "Got it lol"]] },
+  { h:13.35, who:["luis", "carla"], s:[["walk", "luis", "coffee", 8, "Wrapping a gift in secret", "wipe"], ["arrive", "luis"], ["wait", 4], ["back", "luis"], ["say", "carla", "Is that tape on your sleeve?"], ["say", "luis", "What tape? lol"], ["say", "carla", "Nice try lol"]] },
+  { h:13.55, who:["carla", "erica"], s:[["say", "carla", "Gifts under the tree before three, please!"], ["say", "erica", "Mine's already there lol"], ["say", "carla", "Early Santa lol"]] },
+  { h:13.75, who:["stephanie", "olivia"], s:[["say", "stephanie", "How do you wrap a mug?"], ["say", "olivia", "Very carefully lol"], ["say", "stephanie", "With lots of tape lol"]] },
+  { h:13.95, who:["debbie", "allyson"], s:[["say", "debbie", "How do you wrap a mug so it doesn't look like a mug?", 3.4], ["say", "allyson", "You can't lol"], ["say", "debbie", "Then it's a surprise mug lol"]] },
+  { h:14.2, who:["allyson", "carla"], s:[["say", "allyson", "Who's going first at three?"], ["say", "carla", "Youngest first? Oldest first?"], ["say", "allyson", "Alphabetical. Safer lol"]] },
+  { h:14.45, who:["olivia", "erica"], s:[["say", "olivia", "I can't wait to see who got me.", 3.0], ["say", "erica", "I'm not saying anything lol"], ["say", "olivia", "So it's you! lol"], ["say", "erica", "I said nothing lol"]] },
+  { h:15.0, who:["carla", "debbie", "stephanie", "olivia"], miss:epRevMiss, s:[["walk", "carla", "meeting", 50, "Secret Santa exchange", "clap"], ["walk", "debbie", "meeting", 48, "Secret Santa exchange", null, 0.6], ["walk", "stephanie", "meeting", 46, "Secret Santa exchange", null, -0.6], ["walk", "olivia", "meeting", 44, "Secret Santa exchange", null, 1.2], ["arrive", "carla"], ["wait", 4],
+    ["say", "carla", "Okay! Debbie, who did you get?"], ["say", "debbie", "Stephanie! Here you go."], ["say", "stephanie", "Wait. I got Debbie!", 3.0], epRev(), ["say", "carla", "You drew each other? lol"], ["say", "stephanie", "A mug! I got you a mug too lol", 3.2], ["say", "debbie", "Same shop? lol"], ["say", "olivia", "The corner shop has had a great day lol", 3.2],
+    ["back", "carla"], ["back", "debbie"], ["back", "stephanie"], ["back", "olivia"]] },
+  { h:15.35, who:["erica", "olivia"], s:[["say", "olivia", "Erica, thank you for the candle!"], ["say", "erica", "You said you love candles lol"], ["say", "olivia", "I did, this morning lol"]] },
+  { h:15.55, who:["luis", "allyson"], s:[["say", "allyson", "Luis, thanks for the coffee! Twenty four ninety nine?", 3.2], ["say", "luis", "On budget, of course lol"], ["say", "allyson", "Very professional lol"]] },
+  { h:15.75, who:["debbie", "stephanie"], s:[["say", "debbie", "Matching mugs now lol"], ["say", "stephanie", "Nobody can lose them, we each have one lol"], ["say", "debbie", "Keep them away from the dishwasher lol"]] },
+  { h:16.0, who:["carla", "luis"], s:[["say", "carla", "Best Secret Santa ever?"], ["say", "luis", "The fastest one, for sure lol"], ["say", "carla", "Draw to gifts in one day lol"]] },
+  { h:16.25, who:["olivia", "debbie"], s:[["say", "olivia", "Happy Friday, everyone! Nice weekend!"], ["say", "debbie", "Enjoy your candle lol"]] }
+];
+
+/* Mon 21: The Plant. Everyone waters the plant by the entrance "because nobody does".
+   Payoff: the pot overflows, a puddle on the floor, and everyone says "me". */
+EP_SCRIPTS.plant = [
+  { h:8.3, who:["debbie", "olivia"], s:[["say", "debbie", "The plant by the door looks a little sad.", 3.0], ["say", "olivia", "It's been a long weekend for it lol"], ["say", "debbie", "I'll give it some water."]] },
+  { h:8.45, who:["debbie", "olivia"], s:[["walk", "debbie", "plant", 8, "Watering the plant", "water"], ["arrive", "debbie"], ["wait", 4], ["back", "debbie"], ["say", "olivia", "Better?"], ["say", "debbie", "It's smiling already lol"]] },
+  { h:8.75, who:["carla", "stephanie"], s:[["say", "carla", "Does anyone ever water the plant by the door?", 3.0], ["say", "stephanie", "I don't think so. Poor thing."], ["say", "carla", "I'll do it. Someone has to lol"]] },
+  { h:8.9, who:["carla", "stephanie"], s:[["walk", "carla", "plant", 8, "Watering the plant", "water"], ["arrive", "carla"], ["wait", 4], ["back", "carla"], ["say", "carla", "There. Happy plant."], ["say", "stephanie", "Good deed of the day lol"]] },
+  { h:9.2, who:["erica", "allyson"], s:[["say", "erica", "Our plant looks a bit dry, no?"], ["say", "allyson", "Probably. Nobody looks after it."], ["say", "erica", "I'll take care of it."]] },
+  { h:9.35, who:["erica", "allyson"], s:[["walk", "erica", "plant", 8, "Watering the plant", "water"], ["arrive", "erica"], ["wait", 4], ["back", "erica"], ["say", "allyson", "Watered?"], ["say", "erica", "A big glass. It needed it lol"]] },
+  { h:9.65, who:["luis", "debbie"], s:[["say", "debbie", "Luis, how was your weekend?"], ["say", "luis", "Quiet. Lots of coffee lol"], ["say", "debbie", "Perfect weekend lol"]] },
+  { h:9.85, who:["stephanie", "olivia"], s:[["say", "stephanie", "Is it me or the plant by the door looks greener?", 3.2], ["say", "olivia", "Monday energy lol"], ["say", "stephanie", "Must be lol"]] },
+  { h:10.05, who:["olivia", "luis"], s:[["say", "olivia", "I think nobody waters that plant. I'll do it.", 3.0], ["say", "luis", "Good idea."]] },
+  { h:10.2, who:["olivia", "luis"], s:[["walk", "olivia", "plant", 8, "Watering the plant", "water"], ["arrive", "olivia"], ["wait", 4], ["back", "olivia"], ["say", "luis", "Plant okay?"], ["say", "olivia", "The soil feels a bit soft. Weird lol"]] },
+  { h:10.5, who:["allyson", "carla"], s:[["say", "allyson", "Carla, how's the event list for January?"], ["say", "carla", "Three shows already. Busy month!"], ["say", "allyson", "Let's plan it this week."]] },
+  { h:10.75, who:["luis", "stephanie"], s:[["walk", "luis", "plant", 8, "Watering the plant", "water"], ["arrive", "luis"], ["wait", 4], ["back", "luis"], ["say", "stephanie", "You too? lol"], ["say", "luis", "Me too what?"], ["say", "stephanie", "Nothing lol"]] },
+  { h:11.0, who:["debbie", "carla"], s:[["say", "debbie", "The plant looks shiny today."], ["say", "carla", "I watered it this morning!"], ["say", "debbie", "Oh. Me too lol"], ["say", "carla", "Double water lol"]] },
+  { h:11.2, who:["stephanie", "erica"], s:[["say", "stephanie", "Let me guess. You watered the plant?"], ["say", "erica", "First thing this morning. Why?"], ["say", "stephanie", "Carla and Debbie did too lol"], ["say", "erica", "Oh no lol"]] },
+  { h:11.4, who:["olivia", "debbie"], s:[["say", "olivia", "I watered the plant too lol"], ["say", "debbie", "That's three. Four?"], ["say", "olivia", "Four lol"]] },
+  { h:11.6, who:["carla", "luis"], s:[["say", "carla", "Luis, did you water the plant by the door?"], ["say", "luis", "Maybe a little lol"], ["say", "carla", "That's five lol"]] },
+  { h:12.6, who:["allyson", "erica"], s:[["say", "allyson", "How many people watered the plant?"], ["say", "erica", "Five, they say."], ["say", "allyson", "In one morning? lol"], ["say", "erica", "Very loved plant lol"]] },
+  { h:12.85, who:["allyson", "erica"], s:[["walk", "allyson", "plant", 7, "Looking at the very watered plant", "chin"], ["arrive", "allyson"], ["wait", 4], ["back", "allyson"], ["say", "erica", "How does it look?"], ["say", "allyson", "Like it went swimming lol"]] },
+  { h:13.1, who:["stephanie", "debbie"], s:[["say", "stephanie", "Maybe we need a watering schedule."], ["say", "debbie", "A spreadsheet for the plant? lol"], ["say", "stephanie", "With columns lol"]] },
+  { h:13.3, who:["luis", "olivia"], s:[["say", "olivia", "Luis, could we add the plant to Asana? lol"], ["say", "luis", "Task: water the plant. Assignee: one person lol", 3.2], ["say", "olivia", "Only one lol"]] },
+  { h:13.55, who:["carla", "stephanie"], s:[["say", "carla", "Is it normal for a pot to make noises?"], ["say", "stephanie", "What kind of noises?"], ["say", "carla", "Little drips lol"]] },
+  { h:13.8, who:["debbie", "erica"], s:[["walk", "debbie", "plant", 7, "Checking the dripping plant", "chin"], ["arrive", "debbie"], ["wait", 4], ["back", "debbie"], ["say", "erica", "Drips?"], ["say", "debbie", "The pot is full to the top lol"], ["say", "erica", "Uh oh lol"]] },
+  { h:14.2, who:["olivia", "carla", "debbie", "stephanie"], miss:epRevMiss, s:[["walk", "olivia", "plant", 30, "Something is dripping by the door", "chin"], ["arrive", "olivia"], epRev(), ["say", "olivia", "Guys? There's a puddle by the plant!", 3.0],
+    ["walk", "carla", "plant", 24, "Looking at the puddle", null, 0.6], ["walk", "debbie", "plant", 22, "Looking at the puddle", null, -0.6], ["walk", "stephanie", "plant", 20, "Looking at the puddle", null, 1.1], ["arrive", "carla"], ["wait", 3],
+    ["say", "carla", "Okay. Who watered the plant today?"], ["say", "debbie", "Me."], ["say", "stephanie", "Not me! But Erica, Luis, Olivia and Carla did lol", 3.4], ["say", "carla", "So... all of us lol"], ["say", "olivia", "It's the most loved plant in Cambridge lol", 3.0],
+    ["back", "olivia"], ["back", "carla"], ["back", "debbie"], ["back", "stephanie"]] },
+  { h:14.55, who:["erica", "luis"], s:[["say", "erica", "Did you hear? The plant overflowed."], ["say", "luis", "I may have helped lol"], ["say", "erica", "We all helped lol"]] },
+  { h:14.75, who:["allyson", "debbie"], s:[["say", "allyson", "New rule: one person waters the plant.", 3.0], ["say", "debbie", "I'll do it. Mondays only lol"], ["say", "allyson", "Debbie, official plant manager lol"]] },
+  { h:14.95, who:["stephanie", "carla"], s:[["say", "stephanie", "Should we put a sign on it?"], ["say", "carla", "Do not water. Ask Debbie lol"], ["say", "stephanie", "Perfect lol"]] },
+  { h:15.2, who:["carla", "debbie"], s:[["walk", "carla", "plant", 8, "Putting a sign on the plant", "point"], ["arrive", "carla"], ["wait", 4], ["back", "carla"], ["say", "debbie", "Sign is up?"], ["say", "carla", "Watered on Mondays by Debbie lol"]] },
+  { h:15.45, who:["olivia", "erica"], s:[["say", "olivia", "I think the plant is fine. Very hydrated lol"], ["say", "erica", "Good for a month lol"]] },
+  { h:15.7, who:["luis", "stephanie"], s:[["say", "stephanie", "Luis, did you see the sign on the plant?"], ["say", "luis", "Ask Debbie. Got it lol"]] },
+  { h:15.95, who:["debbie", "olivia"], s:[["say", "debbie", "Who mopped up the puddle?"], ["say", "olivia", "Me. With paper towels lol"], ["say", "debbie", "Hero of the day lol"]] },
+  { h:16.25, who:["erica", "allyson"], s:[["say", "erica", "Tomorrow, nobody touches the plant lol"], ["say", "allyson", "Not even to say hi lol"]] }
+];
+
+/* Tue 22: The Last Chocolates. The box from the mystery gift empties "just one" at a time.
+   Payoff: one chocolate left, and nobody takes it. */
+function epEatW(id, off){ return [["walk", id, "coffee", 6, "Taking just one chocolate", "eat", off || 0], ["arrive", id], epChoc(1), ["wait", 2], ["back", id]]; }
+EP_SCRIPTS.choco = [
+  { h:8.3, who:["debbie", "carla"], s:[["say", "debbie", "There are still chocolates from the mystery gift.", 3.2], ["say", "carla", "How many left?"], ["say", "debbie", "Sixteen. I counted lol"], ["say", "carla", "Of course you counted lol"]] },
+  { h:8.5, who:["carla", "debbie"], s:epEatW("carla").concat([["say", "carla", "Just one. For energy lol"], ["say", "debbie", "Fifteen lol"]]) },
+  { h:8.75, who:["olivia", "stephanie"], s:[["say", "olivia", "Are the chocolates still on the counter?"], ["say", "stephanie", "Yes. Stay strong lol"]].concat(epEatW("olivia")).concat([["say", "olivia", "Just one lol"]]) },
+  { h:9.0, who:["erica", "allyson"], s:epEatW("erica").concat([["say", "allyson", "Chocolate before ten?"], ["say", "erica", "It's December. Rules are different lol"]]) },
+  { h:9.25, who:["luis", "debbie"], s:epEatW("luis").concat([["say", "debbie", "Luis, the caramel one again?"], ["say", "luis", "It's tradition now lol"]]) },
+  { h:9.5, who:["stephanie", "carla"], s:epEatW("stephanie").concat([["say", "carla", "Just one?"], ["say", "stephanie", "Just one. Promise lol"]]) },
+  { h:9.75, who:["debbie", "olivia"], s:epEatW("debbie").concat([["say", "olivia", "I thought you were counting them, not eating them lol"], ["say", "debbie", "Both lol"]]) },
+  { h:10.0, who:["allyson", "erica"], s:epEatW("allyson").concat([["say", "erica", "Allyson! You too?"], ["say", "allyson", "The dark one. I waited since Wednesday lol"]]) },
+  { h:10.25, who:["carla", "stephanie"], s:[["say", "carla", "How many chocolates left now?"], ["say", "stephanie", "Nine, I think."], ["say", "carla", "Nine?! It was sixteen this morning lol"]] },
+  { h:10.5, who:["olivia", "luis"], s:epEatW("olivia").concat([["say", "luis", "Second one?"], ["say", "olivia", "The first one doesn't count lol"]]) },
+  { h:10.75, who:["erica", "debbie"], s:epEatW("erica").concat([["say", "debbie", "That's seven left."], ["say", "erica", "Are you still counting? lol"]]) },
+  { h:11.0, who:["stephanie", "allyson"], s:[["say", "stephanie", "We should save some for tomorrow."], ["say", "allyson", "Agreed. Nobody touch them lol"]] },
+  { h:11.25, who:["carla", "olivia"], s:epEatW("carla").concat([["say", "olivia", "Carla, we said save them lol"], ["say", "carla", "I said that before I saw the coconut one lol"]]) },
+  { h:11.5, who:["debbie", "erica"], s:[["say", "debbie", "Six left. I'm putting a note on the box.", 3.0], ["say", "erica", "What does it say?"], ["say", "debbie", "Just one. Really just one lol"]] },
+  { h:12.6, who:["luis", "stephanie"], s:epEatW("luis").concat([["say", "stephanie", "After lunch chocolate?"], ["say", "luis", "Dessert. Totally different lol"]]) },
+  { h:12.85, who:["allyson", "olivia"], s:epEatW("allyson").concat([["say", "olivia", "Four left!"], ["say", "allyson", "We're going too fast lol"]]) },
+  { h:13.1, who:["stephanie", "carla"], s:epEatW("stephanie").concat([["say", "carla", "Stephanie!"], ["say", "stephanie", "It was the last coffee one. It had to be me lol"]]) },
+  { h:13.4, who:["debbie", "erica"], s:epEatW("debbie").concat([["say", "erica", "Two left."], ["say", "debbie", "I'm the one who counts, so it's fine lol"]]) },
+  { h:13.7, who:["erica", "carla"], s:epEatW("erica").concat([["say", "carla", "That leaves one."], ["say", "erica", "Oh no. I took the second last lol"]]) },
+  { h:13.95, who:["olivia", "allyson"], s:[["say", "olivia", "There's only one chocolate left."], ["say", "allyson", "Then nobody takes it. It's the rule."], ["say", "olivia", "What rule? lol"], ["say", "allyson", "The last one rule lol"]] },
+  { h:14.2, who:["carla", "debbie"], s:[["walk", "carla", "coffee", 6, "Looking at the last chocolate", "chin"], ["arrive", "carla"], ["wait", 4], ["back", "carla"], ["say", "debbie", "Did you take it?"], ["say", "carla", "I looked at it. That's all lol"]] },
+  { h:14.45, who:["luis", "olivia"], s:[["say", "olivia", "Luis, the last chocolate is yours if you want.", 3.0], ["say", "luis", "No, no. You take it."], ["say", "olivia", "No, you lol"]] },
+  { h:14.7, who:["stephanie", "erica"], s:[["walk", "stephanie", "coffee", 6, "Almost taking the last chocolate", "chin"], ["arrive", "stephanie"], ["wait", 4], ["back", "stephanie"], ["say", "erica", "Did you?"], ["say", "stephanie", "Almost. I couldn't lol"]] },
+  { h:14.95, who:["debbie", "allyson"], s:[["say", "debbie", "Should we cut it in seven pieces?"], ["say", "allyson", "Tiny pieces lol"], ["say", "debbie", "Very tiny lol"]] },
+  { h:15.2, who:["olivia", "carla", "debbie", "erica"], miss:epRevMiss, s:[["walk", "olivia", "coffee", 30, "Looking at the last chocolate", "chin"], ["walk", "carla", "coffee", 28, "Looking at the last chocolate", null, 0.6], ["walk", "debbie", "coffee", 26, "Looking at the last chocolate", null, -0.6], ["arrive", "olivia"], ["wait", 3], epRev(),
+    ["say", "olivia", "So. One chocolate. Four people."], ["say", "carla", "Nobody wants to be the one lol"], ["say", "debbie", "It's been there for an hour lol"], ["say", "olivia", "Let's leave it. For whoever needs it most.", 3.2], ["say", "carla", "The emergency chocolate lol"],
+    ["back", "olivia"], ["back", "carla"], ["back", "debbie"], ["say", "erica", "Did someone take it?"], ["say", "debbie", "Nobody. It's the emergency chocolate now lol", 3.2]] },
+  { h:15.5, who:["luis", "allyson"], s:[["say", "allyson", "Is the last chocolate still there?"], ["say", "luis", "Still there. Nobody dares lol"]] },
+  { h:15.75, who:["stephanie", "carla"], s:[["say", "stephanie", "What counts as an emergency for the chocolate?", 3.2], ["say", "carla", "A very bad meeting lol"], ["say", "stephanie", "Or a printer jam lol"]] },
+  { h:16.0, who:["erica", "olivia"], s:[["say", "erica", "Party tomorrow! The last chocolate will see it lol", 3.2], ["say", "olivia", "It'll be the guest of honour lol"]] },
+  { h:16.3, who:["debbie", "carla"], s:[["say", "debbie", "One chocolate left. Still. I counted lol"], ["say", "carla", "Good night, chocolate lol"]] }
+];
+
+/* Wed 23: The Office Party. Last day before Christmas. Everyone has a task, the party starts at 3.
+   Payoff: nobody brought cups (everyone brings their own mug, Olivia's blue mug included), and the last one turns off the tree. */
+EP_SCRIPTS.party = [
+  { h:8.3, who:["carla", "debbie"], s:[["say", "carla", "Party day! Three o'clock in the hallway.", 3.0], ["say", "debbie", "I'm on decorations!"], ["say", "carla", "Perfect. I've got the music."]] },
+  { h:8.5, who:["olivia", "erica"], s:[["say", "olivia", "I'm bringing the food. Sandwiches and cookies.", 3.0], ["say", "erica", "I'll get the drinks."], ["say", "olivia", "Perfect. We have everything lol"]] },
+  { h:8.7, who:["stephanie", "carla"], s:[["walk", "stephanie", "coffee", 7, "Checking the last chocolate", "chin"], ["arrive", "stephanie"], ["wait", 3], ["back", "stephanie"], ["say", "carla", "Is it still there?"], ["say", "stephanie", "The last chocolate survived the night lol"]] },
+  { h:8.9, who:["allyson", "luis"], s:[["say", "allyson", "Luis, can you bring a speaker for the music?"], ["say", "luis", "Sure. Volume low, I promise lol"], ["say", "allyson", "Medium is fine lol"]] },
+  { h:9.1, who:["debbie", "olivia"], s:[["walk", "debbie", "meeting", 10, "Putting up party decorations", "reach"], ["arrive", "debbie"], ["wait", 5], ["back", "debbie"], ["say", "olivia", "How's the hallway?"], ["say", "debbie", "Gold ribbon from the mystery gift. Very fancy lol", 3.2]] },
+  { h:9.35, who:["carla", "erica"], s:[["say", "carla", "Playlist question. Classic Christmas or modern?", 3.0], ["say", "erica", "Classic. Always classic."], ["say", "carla", "Classic it is lol"]] },
+  { h:9.6, who:["stephanie", "debbie"], s:[["say", "stephanie", "What can I do for the party?"], ["say", "debbie", "Help me with the lights later?"], ["say", "stephanie", "Deal lol"]] },
+  { h:9.85, who:["luis", "olivia"], s:[["say", "olivia", "Luis, what are your holiday plans?"], ["say", "luis", "Family, food, sleep. In that order lol"], ["say", "olivia", "Best plan lol"]] },
+  { h:10.1, who:["erica", "allyson"], s:[["say", "erica", "Drinks are ordered. Juice and sparkling water.", 3.0], ["say", "allyson", "Great. And everything else?"], ["say", "erica", "Everyone has a task. All covered lol"]] },
+  { h:10.35, who:["debbie", "stephanie"], s:[["walk", "debbie", "meeting", 10, "Hanging lights for the party", "reach"], ["walk", "stephanie", "meeting", 10, "Holding the lights", "reach", 0.6], ["arrive", "debbie"], ["wait", 5], ["back", "debbie"], ["back", "stephanie"], ["say", "debbie", "Lights are up!"], ["say", "stephanie", "Only one bulb is blinking wrong lol"]] },
+  { h:10.6, who:["carla", "olivia"], s:[["say", "carla", "Olivia, how many sandwiches?"], ["say", "olivia", "Thirty. Is that enough?"], ["say", "carla", "For seven people? lol"], ["say", "olivia", "Better too many lol"]] },
+  { h:10.85, who:["allyson", "debbie"], s:[["say", "allyson", "Debbie, the hallway looks amazing."], ["say", "debbie", "Wait until the lights are on lol"]] },
+  { h:11.1, who:["stephanie", "erica"], s:[["say", "stephanie", "What are you doing over the holidays?"], ["say", "erica", "Long walks with the dogs. And cake lol"], ["say", "stephanie", "Mystery cake? lol"]] },
+  { h:11.35, who:["luis", "carla"], s:[["say", "carla", "Luis, the speaker works?"], ["say", "luis", "Tested. Jingle Bells at volume three lol"], ["say", "carla", "Perfect lol"]] },
+  { h:11.6, who:["olivia", "debbie"], s:[["say", "olivia", "Sandwiches are in the fridge."], ["say", "debbie", "The fridge with the good Wi-Fi? lol"], ["say", "olivia", "That one lol"]] },
+  { h:12.6, who:["erica", "carla"], s:[["say", "erica", "Drinks are here!"], ["say", "carla", "Juice, sparkling water, perfect."], ["say", "erica", "All set lol"]] },
+  { h:12.85, who:["debbie", "allyson"], s:[["say", "debbie", "Two hours to the party!"], ["say", "allyson", "Let's finish the important stuff first.", 3.0], ["say", "debbie", "Decorations are important lol"]] },
+  { h:13.1, who:["stephanie", "olivia"], s:[["say", "stephanie", "Did you finish everything before the break?"], ["say", "olivia", "Almost. One email left lol"], ["say", "stephanie", "Same. Always one email lol"]] },
+  { h:13.35, who:["carla", "luis"], s:[["say", "carla", "Luis, last website update of the year?"], ["say", "luis", "Done this morning. All quiet now lol"], ["say", "carla", "Nice lol"]] },
+  { h:13.6, who:["erica", "debbie"], s:[["say", "erica", "Debbie, the plant looks happy."], ["say", "debbie", "Watered on Monday. By me only lol"]] },
+  { h:13.85, who:["olivia", "allyson"], s:[["say", "olivia", "Allyson, are you staying for the whole party?"], ["say", "allyson", "Of course! I'm not missing the sandwiches lol"]] },
+  { h:14.1, who:["carla", "stephanie"], s:[["say", "carla", "Thirty minutes! Everyone ready?"], ["say", "stephanie", "Ready. Hungry, but ready lol"]] },
+  { h:14.35, who:["debbie", "erica"], s:[["walk", "debbie", "meeting", 9, "Last touches on the decorations", "reach"], ["arrive", "debbie"], ["wait", 4], ["back", "debbie"], ["say", "erica", "All done?"], ["say", "debbie", "Fixed the blinking bulb. Perfect now lol"]] },
+  { h:14.6, who:["olivia", "carla"], s:[["walk", "olivia", "coffee", 10, "Bringing the sandwiches out", "eat"], ["arrive", "olivia"], ["wait", 4], ["back", "olivia"], ["say", "carla", "Food is out?"], ["say", "olivia", "Food is out lol"]] },
+  { h:15.0, who:["carla", "erica", "olivia", "debbie"], miss:epRevMiss, s:[["walk", "carla", "meeting", 60, "Office party!", "dance"], ["walk", "erica", "meeting", 58, "Office party!", "dance", 0.6], ["walk", "olivia", "meeting", 56, "Office party!", "dance", -0.6], ["walk", "debbie", "meeting", 54, "Office party!", "dance", 1.2], ["arrive", "carla"], ["wait", 4],
+    ["say", "carla", "Okay, drinks! Who has the cups?"], ["say", "erica", "I brought the drinks. Not the cups lol"], ["say", "olivia", "I brought the food. Not the cups."], ["say", "debbie", "Decorations. No cups lol"], epRev(), ["say", "carla", "Nobody brought cups?! lol"], ["say", "erica", "Everyone grab your mug!", 2.6],
+    ["say", "olivia", "My blue mug finally gets a party lol"], ["say", "debbie", "And our Secret Santa mugs lol"], ["say", "carla", "Best plan B ever. Cheers!"],
+    ["back", "carla"], ["back", "erica"], ["back", "olivia"], ["back", "debbie"]] },
+  { h:15.35, who:["stephanie", "luis"], s:[["say", "stephanie", "Juice in a coffee mug. Very classy lol"], ["say", "luis", "It's the office way lol"]] },
+  { h:15.55, who:["allyson", "erica"], s:[["say", "allyson", "Who brought the chocolates last week? Last chance lol", 3.2], ["say", "erica", "Okay. It was me lol"], ["say", "allyson", "I knew it! lol"]] },
+  { h:15.75, who:["carla", "debbie"], s:[["say", "carla", "Did you hear? The chocolates were from Erica!"], ["say", "debbie", "And she asked me who sent them lol"], ["say", "carla", "Best actress lol"]] },
+  { h:15.95, who:["olivia", "stephanie"], s:[["say", "olivia", "Someone took the last chocolate!"], ["say", "stephanie", "Who?!"], ["say", "olivia", "Nobody knows. New mystery lol"]] },
+  { h:16.15, who:["erica", "allyson"], s:[["say", "erica", "Thank you all. What a year!"], ["say", "allyson", "Merry Christmas, everyone!"], ["say", "erica", "Rest well. See you on the 29th!"]] },
+  { h:16.35, who:["debbie", "luis"], s:[["say", "debbie", "Luis, you're last again. Turn off the tree lights?", 3.2], ["say", "luis", "Merry Christmas, tree lol"]] }
+];
+
+/* Tue 29: The Mystery Sound. Quiet week, half the office is out. A little chirp somewhere, every few minutes.
+   Theories all day. Payoff: Sam finds it, it's the thermostat from Dec 4, the one connected to nothing, low battery. */
+EP_SCRIPTS.sound = [
+  { h:8.4, who:["debbie", "carla"], s:[["say", "debbie", "Did you hear that? A little beep.", 3.0], ["say", "carla", "I thought it was my phone."], ["say", "debbie", "It's not mine either lol"]] },
+  { h:8.6, who:["olivia", "stephanie"], s:[["say", "olivia", "There it is again! Chirp."], ["say", "stephanie", "A bird inside? lol"], ["say", "olivia", "In December? lol"]] },
+  { h:8.8, who:["carla", "debbie"], s:[["walk", "carla", "printer", 8, "Looking for the beeping sound", "chin"], ["arrive", "carla"], ["wait", 4], ["back", "carla"], ["say", "debbie", "The printer?"], ["say", "carla", "Quiet as a mouse. For once lol"]] },
+  { h:9.0, who:["erica", "allyson"], s:[["say", "erica", "What is that beeping?"], ["say", "allyson", "Everyone's asking. Nobody knows."], ["say", "erica", "Quiet week, loud beep lol"]] },
+  { h:9.2, who:["luis", "debbie"], s:[["say", "debbie", "Luis, is it your computer beeping?"], ["say", "luis", "No. I thought it was yours lol"], ["say", "debbie", "Not mine lol"]] },
+  { h:9.4, who:["stephanie", "olivia"], s:[["walk", "stephanie", "coffee", 8, "Checking the coffee machine for the beep", "chin"], ["arrive", "stephanie"], ["wait", 4], ["back", "stephanie"], ["say", "olivia", "Coffee machine?"], ["say", "stephanie", "Working fine. One button lol"]] },
+  { h:9.6, who:["debbie", "carla"], s:[["say", "debbie", "Theory: it's Pixel with a bell on his collar.", 3.0], ["say", "carla", "Pixel wears a bell?"], ["say", "debbie", "Not that I know lol"]] },
+  { h:9.8, who:["olivia", "erica"], s:[["walk", "olivia", "meeting", 8, "Searching the meeting room for the beep", "chin"], ["arrive", "olivia"], ["wait", 4], ["back", "olivia"], ["say", "erica", "Meeting room?"], ["say", "olivia", "Only pens. Erica's pens lol"], ["say", "erica", "So that's where they went lol"]] },
+  { h:10.0, who:["carla", "stephanie"], s:[["say", "carla", "It beeps every ten minutes. I'm timing it.", 3.2], ["say", "stephanie", "Very scientific lol"], ["say", "carla", "Next one at ten past lol"]] },
+  { h:10.2, who:["luis", "allyson"], s:[["say", "allyson", "Is it the smoke alarm?"], ["say", "luis", "I checked. It's quiet."], ["say", "allyson", "Good. Then what? lol"]] },
+  { h:10.4, who:["debbie", "olivia"], s:[["walk", "debbie", "plant", 8, "Checking the plant for the beep", "chin"], ["arrive", "debbie"], ["wait", 4], ["back", "debbie"], ["say", "olivia", "The plant?"], ["say", "debbie", "Plants don't beep. I checked anyway lol"]] },
+  { h:10.6, who:["erica", "carla"], s:[["say", "erica", "Maybe it's a gift with batteries.", 3.0], ["say", "carla", "Another mystery gift? lol"], ["say", "erica", "Not from me this time lol"]] },
+  { h:10.8, who:["stephanie", "debbie"], s:[["say", "stephanie", "I think it's coming from the entrance."], ["say", "debbie", "I think it's coming from the kitchen."], ["say", "stephanie", "So it's everywhere lol"]] },
+  { h:11.0, who:["olivia", "luis"], s:[["say", "olivia", "Luis, can you hear it from your desk?"], ["say", "luis", "Only when my headphones are off lol"], ["say", "olivia", "Lucky lol"]] },
+  { h:11.25, who:["carla", "erica"], s:[["walk", "carla", "thermo", 8, "Following the beep to the entrance", "chin"], ["arrive", "carla"], ["wait", 5], ["back", "carla"], ["say", "erica", "Anything?"], ["say", "carla", "It stopped right when I got there lol"], ["say", "erica", "Shy beep lol"]] },
+  { h:11.5, who:["allyson", "debbie"], s:[["say", "allyson", "Should we call Sam?"], ["say", "debbie", "He's on holiday until two lol"], ["say", "allyson", "Then we wait for two lol"]] },
+  { h:12.6, who:["stephanie", "olivia"], s:[["say", "stephanie", "The beep missed lunch. Very quiet.", 3.0], ["say", "olivia", "It's back now lol"]] },
+  { h:12.85, who:["debbie", "carla"], s:[["walk", "debbie", "printer", 8, "Listening to the printers", "chin"], ["arrive", "debbie"], ["wait", 4], ["back", "debbie"], ["say", "carla", "Printers?"], ["say", "debbie", "Not them. For once it's not the printer lol"]] },
+  { h:13.1, who:["erica", "luis"], s:[["say", "erica", "Luis, is it on the website? Beeping banner? lol"], ["say", "luis", "Our banners are very quiet lol"]] },
+  { h:13.35, who:["olivia", "allyson"], s:[["say", "olivia", "Every time I get close, it stops."], ["say", "allyson", "It knows lol"], ["say", "olivia", "It definitely knows lol"]] },
+  { h:13.6, who:["carla", "stephanie"], s:[["say", "carla", "Beep number twenty two today. I'm still counting.", 3.2], ["say", "stephanie", "You and Debbie with the counting lol"]] },
+  { h:14.0, who:["carla", "debbie", "olivia"], guest:"itsam", miss:epRevMiss, s:[["walk", "itsam", "thermo", 46, "Looking for the beeping sound", "fixprinter"], ["arrive", "itsam"], ["walk", "carla", "thermo", 36, "Watching Sam find the beep", null, 0.55], ["walk", "debbie", "thermo", 34, "Watching Sam find the beep", null, 1.1], ["arrive", "carla"], ["wait", 6],
+    epRev(), ["say", "carla", "Sam found it! It's the thermostat!", 3.0], ["say", "debbie", "The one that isn't connected to anything?!", 3.2], ["say", "carla", "Low battery. It still has batteries lol", 3.0], ["say", "debbie", "Not connected to anything, but it needs batteries lol", 3.2],
+    ["back", "carla"], ["back", "debbie"], ["back", "itsam"], ["say", "olivia", "The thermostat? Again? lol"], ["say", "carla", "Same thermostat. Different mystery lol"]] },
+  { h:14.4, who:["erica", "allyson"], s:[["say", "erica", "The beep was the thermostat. The fake one.", 3.0], ["say", "allyson", "From the thermostat day? lol"], ["say", "erica", "It wanted attention lol"]] },
+  { h:14.65, who:["luis", "stephanie"], s:[["say", "stephanie", "Luis, the beep was the thermostat."], ["say", "luis", "The decorative one? lol"], ["say", "stephanie", "Very decorative lol"]] },
+  { h:14.9, who:["olivia", "debbie"], s:[["say", "olivia", "It's so quiet now. I almost miss it lol"], ["say", "debbie", "I can still hear it in my head lol"]] },
+  { h:15.2, who:["carla", "erica"], s:[["say", "carla", "Final count: thirty one beeps."], ["say", "erica", "You really counted all of them? lol"], ["say", "carla", "Science lol"]] },
+  { h:15.5, who:["stephanie", "allyson"], s:[["say", "stephanie", "Should we just take the thermostat off the wall?", 3.2], ["say", "allyson", "Then what would we argue about? lol"]] },
+  { h:15.8, who:["debbie", "luis"], s:[["say", "debbie", "One more day this year!"], ["say", "luis", "Last day tomorrow. Quiet one lol"], ["say", "debbie", "With no beeps lol"]] },
+  { h:16.2, who:["olivia", "carla"], s:[["say", "olivia", "Good night, thermostat lol"], ["say", "carla", "Good night, new batteries lol"]] }
+];
+
+/* Wed 30: The Last Day of the Year. Resolutions, a look back at every episode, a countdown to 4:30.
+   Payoff: "see you next year", and the last one turns off the tree lights. */
+EP_SCRIPTS.lastday = [
+  { h:8.3, who:["debbie", "carla"], s:[["say", "debbie", "Last day of the year!"], ["say", "carla", "It went so fast!"], ["say", "debbie", "Let's make it a good one lol"]] },
+  { h:8.5, who:["olivia", "stephanie"], s:[["say", "olivia", "What's your new year's resolution?"], ["say", "stephanie", "Drink more water. And less coffee.", 3.0], ["say", "olivia", "Good luck with the second one lol"]] },
+  { h:8.7, who:["erica", "allyson"], s:[["say", "erica", "My resolution: fewer meetings."], ["say", "allyson", "Let's have a meeting about it lol"], ["say", "erica", "Ha. Very funny lol"]] },
+  { h:8.9, who:["luis", "debbie"], s:[["say", "debbie", "Luis, resolution?"], ["say", "luis", "Faster pages. And a new plant lol"], ["say", "debbie", "Only I water it lol"]] },
+  { h:9.1, who:["carla", "olivia"], s:[["say", "carla", "Remember the printer? Two hundred brochures?", 3.0], ["say", "olivia", "And then four hundred lol"], ["say", "carla", "I still have a box of them lol"]] },
+  { h:9.3, who:["stephanie", "debbie"], s:[["say", "stephanie", "Best mystery of December?"], ["say", "debbie", "The cake. Easy lol"], ["say", "stephanie", "I say the mug lol"]] },
+  { h:9.5, who:["olivia", "erica"], s:[["say", "olivia", "My resolution: always check the dishwasher first.", 3.2], ["say", "erica", "Best resolution in the office lol"]] },
+  { h:9.7, who:["allyson", "carla"], s:[["say", "allyson", "Carla, what's first in January?"], ["say", "carla", "Three shows. Brochures already printed lol"], ["say", "allyson", "Very prepared lol"]] },
+  { h:9.9, who:["debbie", "olivia"], s:[["walk", "debbie", "plant", 7, "Watering the plant one last time this year", "water"], ["arrive", "debbie"], ["wait", 4], ["back", "debbie"], ["say", "olivia", "Only you?"], ["say", "debbie", "Only me. As per the sign lol"]] },
+  { h:10.1, who:["luis", "stephanie"], s:[["say", "stephanie", "Luis, what was the best thing on the website this year?", 3.2], ["say", "luis", "All the new product pages. Lots of them!", 3.0], ["say", "stephanie", "So many photos lol"]] },
+  { h:10.3, who:["carla", "erica"], s:[["say", "carla", "Remember the Wi-Fi day? Three booth orders?", 3.0], ["say", "erica", "And everyone at the coffee machine lol"]] },
+  { h:10.5, who:["olivia", "allyson"], s:[["say", "olivia", "My resolution: bring more cookies."], ["say", "allyson", "Best resolution so far lol"]] },
+  { h:10.7, who:["stephanie", "carla"], s:[["walk", "stephanie", "coffee", 7, "Last coffee of the year", "sip"], ["arrive", "stephanie"], ["wait", 4], ["back", "stephanie"], ["say", "carla", "How many coffees this year?"], ["say", "stephanie", "Don't ask lol"]] },
+  { h:10.9, who:["debbie", "erica"], s:[["say", "debbie", "The thermostat beeped once today."], ["say", "erica", "New batteries yesterday! lol"], ["say", "debbie", "Just saying goodbye lol"]] },
+  { h:11.1, who:["luis", "carla"], s:[["say", "carla", "Luis, the virtual office, will it keep going next year?", 3.2], ["say", "luis", "Of course! Same desks, same people lol"], ["say", "carla", "Same printer lol"]] },
+  { h:11.4, who:["erica", "olivia"], s:[["say", "erica", "Thank you for a great year, Olivia."], ["say", "olivia", "Thank you! It was a fun one."]] },
+  { h:12.6, who:["allyson", "debbie"], s:[["say", "allyson", "Debbie, what was your favourite moment this year?", 3.0], ["say", "debbie", "Fixing the coffee machine. One button lol"], ["say", "allyson", "A legend lol"]] },
+  { h:12.85, who:["carla", "stephanie"], s:[["say", "carla", "My resolution: no printing on Thursdays lol"], ["say", "stephanie", "Smart lol"]] },
+  { h:13.1, who:["olivia", "luis"], s:[["say", "olivia", "Luis, any plans for New Year's Eve?"], ["say", "luis", "Quiet dinner. And fireworks on TV lol"], ["say", "olivia", "Perfect lol"]] },
+  { h:13.35, who:["erica", "carla"], s:[["say", "erica", "Remember the Secret Santa? The matching mugs?", 3.0], ["say", "carla", "Debbie and Stephanie lol"], ["say", "erica", "Same shop lol"]] },
+  { h:13.6, who:["stephanie", "debbie"], s:[["say", "stephanie", "Are you using the Secret Santa mug?"], ["say", "debbie", "Every day. Never in the dishwasher lol"]] },
+  { h:13.85, who:["allyson", "erica"], s:[["say", "allyson", "Who brought the chocolates in the end?"], ["say", "erica", "You know who lol"], ["say", "allyson", "Best mystery Santa lol"]] },
+  { h:14.1, who:["olivia", "carla"], s:[["say", "olivia", "Two and a half hours left this year!"], ["say", "carla", "Let's make them count lol"]] },
+  { h:14.35, who:["luis", "debbie"], s:[["say", "debbie", "Luis, last website change of the year?"], ["say", "luis", "Already done. Now it's just watching lol"]] },
+  { h:14.6, who:["carla", "erica", "olivia", "debbie"], s:[["walk", "carla", "meeting", 40, "End of year toast", "toast"], ["walk", "erica", "meeting", 38, "End of year toast", "toast", 0.6], ["walk", "olivia", "meeting", 36, "End of year toast", "toast", -0.6], ["walk", "debbie", "meeting", 34, "End of year toast", "toast", 1.2], ["arrive", "carla"], ["wait", 4],
+    ["say", "erica", "To a great year, everyone!"], ["say", "carla", "To the printer, the cake and the mug lol"], ["say", "olivia", "To the dishwasher lol"], ["say", "debbie", "To the plant. Only watered by me lol"], ["say", "erica", "Cheers!", 2.4],
+    ["back", "carla"], ["back", "erica"], ["back", "olivia"], ["back", "debbie"]] },
+  { h:15.0, who:["stephanie", "allyson"], s:[["say", "stephanie", "That was a nice toast."], ["say", "allyson", "Juice in mugs again lol"], ["say", "stephanie", "Our tradition now lol"]] },
+  { h:15.25, who:["olivia", "erica"], s:[["say", "olivia", "One more hour! Countdown!"], ["say", "erica", "Last emails of the year. Then done!"]] },
+  { h:15.5, who:["debbie", "carla"], s:[["say", "debbie", "Inbox zero for the year?"], ["say", "carla", "Inbox fifty. Close enough lol"]] },
+  { h:15.75, who:["luis", "stephanie"], s:[["say", "stephanie", "Luis, happy new year!"], ["say", "luis", "Happy new year! See you in January."]] },
+  { h:16.0, who:["allyson", "erica"], s:[["say", "allyson", "Thank you all for this year."], ["say", "erica", "Best team. Rest well, everyone!"]] },
+  { h:16.2, who:["carla", "olivia"], s:[["say", "carla", "Thirty minutes left of the year lol"], ["say", "olivia", "Let's go out on a high lol"]] },
+  { h:16.4, who:["debbie", "luis"], s:[["say", "debbie", "Luis, last one out turns off the tree?"], ["say", "luis", "Always me lol. See you next year!", 3.0], ["say", "debbie", "See you next year!"]] }
+];
+
+/* topic talk for the days above: one liners (simSeason) and desk chats (weights like the mug day, about half the chats) */
+var EP_TALK = {};
+EP_TALK.gift = { from:11.5,
+  pre:[["Any news on the mystery gift?", "Still no card lol"], ["Who leaves a gift without a name?", "A very shy Santa lol"], ["I saw the gift again. Gold bow.", "So fancy lol"], ["Do you think it's for someone special?", "Or for all of us?"],
+    ["Debbie shook the gift lol", "And it rattles!"], ["Gift update?", "No gift update lol"], ["What could rattle in a box?", "Small things. Many small things lol"], ["Maybe it's from a client.", "Then where's the logo?"],
+    ["I keep walking past that gift.", "Same lol"], ["Should we open it?", "Not yet lol"], ["Red paper, gold ribbon.", "Someone took their time."], ["Who saw it first?", "Debbie, after lunch."], ["I bet it's chocolates.", "Or socks lol"], ["Still no name on the gift?", "Not a letter lol"]],
+  post:[["The gift was chocolates for the team!", "Best mystery of the year lol"], ["For the whole team. So nice.", "Whoever it was lol"], ["Did you get a chocolate?", "The caramel one lol"], ["We still don't know who sent it.", "Mystery Santa lol"], ["The writing was on the bottom all along.", "Nobody turned it over lol"]],
+  chats:{ pre:[[2, "gf1", [["Any news on the gift?", "Did someone open the gift?", "Is the mystery gift still there?"], ["Not yet.", "Still wrapped lol", "Still no card."], ["It'll be solved lol", "Very patient gift lol", "Someone has to know!"]]],
+    [1.6, "gf2", [["Who do you think left the gift?", "My theory on the gift: a supplier.", "What if the gift is for one person?"], ["No idea lol", "Without a logo? lol", "Then they'd better find it lol"], ["Mystery lol", "True lol", "Classic lol"]]],
+    [1.5, "gf3", [["Did you see the bow on that gift?", "I looked at the gift again.", "That gift is so nicely wrapped."], ["Gold ribbon lol", "And?", "Someone took their time."], ["Very fancy lol", "Still a mystery lol", "Respect lol"]]]],
+   post:[[3, "gf4", [["The gift was chocolates!", "Did you hear what was in the gift?", "For the whole team, it said!"], ["Best surprise lol", "Chocolates lol", "So nice lol"], ["Who sent it though?", "Mystery Santa lol", "Happy holidays lol"]]]] } };
+EP_TALK.wifi = {
+  pre:[["Is the Wi-Fi back?", "Up for a second lol"], ["My email is still sending.", "Mine too lol"], ["One bar in the meeting room.", "One is something lol"], ["Wi-Fi update?", "No Wi-Fi update lol"], ["Does the fridge still have signal?", "Not anymore lol"],
+    ["I'm on my phone hotspot.", "Smart lol"], ["It dropped right when I clicked send.", "It knows lol"], ["The little dinosaur game is fun.", "Two hundred points lol"], ["Is it the whole building?", "That's what Sam said."], ["Did Carla's booth order go?", "Maybe three times lol"],
+    ["My page is still loading.", "Since nine lol"], ["Should we restart the router?", "Where is it? lol"], ["I wrote my emails offline.", "Outbox party later lol"], ["Can you load anything?", "Half a picture lol"]],
+  post:[["The Wi-Fi came back when we went for coffee.", "Of course it did lol"], ["All my emails sent at once.", "Inbox party lol"], ["Three booth orders lol", "Only one counted, phew lol"], ["New rule: Wi-Fi drops, coffee break.", "Best rule lol"], ["Is it still working?", "So far lol"]],
+  chats:{ pre:[[2, "wf1", [["Is the Wi-Fi working for you?", "Did your email go?", "Any signal at your desk?"], ["On and off lol", "No idea lol", "One bar lol"], ["Classic lol", "Same here lol", "Something lol"]]],
+    [1.6, "wf2", [["I tried the meeting room for signal.", "I held my phone up by the door.", "I tried the kitchen for Wi-Fi."], ["Any luck?", "And?", "Better?"], ["For two seconds lol", "Nothing lol", "Next to the fridge lol"]]],
+    [1.5, "wf3", [["Did someone call Sam?", "Is it the router?", "Is the whole building down?"], ["He's coming after lunch.", "Nobody knows where it is lol", "Apparently lol"], ["Okay lol", "Classic lol", "At least it's not just us lol"]]]],
+   post:[[3, "wf4", [["The Wi-Fi is back!", "Did your emails go out?", "It came back during the coffee break!"], ["Right when we gave up lol", "All at once lol", "Of course it did lol"], ["Classic lol", "Inbox party lol", "Coffee fixes everything lol"]]]] } };
+EP_TALK.santa = {
+  pre:[["Who did you get for Secret Santa?", "It's a secret lol"], ["Everyone is asking weird questions today.", "Coffee or tea? lol"], ["Is the budget twenty five?", "Max twenty five lol"], ["Did you see Stephanie's shopping bag?", "Don't look in it lol"], ["Exchange at three!", "I'm not ready lol"],
+    ["What do you buy for twenty five dollars?", "A mug, apparently lol"], ["The corner shop is busy today.", "I wonder why lol"], ["Did you wrap yours yet?", "With a lot of tape lol"], ["I already know who has me.", "No you don't lol"], ["Santa update?", "Top secret lol"],
+    ["Debbie asked my favourite colour.", "Suspicious lol"], ["How do you wrap a mug?", "Very carefully lol"], ["Gifts under the tree before three.", "Mine's there lol"]],
+  post:[["Debbie and Stephanie drew each other!", "And both bought mugs lol"], ["Same shop, same gift lol", "Classic lol"], ["Did you like your gift?", "Loved it lol"], ["Matching mugs now lol", "Keep them out of the dishwasher lol"], ["Best Secret Santa ever?", "The fastest lol"]],
+  chats:{ pre:[[2, "ss1", [["Who did you get for Secret Santa?", "Did you buy your Secret Santa gift?", "Any idea who has you?"], ["Can't say lol", "At lunch lol", "Not a clue lol"], ["Very secret lol", "Good luck lol", "Me neither lol"]]],
+    [1.6, "ss2", [["Random question. Coffee or tea?", "Random question. Favourite colour?", "Do you like candles? No reason."], ["Why? lol", "Hmm. Green lol", "Very suspicious lol"], ["No reason lol", "Just asking lol", "Research lol"]]],
+    [1.5, "ss3", [["Did you wrap your gift yet?", "Is there wrapping paper left?", "How do you wrap something round?"], ["With a lot of tape lol", "Barely lol", "You don't lol"], ["Same lol", "Classic lol", "Good point lol"]]]],
+   post:[[3, "ss4", [["Debbie and Stephanie drew each other!", "Did you see the Secret Santa?", "Two matching mugs lol"], ["Both bought mugs lol", "Best exchange ever lol", "Same shop lol"], ["Classic lol", "So sweet lol", "Love it lol"]]]] } };
+EP_TALK.plant = {
+  pre:[["Did anyone water the plant by the door?", "I did! This morning."], ["The plant looks shiny today.", "Very hydrated lol"], ["Nobody ever waters that plant.", "I just did lol"], ["Plant update?", "Very green lol"], ["Is the soil supposed to be that wet?", "Hmm lol"],
+    ["I gave the plant a big glass.", "So did I lol"], ["How many people watered the plant?", "Five, I think lol"], ["Should we have a watering schedule?", "With columns lol"], ["Is the plant dripping?", "Little drips lol"], ["That plant had a big Monday.", "Very loved plant lol"]],
+  post:[["The plant overflowed lol", "Five waterings in one morning lol"], ["Watered on Mondays by Debbie.", "Official plant manager lol"], ["Who mopped the puddle?", "Olivia, with paper towels."], ["Don't water the plant!", "Ask Debbie lol"], ["Most loved plant in Cambridge.", "And the wettest lol"]],
+  chats:{ pre:[[2, "pl1", [["Did you water the plant today?", "The plant by the door looks better.", "Has anyone watered the plant?"], ["This morning!", "I watered it lol", "Me lol"], ["Me too lol", "Oh. Me too lol", "Uh oh lol"]]],
+    [1.6, "pl2", [["Does anyone know who looks after the plant?", "Who is in charge of the plant?", "Is there a plant person here?"], ["Nobody, I think.", "Everyone, apparently lol", "Not me lol"], ["Poor plant lol", "Hmm lol", "Someone should lol"]]]],
+   post:[[3, "pl3", [["The plant overflowed!", "Did you see the puddle?", "How many people watered the plant?"], ["Five of us lol", "All of us lol", "Everyone lol"], ["Debbie only from now on lol", "Very loved plant lol", "Classic lol"]]]] } };
+EP_TALK.choco = {
+  pre:[["How many chocolates left?", "Debbie is counting lol"], ["Just one chocolate. For energy.", "That's what everyone says lol"], ["The chocolates are going fast.", "Very fast lol"], ["Did you take the caramel one?", "Luis did lol"], ["Chocolate before ten?", "It's December lol"],
+    ["Chocolate update?", "Fewer than before lol"], ["We should save some for tomorrow.", "Too late lol"], ["Debbie put a note on the box.", "Just one. Really lol"], ["Who took the coconut one?", "Carla lol"], ["I'm staying away from the counter.", "Smart lol"]],
+  post:[["One chocolate left. Nobody takes it.", "The emergency chocolate lol"], ["Is the last chocolate still there?", "Still there lol"], ["What counts as an emergency?", "A printer jam lol"], ["You take it.", "No, you lol"], ["The last chocolate rule.", "Nobody touches it lol"]],
+  chats:{ pre:[[2, "ch1", [["Did you have a chocolate?", "How many chocolates are left?", "Are you counting the chocolates?"], ["Just one lol", "Not many lol", "Debbie is lol"], ["Same lol", "Going fast lol", "Of course lol"]]],
+    [1.6, "ch2", [["The chocolates won't last the day.", "Should we save some for tomorrow?", "Who keeps taking the chocolates?"], ["Everyone lol", "Too late lol", "Everyone, just one each lol"], ["Classic lol", "Ha lol", "Just one lol"]]]],
+   post:[[3, "ch3", [["There's one chocolate left.", "Nobody takes the last chocolate!", "Is the last chocolate still there?"], ["The emergency chocolate lol", "It's the rule lol", "Nobody dares lol"], ["Leave it lol", "Respect the rule lol", "Still there lol"]]]] } };
+EP_TALK.party = {
+  pre:[["Party at three!", "Can't wait lol"], ["What's your task for the party?", "Decorations lol"], ["Classic or modern Christmas music?", "Classic, always."], ["Thirty sandwiches lol", "For seven people lol"], ["The hallway looks amazing.", "Gold ribbon lol"],
+    ["Party update?", "Everything is covered lol"], ["Is the last chocolate still there?", "Survived the night lol"], ["Holiday plans?", "Family, food, sleep lol"], ["The lights are up!", "One bulb blinks wrong lol"], ["Last day before the break!", "Finally lol"]],
+  post:[["Nobody brought cups lol", "Mugs it is lol"], ["Juice in a coffee mug.", "Very classy lol"], ["The chocolates were from Erica!", "Best actress lol"], ["Merry Christmas!", "See you on the 29th!"], ["Who took the last chocolate?", "New mystery lol"]],
+  chats:{ pre:[[2, "pa1", [["Ready for the party?", "What are you bringing to the party?", "Is everything ready for three?"], ["So ready lol", "My appetite lol", "Almost lol"], ["Same lol", "Ha lol", "Can't wait lol"]]],
+    [1.6, "pa2", [["Any plans for the holidays?", "Are you travelling for Christmas?", "What are you doing over the break?"], ["Family and food lol", "Staying home this year.", "Sleeping a lot lol"], ["Perfect lol", "Nice and quiet.", "Best plan lol"]]]],
+   post:[[3, "pa3", [["Nobody brought cups!", "Great party!", "The chocolates were from Erica!"], ["Mugs saved us lol", "Best one yet lol", "I knew it lol"], ["Classic lol", "Merry Christmas lol", "Best actress lol"]]]] } };
+EP_TALK.sound = {
+  pre:[["Did you hear that beep?", "Again lol"], ["What is that chirp?", "Nobody knows lol"], ["Every ten minutes. Carla is timing it.", "Very scientific lol"], ["Beep update?", "Still beeping lol"], ["Is it the smoke alarm?", "Luis checked. Quiet."],
+    ["I think it's by the entrance.", "I think it's the kitchen lol"], ["It stops when you get close.", "It knows lol"], ["Not the printer, for once.", "A miracle lol"], ["Maybe Pixel has a bell.", "Since when? lol"], ["There it is again!", "Chirp lol"]],
+  post:[["The beep was the thermostat!", "The fake one lol"], ["Not connected to anything, needs batteries.", "Classic thermostat lol"], ["So quiet now.", "I miss the beep lol"], ["Thirty one beeps, Carla counted.", "Science lol"], ["Sam found it in two minutes.", "Of course lol"]],
+  chats:{ pre:[[2, "sd1", [["Can you hear the beep?", "Where is that beeping coming from?", "Did you hear the chirp again?"], ["Every few minutes lol", "No idea lol", "There it goes lol"], ["Driving me crazy lol", "Mystery lol", "Again lol"]]],
+    [1.6, "sd2", [["I checked the printers for the beep.", "I looked in the kitchen for the beep.", "I listened by the door."], ["And?", "Anything?", "Any luck?"], ["Nothing lol", "It stopped lol", "Not there lol"]]]],
+   post:[[3, "sd3", [["The beep was the thermostat!", "Did you hear what was beeping?", "It was the thermostat, low battery!"], ["The fake one lol", "The one connected to nothing lol", "Of course lol"], ["Classic lol", "Same thermostat lol", "Best mystery lol"]]]] } };
+EP_TALK.lastday = {
+  pre:[["Last day of the year!", "So fast lol"], ["New year's resolution?", "More water, less coffee lol"], ["Remember the printer day?", "Two hundred brochures lol"], ["Best mystery of December?", "The cake lol"], ["Remember the blue mug?", "In the dishwasher lol"],
+    ["Any plans for New Year's Eve?", "Quiet dinner lol"], ["What a year!", "Best team lol"], ["Remember the thermostat?", "Connected to nothing lol"], ["My resolution: bring more cookies.", "Best one lol"], ["Last coffee of the year?", "Not yet lol"]],
+  chats:{ pre:[[2, "ld1", [["What's your resolution?", "Any new year's resolution?", "What's your goal for next year?"], ["More walks lol", "Less coffee. Maybe lol", "Bring more cookies lol"], ["Good one lol", "Good luck lol", "Best one lol"]]],
+    [1.6, "ld2", [["What was your favourite December mystery?", "Remember the coffee machine?", "Remember the plant puddle?"], ["The cake lol", "One button lol", "Five waterings lol"], ["Classic lol", "Debbie lol", "Ha lol"]]]] } };
+
+/* the Dec 16 gift on the counter (wrapped until the payoff, then an open box of chocolates), the same box on Dec 22 and 23,
+   and the Dec 21 puddle under the plant by the door */
+function giftDraw(){
+  if (!LIFE.counter) return;
+  if (!EP.gift) {
+    var g = new T.Group(); g.position.set(-0.14, 0.79, -0.02); LIFE.counter.g.add(g);
+    var red = M("#b8202e", { roughness:0.45 }), gold = M("#d9a531", { roughness:0.3, metalness:0.4 }), brown = M("#4a2a18", { roughness:0.5 }), cream = M("#f1e3c8", { roughness:0.6 });
+    var wrap = new T.Group(); g.add(wrap);
+    add(G.box, red, 0.22, 0.09, 0.16, 0, 0.045, 0, wrap, false);
+    add(G.box, gold, 0.225, 0.092, 0.025, 0, 0.046, 0, wrap, false);
+    add(G.box, gold, 0.025, 0.092, 0.165, 0, 0.046, 0, wrap, false);
+    var b1 = new T.Mesh(new T.TorusGeometry(0.022, 0.007, 8, 16), gold); b1.position.set(-0.02, 0.1, 0); b1.rotation.y = 0.6; wrap.add(b1);
+    var b2 = new T.Mesh(new T.TorusGeometry(0.022, 0.007, 8, 16), gold); b2.position.set(0.02, 0.1, 0); b2.rotation.y = -0.6; wrap.add(b2);
+    var open = new T.Group(); g.add(open);
+    add(G.box, red, 0.22, 0.03, 0.16, 0, 0.015, 0, open, false);
+    add(G.box, cream, 0.2, 0.004, 0.14, 0, 0.031, 0, open, false);
+    var pcs = [];
+    for (var i = 0; i < 16; i++) { var c = new T.Mesh(new T.SphereGeometry(0.014, 10, 8), i % 3 === 1 ? M("#7a4a2a", { roughness:0.5 }) : brown); c.scale.y = 0.7; c.position.set(-0.075 + (i % 4) * 0.05, 0.041, -0.05 + Math.floor(i / 4) * 0.034); open.add(c); pcs.push(c); }
+    g.traverse(function(o){ o.userData.dyn = true; });
+    EP.gift = { g:g, wrap:wrap, open:open, pcs:pcs };
+  }
+  var today = EP.day === dayKey(), id = EP.id, left = 16;
+  var on = today && ((id === "gift" && DAY.h >= 11.45) || id === "choco" || (id === "party" && DAY.h < 15.9));
+  EP.gift.g.visible = on;
+  if (!on) return;
+  var wrapped = id === "gift" && !EP.reveal;
+  EP.gift.wrap.visible = wrapped; EP.gift.open.visible = !wrapped;
+  if (id === "gift") left = EP.reveal ? (DAY.h >= 15.4 ? 14 : 16) : 16;
+  if (id === "choco") left = 16 - (EP.eaten || 0);
+  if (id === "party") left = 1;
+  EP.gift.pcs.forEach(function(c, i){ c.visible = i < left; });
+}
+function puddleDraw(){
+  if (typeof scene === "undefined") return;
+  if (!EP.puddle) { var m = new T.Mesh(new T.CircleGeometry(0.34, 28), new T.MeshStandardMaterial({ color:0x8fb8d8, roughness:0.05, metalness:0.1, transparent:true, opacity:0.55 })); m.rotation.x = -Math.PI / 2; m.position.set(-2.4, 0.006, 5.72); m.scale.set(1.25, 0.9, 1); m.userData.dyn = true; scene.add(m); EP.puddle = m; }
+  EP.puddle.visible = EP.id === "plant" && EP.day === dayKey() && !!EP.reveal;
+}
 var NEWS = [
   { id:"pizza", until:new Date(2026, 10, 24, 18).getTime(),
     drift:["I heard it's pizza AND wings on the 24th!", "Apparently it's pizza, wings and dessert on the 24th.", "Someone said it's a full party on the 24th, pizza, wings, dessert, everything!"], lines:["Did you hear? Pizza on the 24th, from the Halloween win!", "Wait really?? Yay!", "Same week as the Christmas lunch too."] },
