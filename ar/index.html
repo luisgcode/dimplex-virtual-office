@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dimplex Virtual Office in AR</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+<style>
+  html,body { margin:0; height:100%; font-family:system-ui,-apple-system,Segoe UI,sans-serif; background:#eef1f4; color:#1b1f24; }
+  model-viewer { width:100%; height:100%; background:transparent; }
+  .ar-btn { position:absolute; left:50%; bottom:calc(28px + env(safe-area-inset-bottom)); transform:translateX(-50%); border:0; border-radius:28px; padding:16px 28px; background:#c8102e; color:#fff; font:600 17px system-ui,sans-serif; box-shadow:0 6px 20px rgba(0,0,0,.25); }
+  .hint { position:absolute; top:16px; left:50%; transform:translateX(-50%); background:rgba(0,0,0,.6); color:#fff; padding:8px 14px; border-radius:20px; font-size:14px; white-space:nowrap; }
+  .bar { position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); text-align:center; font-size:15px; }
+  .ios { display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; padding:24px; box-sizing:border-box; text-align:center; gap:6px; }
+  .ios[hidden] { display:none; }
+  .ios .t { font-size:22px; font-weight:700; margin:0 0 4px; }
+  .ios p { margin:0; max-width:320px; line-height:1.4; }
+  .ios .s { font-size:13px; color:#5b6470; margin-top:14px; }
+  .ios-btn { position:static; transform:none; margin-top:18px; text-decoration:none; display:inline-block; }
+</style>
+</head>
+<body>
+<div id="ios" class="ios" hidden>
+  <p class="t">Dimplex Virtual Office</p>
+  <p>Tap the button, point at the floor, then pinch with two fingers to make it bigger and walk in.</p>
+  <a rel="ar" href="office.usdz?v=2" class="ar-btn ios-btn"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="1" height="1">View in your space</a>
+  <p class="s">The file is about 23 MB, it can take a few seconds on wifi.</p>
+</div>
+<model-viewer id="mv" src="office.glb?v=1" ios-src="office.usdz?v=2" alt="Dimplex virtual office, 3D view"
+  ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-scale="auto"
+  camera-controls touch-action="pan-y" environment-image="neutral" shadow-intensity="0.8"
+  camera-orbit="30deg 55deg auto" interaction-prompt="none">
+  <div slot="progress-bar" class="bar" id="load">Loading the office...</div>
+  <div class="hint">Drag to look around, pinch to zoom</div>
+  <button slot="ar-button" class="ar-btn">View in your space</button>
+</model-viewer>
+<script>
+  var IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (IOS) { document.getElementById('mv').remove(); document.getElementById('ios').hidden = false; }
+  else document.getElementById('mv').addEventListener('progress', function(e){ var l = document.getElementById('load'); if (l) l.textContent = 'Loading the office... ' + Math.round(e.detail.totalProgress * 100) + '%'; });
+  if (!IOS) document.querySelector('model-viewer').addEventListener('load', function(){ var l = document.getElementById('load'); if (l) l.remove(); });
+</script>
+</body>
+</html>
