@@ -181,6 +181,9 @@ renderer.toneMappingExposure = 1.0;
 renderer.useLegacyLights = true;
 stage.insertBefore(renderer.domElement, stage.firstChild);
 var canvas = renderer.domElement;
+/* ?ar=1: the same live office can be placed in the room through the phone camera (WebXR, Android Chrome) */
+var AR = /[?&]ar=1/.test(location.search);
+if (AR) { renderer.xr.enabled = true; renderer.xr.setFramebufferScaleFactor(0.8); }
 var maxAniso = renderer.capabilities.getMaxAnisotropy();
 
 var scene = new T.Scene();
@@ -12399,7 +12402,7 @@ if (/[?&]fps=1/.test(location.search || "")) {
   (function(){ var n0 = 0, t0 = performance.now(); setInterval(function(){ var t1 = performance.now(), n1 = STATS.n; FPS_EL.textContent = Math.round((n1 - n0) * 1000 / (t1 - t0)) + " fps · " + STATS.calls + " draws"; n0 = n1; t0 = t1; }, 1000); })();
 }
 function frame(){
-  requestAnimationFrame(frame);
+  if (!AR) requestAnimationFrame(frame);
   if (document.hidden) return;
   var nowMs = performance.now();
   if (STATS.last) { STATS.ms += nowMs - STATS.last; STATS.n++; }
@@ -12512,12 +12515,20 @@ function frame(){
   /* remote screens: low resolution, one screen per frame */
   if (frameNo % SHADOW_EVERY === 0) renderer.shadowMap.needsUpdate = true;
   var rp = frameNo % 3 === 0 ? REMOTE[(frameNo / 3) % REMOTE.length] : null;
+  var inXR = AR && renderer.xr.isPresenting;
+  if (inXR) {
+    /* in AR the camera feed is the background and three draws straight into the XR framebuffer */
+    var bg0 = scene.background; scene.background = null;
+    renderer.render(scene, camera);
+    scene.background = bg0;
+  } else {
   if (rp && !rp.camOff) { renderer.setRenderTarget(rp.rt); renderer.render(rp.rs, rp.rcam); }
   renderer.setRenderTarget(null);
   if (composer && !aoFailed) {
     try { composer.render(dt); } catch (e) { aoFailed = true; renderer.render(scene, camera); }
   } else renderer.render(scene, camera);
-  if (focus && !ptile.hidden) {
+  }
+  if (focus && !ptile.hidden && !inXR) {
     var small = window.innerWidth <= 640;
     ptile.style.bottom = small && !card.hidden ? (card.offsetHeight + 22) + "px" : "";
     var pm = MOODS[focus.mood.kind].e + " " + MOODS[focus.mood.kind].label;
@@ -12571,7 +12582,70 @@ try { await Promise.race([Promise.all([WX_FIRST, WNEWS_FIRST, FINAL_FIRST]), new
   SIM.loadMs = +(performance.now() - l0).toFixed(1); SIM.loadTicks = n;
   console.info("[world] caught up " + n + " ticks to " + fmtH(WT() / 3600) + " in " + SIM.loadMs + " ms");
 })();
-requestAnimationFrame(frame);
+if (AR) startAR(); else requestAnimationFrame(frame);
+
+/* ---------- AR: the office on the floor, from tabletop model to real size you can walk into ---------- */
+async function startAR(){
+  var ARB = (await import("three/addons/webxr/ARButton.js")).ARButton;
+  var STEPS = [0.02, 0.05, 0.1, 0.25, 0.5, 1], si = 1, placed = false, hitSrc = null, hitAsked = false;
+  var anchor = new T.Vector3(), center = new T.Vector3();
+  var ui = document.createElement("div");
+  ui.style.cssText = "position:fixed;inset:0;pointer-events:none;font:600 15px/1.3 system-ui,sans-serif;color:#fff";
+  ui.innerHTML = '<div id="arMsg" style="position:absolute;top:16px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);padding:8px 14px;border-radius:20px;white-space:nowrap">Point at the floor and tap to place the office</div>'
+    + '<div id="arBar" style="position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;gap:10px;pointer-events:auto">'
+    + '<button data-k="-" style="width:56px;height:56px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:28px">&minus;</button>'
+    + '<button data-k="p" style="height:56px;padding:0 18px;border-radius:28px;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:15px">Move here</button>'
+    + '<button data-k="+" style="width:56px;height:56px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:28px">+</button></div>';
+  document.body.appendChild(ui);
+  var msg = ui.querySelector("#arMsg");
+  var reticle = new T.Mesh(new T.RingGeometry(0.12, 0.16, 40).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color:0xffffff, transparent:true, opacity:0.85, depthTest:false }));
+  reticle.matrixAutoUpdate = false; reticle.visible = false; reticle.renderOrder = 999;
+  var rScene = new T.Scene(); rScene.add(reticle);
+  function scaleLabel(){ var s = STEPS[si]; return s === 1 ? "Real size: walk in" : "Scale 1:" + Math.round(1 / s); }
+  function apply(){
+    var s = STEPS[si];
+    scene.scale.setScalar(s);
+    scene.position.set(anchor.x - center.x * s, anchor.y, anchor.z - center.z * s);
+    scene.updateMatrixWorld(true);
+    msg.textContent = scaleLabel();
+  }
+  function place(){
+    if (!reticle.visible) return;
+    anchor.setFromMatrixPosition(reticle.matrix);
+    center.set(view.tx, 0, view.tz);
+    placed = true; apply();
+  }
+  ui.querySelector("#arBar").addEventListener("beforexrselect", function(e){ e.preventDefault(); });
+  ui.querySelectorAll("button").forEach(function(b){ b.addEventListener("click", function(){
+    var k = b.getAttribute("data-k");
+    if (k === "p") place();
+    else if (placed) { si = Math.max(0, Math.min(STEPS.length - 1, si + (k === "+" ? 1 : -1))); apply(); }
+  }); });
+  var ctl = renderer.xr.getController(0);
+  ctl.addEventListener("select", function(){ if (!placed) place(); });
+  renderer.xr.addEventListener("sessionstart", function(){ placed = false; hitAsked = false; hitSrc = null; scene.visible = false; msg.textContent = "Point at the floor and tap to place the office"; });
+  renderer.xr.addEventListener("sessionend", function(){ hitSrc = null; scene.visible = true; scene.position.set(0, 0, 0); scene.scale.setScalar(1); scene.updateMatrixWorld(true); });
+  var btn = ARB.createButton(renderer, { requiredFeatures:["hit-test"], optionalFeatures:["dom-overlay"], domOverlay:{ root:ui } });
+  btn.style.zIndex = "9999";
+  document.body.appendChild(btn);
+  renderer.setAnimationLoop(function(time, xf){
+    if (xf) {
+      var sess = renderer.xr.getSession(), ref = renderer.xr.getReferenceSpace();
+      if (!hitAsked) {
+        hitAsked = true;
+        sess.requestReferenceSpace("viewer").then(function(vs){ return sess.requestHitTestSource({ space:vs }); }).then(function(src){ hitSrc = src; });
+      }
+      reticle.visible = false;
+      if (hitSrc) {
+        var hits = xf.getHitTestResults(hitSrc);
+        if (hits.length) { var pose = hits[0].getPose(ref); if (pose) { reticle.visible = true; reticle.matrix.fromArray(pose.transform.matrix); } }
+      }
+      scene.visible = placed;
+    }
+    frame();
+    if (xf && reticle.visible && (!placed || STEPS[si] < 1)) { renderer.autoClear = false; renderer.render(rScene, camera); renderer.autoClear = true; }
+  });
+}
 /* the visitors' models, one after another, once the office is showing (phones only) */
 function guestLook(g){
   if (g.state !== "gone") { setTimeout(function(){ guestLook(g); }, 5000); return; }
