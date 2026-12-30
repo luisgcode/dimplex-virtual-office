@@ -1,234 +1,318 @@
 {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "items": [
     {
-      "title": "‘Harry Potter’ HBO Series Hits a Record 46.8 Million Global Viewers in Three Days",
+      "title": "‘Emily in Paris’ Ratings: Final Season Dominates Netflix Top 10 in Christmas Week Debut",
       "source": "variety.com",
       "chats": [
         [
-          "Did you see the new Harry Potter series pulled in 46.8 million viewers?",
-          "That is wild. I watched it Christmas Day with the whole family.",
-          "Apparently that is a record for HBO, so we were part of history."
+          "Did you see Emily in Paris hit number one on Netflix?",
+          "The final season? I figured it would do well over Christmas.",
+          "12.7 million views in one week. People really love that show."
         ],
         [
-          "Still thinking about the Harry Potter show premiering on Christmas Day.",
-          "Smart timing. Everyone was home on the couch anyway.",
-          "And the reviews were good too, so it was not just hype."
+          "Apparently this Emily in Paris season is the very last one.",
+          "Wow, sixth season and done. Feels like the end of an era.",
+          "Now I need a new show to binge with my hot cocoa."
         ],
         [
-          "Okay, would you binge the whole Harry Potter series or go weekly?",
-          "Weekly, honestly. It feels more like an event that way.",
-          "Fair. Makes it last longer, like a slow burning fire."
+          "Still thinking about Emily in Paris ending. Will you watch the finale?",
+          "Probably, I have to see how it wraps up after six seasons.",
+          "Same. Christmas week and a Netflix chart topper, perfect timing."
         ]
       ]
     },
     {
-      "title": "Mariah Carey’s ‘All I Want for Christmas’ Leads a Record 49 Holiday Songs in the Billboard Hot 100’s Top 50",
-      "source": "variety.com",
-      "chats": [
-        [
-          "Apparently 49 of the top 50 songs on the Hot 100 are holiday songs.",
-          "That explains why I cannot escape them anywhere.",
-          "Mariah is leading the pack again, of course."
-        ],
-        [
-          "Did you hear Mariah has 26 weeks at number one with that song now?",
-          "Not in a row though, right? Every December it comes back.",
-          "She basically clocks in every holiday season like a pro."
-        ],
-        [
-          "How many more days can you handle All I Want for Christmas Is You?",
-          "I am still fine with it until New Year's, honestly.",
-          "Same. After that it goes back in the box with the lights."
-        ]
-      ]
-    },
-    {
-      "title": "Wham!’s ‘Last Christmas’ Tops Billboard Global Charts in Record Week for Holiday Hits",
-      "source": "billboard.com",
-      "chats": [
-        [
-          "Did you see Last Christmas is topping the global charts again?",
-          "The Wham song from 1984? Still going strong.",
-          "Seventh week leading the Global 200. Pretty impressive."
-        ],
-        [
-          "Apparently it is a record week for holiday hits worldwide.",
-          "Everyone everywhere is listening to the same songs.",
-          "It is like one big global office party playlist."
-        ],
-        [
-          "Be honest, Last Christmas or All I Want for Christmas?",
-          "Last Christmas. That synth just feels cozy.",
-          "I flip a coin every year and still sing both."
-        ]
-      ]
-    },
-    {
-      "title": "Amy Poehler’s Peacock Comedy ‘Dig’ Renewed for Season 2",
-      "source": "variety.com",
-      "chats": [
-        [
-          "Did you hear Dig got renewed for a second season?",
-          "The Amy Poehler comedy on Peacock? Great news.",
-          "Another ten episodes coming our way."
-        ],
-        [
-          "Apparently Dig was made with Mike Schur from Parks and Rec.",
-          "That explains why it feels so charming.",
-          "And Hugh Laurie is in it too, which is a fun pairing."
-        ],
-        [
-          "Would you watch a show about searching for rare statues?",
-          "With Amy Poehler leading it? Absolutely.",
-          "Same, I would watch her search for my car keys."
-        ]
-      ]
-    },
-    {
-      "title": "Everything We Know About ‘Bridgerton’ Season 5 So Far",
-      "source": "deadline.com",
-      "chats": [
-        [
-          "Okay, Bridgerton season five is going to follow Francesca.",
-          "Oh nice, her and Michaela's story.",
-          "And it sounds like Eloise could get season six."
-        ],
-        [
-          "Did you see what Deadline said about the next Bridgerton season?",
-          "I heard Hannah Dodd is front and center this time.",
-          "Masali Baduza is playing Michaela opposite her."
-        ],
-        [
-          "Are you a Bridgerton binger or one episode a night?",
-          "Binger, no question. Snacks ready.",
-          "Same. Weekend plans are basically set for that drop."
-        ]
-      ]
-    },
-    {
-      "title": "Everything We Know About ‘One Piece’ Season 3 So Far",
-      "source": "deadline.com",
-      "chats": [
-        [
-          "Did you hear One Piece season three has an official title?",
-          "No, what is it called?",
-          "The Battle of Alabasta. Sounds epic."
-        ],
-        [
-          "Apparently the live action One Piece got renewed by Netflix again.",
-          "The first seasons were surprisingly good.",
-          "It is based on the manga by Eiichiro Oda, so lots of story left."
-        ],
-        [
-          "Would you ever join a pirate crew if it looked like One Piece?",
-          "Only if the ship had good heating.",
-          "Ha, we could quote them a fireplace for the cabin."
-        ]
-      ]
-    },
-    {
-      "title": "Sony Takes Down ‘Demon Slayer’ AI-Generated Fan Movie Due to Copyright Infringement",
-      "source": "variety.com",
-      "chats": [
-        [
-          "Did you see someone made a full Demon Slayer movie with AI?",
-          "Really? How long was it?",
-          "103 minutes, and Sony pulled it down for copyright."
-        ],
-        [
-          "Apparently that AI Demon Slayer movie took only five days to make.",
-          "Five days for a feature film? That is nuts.",
-          "The creator said it cost around two thousand dollars in credits."
-        ],
-        [
-          "What do you think about fans making whole movies with AI now?",
-          "Kind of impressive, but I like the real animators.",
-          "Agreed. Some things still need a human touch."
-        ]
-      ]
-    },
-    {
-      "title": "Emma Watson Reveals Career Change After Graduating From Oxford",
-      "source": "eonline.com",
-      "chats": [
-        [
-          "Apparently Emma Watson graduated from Oxford.",
-          "Good for her. That is a big deal.",
-          "And she is talking about a career change too."
-        ],
-        [
-          "Did you read what Emma Watson said about Hollywood lately?",
-          "Sounds like movies are not her top priority now.",
-          "She says there are more important things for her."
-        ],
-        [
-          "If you went back to school, what would you study?",
-          "Probably history. I always loved it.",
-          "Me, maybe design. Fireplaces count as art, right?"
-        ]
-      ]
-    },
-    {
-      "title": "‘Werwulf’ Star Aaron Taylor-Johnson on Running Naked on All Fours, Why He’s ‘Super Excited’ for Robert Pattinson’s James Bond and Reuniting With Tom Ford for ‘Cry to Heaven’",
-      "source": "variety.com",
-      "chats": [
-        [
-          "Did you see Aaron Taylor-Johnson talking about his new movie Werwulf?",
-          "The one where he plays a werewolf?",
-          "He talked about running naked on all fours for it."
-        ],
-        [
-          "Apparently Aaron Taylor-Johnson is happy Robert Pattinson got Bond.",
-          "No hard feelings at all?",
-          "He said he is super excited for Rob and the director."
-        ],
-        [
-          "Could you picture Robert Pattinson as James Bond?",
-          "Yeah, I think he could pull it off.",
-          "Batman to Bond is a pretty great career path."
-        ]
-      ]
-    },
-    {
-      "title": "Gigi Hadid Announces First-Ever Collaboration With Bradley Cooper",
-      "source": "eonline.com",
-      "chats": [
-        [
-          "Did you hear Gigi Hadid and Bradley Cooper are teaming up?",
-          "On what, a movie?",
-          "A new venture, their first ever collaboration."
-        ],
-        [
-          "Still thinking about that Gigi and Bradley announcement.",
-          "It is a pretty unexpected combo.",
-          "E News called it their first official project together."
-        ],
-        [
-          "If you started a side project with someone, what would it be?",
-          "A cozy cafe with a big fireplace.",
-          "I would be there every morning, guaranteed."
-        ]
-      ]
-    },
-    {
-      "title": "Nate Bargatze Discusses Stand-Up World Record, Netflix Special - BroadwayWorld",
+      "title": "Lily Collins Clears Up Bonkers Stunt Dummy Theory After Emily In Paris Car Scene Goes Viral - Pedestrian TV",
       "source": "google.com",
       "chats": [
         [
-          "Did you see Nate Bargatze talking about his stand up world record?",
-          "He is so funny. What record?",
-          "He chatted about it along with his new Netflix special."
+          "Okay, did you hear about the Emily in Paris car scene theory?",
+          "The stunt dummy one? People went wild over that clip.",
+          "Lily Collins herself stepped in to clear it up."
         ],
         [
-          "Apparently Nate Bargatze has another Netflix special coming.",
-          "Nice, his clean comedy is great for family nights.",
-          "Perfect for a cold night by the fire."
+          "Apparently fans thought a dummy was used in an Emily in Paris scene.",
+          "That is such a bonkers internet theory.",
+          "The scene went viral just because of it."
         ],
         [
-          "Could you ever do stand up in front of a crowd?",
-          "No way. I would forget every joke.",
-          "Same, I would just talk about thermostats."
+          "If people thought you were a stunt dummy, would you even reply?",
+          "Honestly I would just laugh about it.",
+          "Lily Collins took the time to set the record straight, classy move."
+        ]
+      ]
+    },
+    {
+      "title": "‘The Traitors’ UK Host Reveals Covert Way She Communicates With Alan Cumming In The Castle",
+      "source": "deadline.com",
+      "chats": [
+        [
+          "Did you know both Traitors shows are filmed in the same castle?",
+          "The UK one and the American one? That is fun.",
+          "Claudia Winkleman says she and Alan Cumming have never even met."
+        ],
+        [
+          "Apparently the Traitors hosts keep in touch secretly in the castle.",
+          "Ha, of course they do. Very on brand.",
+          "She called it a very Traitors way of communicating."
+        ],
+        [
+          "Would you rather host The Traitors or play it?",
+          "Host for sure, I could never keep a straight face as a traitor.",
+          "And you get to wear the fancy outfits in a castle."
+        ]
+      ]
+    },
+    {
+      "title": "19 Side-By-Side Photos That Expose More Major Changes In HBO’s ‘Harry Potter’ After First Episodes Debut: “Huge Disappointment”",
+      "source": "boredpanda.com",
+      "chats": [
+        [
+          "Did you see people comparing the new HBO Harry Potter to the movies?",
+          "Yeah, the side by side photos are everywhere.",
+          "Fans are lining up episodes with the 2001 film."
+        ],
+        [
+          "Apparently some fans are calling HBO's Harry Potter a disappointment.",
+          "Tough crowd. The original movies are hard to top.",
+          "One fan said nothing can replace the old one."
+        ],
+        [
+          "Are you giving the HBO Harry Potter series a chance?",
+          "I think so, only two episodes are out so far.",
+          "Fair. Give it a few more before judging the castle."
+        ]
+      ]
+    },
+    {
+      "title": "Lil Wayne Set to Receive First Hollywood Walk of Fame Star of 2027",
+      "source": "billboard.com",
+      "chats": [
+        [
+          "Did you hear Lil Wayne is getting a Hollywood Walk of Fame star?",
+          "Nice! That is a big one.",
+          "And it is the very first star of 2027."
+        ],
+        [
+          "Apparently you can stream Lil Wayne's Walk of Fame ceremony.",
+          "Oh cool, I might tune in.",
+          "They already shared the date, time and location."
+        ],
+        [
+          "If you got a Walk of Fame star, what would it be for?",
+          "Best office coffee maker, obviously.",
+          "Lil Wayne kicking off the year is a pretty great start."
+        ]
+      ]
+    },
+    {
+      "title": "SZA & Travis Scott Race Aboard the ‘USS Solana’ in ‘SOS’ Era ‘Low’ Music Video: ‘End of the Year, End of an Era’",
+      "source": "billboard.com",
+      "chats": [
+        [
+          "Did you see the new SZA video with Travis Scott?",
+          "The one for Low? Yes, they race on a ship.",
+          "It's called the USS Solana, which is a great touch."
+        ],
+        [
+          "Apparently SZA says end of the year, end of an era.",
+          "Sounds like she is closing the SOS chapter.",
+          "She hinted there's more on the hard drive for 2027."
+        ],
+        [
+          "Would you rather race on the USS Solana or just watch?",
+          "Watch. Racing on a ship sounds like a lot of work.",
+          "Fair. Best seat is the couch with the video on repeat."
+        ]
+      ]
+    },
+    {
+      "title": "Katy Perry and Justin Trudeau embrace a very Canadian Christmas as snowy video goes viral - MARCA",
+      "source": "google.com",
+      "chats": [
+        [
+          "Did you see Katy Perry and Justin Trudeau's snowy Christmas video?",
+          "I did! Very Canadian vibes.",
+          "It went viral pretty fast."
+        ],
+        [
+          "Apparently Katy Perry spent a properly snowy Christmas in Canada.",
+          "Good choice, we had the snow for it.",
+          "Hope she had a warm fireplace waiting inside."
+        ],
+        [
+          "Would you take a celebrity on a Canadian winter outing?",
+          "Sure, skating and then hot chocolate by the fire.",
+          "Katy Perry seemed to love the snow, so good plan."
+        ]
+      ]
+    },
+    {
+      "title": "Law Roach Shares Shockingly Low Rate Zendaya Pays for Red Carpet Looks",
+      "source": "eonline.com",
+      "chats": [
+        [
+          "Did you hear what Law Roach said about Zendaya's red carpet fees?",
+          "No, what did he say?",
+          "He says the rate she pays is shockingly low."
+        ],
+        [
+          "Apparently Law Roach styled Zendaya for the Dune Part Three premiere.",
+          "Her looks are always amazing.",
+          "And she gets a friendly rate on top of that."
+        ],
+        [
+          "If you had a celebrity stylist, what would you ask for?",
+          "Something warm and stylish for January.",
+          "Zendaya level looks on a budget sounds perfect."
+        ]
+      ]
+    },
+    {
+      "title": "Riley Green Surprises Grandmother After Her Viral Reaction to Concert Tickets - People.com",
+      "source": "google.com",
+      "chats": [
+        [
+          "Did you see Riley Green surprised that grandma from the viral video?",
+          "The one who got concert tickets for Christmas?",
+          "Yes! Her reaction was so sweet he showed up for her."
+        ],
+        [
+          "Apparently that grandma said I love that man so much about Riley Green.",
+          "Ha, she was so thrilled.",
+          "And then he actually surprised her. Best gift ever."
+        ],
+        [
+          "What would you do if your favourite singer surprised you?",
+          "Probably cry and forget how to talk.",
+          "That grandma handled it way better than I would."
+        ]
+      ]
+    },
+    {
+      "title": "J.Lo’s NSFW Christmas Gift Is Not for the Easily Offended: Here’s Where to Buy the Naughty Socks Online",
+      "source": "billboard.com",
+      "chats": [
+        [
+          "Did you see J.Lo's cheeky Christmas socks?",
+          "On TikTok? Yes, they are quite something.",
+          "Billboard even shared where to buy them."
+        ],
+        [
+          "Apparently J.Lo showed off her whole Christmas dinner on TikTok.",
+          "Fun, I love those holiday peeks.",
+          "The socks were the gift everyone noticed."
+        ],
+        [
+          "Would you wear funny socks to the office party?",
+          "Sure, as long as they keep my feet warm.",
+          "J.Lo definitely made fun socks a thing again."
+        ]
+      ]
+    },
+    {
+      "title": "Kylie Kelce Shares Nicknames She Uses for Taylor Swift & Travis Kelce",
+      "source": "eonline.com",
+      "chats": [
+        [
+          "Did you hear Kylie Kelce has nicknames for Taylor Swift and Travis?",
+          "No way, what are they?",
+          "She shared them in a new interview. So cute."
+        ],
+        [
+          "Apparently Kylie Kelce is pretty close with Taylor and Travis.",
+          "That's sweet, family bonding.",
+          "Nicknames mean you are officially in the inner circle."
+        ],
+        [
+          "If you had a nickname for Taylor Swift, what would it be?",
+          "Something like Tay Tay, very original.",
+          "Kylie probably has better ones than us."
+        ]
+      ]
+    },
+    {
+      "title": "Original Doctor Doom Actor Who Appears in ‘Avengers: Doomsday’ Urges Fans to Sign Petition Calling for the Release of 1994’s Shelved ‘Fantastic Four’ Movie",
+      "source": "variety.com",
+      "chats": [
+        [
+          "Did you know there was a Fantastic Four movie from 1994 nobody saw?",
+          "Really? It never came out?",
+          "It got shelved, and Doctor Doom was played by Joseph Culp."
+        ],
+        [
+          "Apparently the original Doctor Doom actor wants that 1994 film released.",
+          "After more than 30 years? Wow.",
+          "He's asking fans to sign a petition for it."
+        ],
+        [
+          "Would you watch the lost 1994 Fantastic Four movie?",
+          "Absolutely, just out of curiosity.",
+          "Joseph Culp is even in Avengers Doomsday, fun full circle."
+        ]
+      ]
+    },
+    {
+      "title": "From Scorsese to Spider-Man: Your 2027 movie master list",
+      "source": "cbc.ca",
+      "chats": [
+        [
+          "Did you see CBC's 2027 movie master list?",
+          "Yes, from Scorsese to Spider-Man.",
+          "Sounds like a stuffed year for movies."
+        ],
+        [
+          "Apparently 2027 has so many big films it's hard to keep track.",
+          "Good problem to have.",
+          "CBC made a list so we can plan movie nights."
+        ],
+        [
+          "Which 2027 movie are you most excited for?",
+          "Spider-Man, no question.",
+          "I need a calendar just for theatre trips."
+        ]
+      ]
+    },
+    {
+      "title": "Hilary Duff on Why Returning to Music In 2026 Was ‘So Sweet, Full Circle’",
+      "source": "billboard.com",
+      "chats": [
+        [
+          "Did you hear Hilary Duff talk about coming back to music?",
+          "Yes! She toured again this year.",
+          "She called it so sweet and full circle."
+        ],
+        [
+          "Apparently Hilary Duff's fans celebrated her old songs on tour.",
+          "Love that. Lizzie McGuire era nostalgia.",
+          "And they embraced the new music too."
+        ],
+        [
+          "Would you go see Hilary Duff live?",
+          "Totally, I'd sing every old song.",
+          "Sounds like 2026 was a big year for her."
+        ]
+      ]
+    },
+    {
+      "title": "How to Watch the Critics Choice Awards 2027 & Live From E! Red Carpet",
+      "source": "eonline.com",
+      "chats": [
+        [
+          "Did you know the Critics Choice Awards are coming up?",
+          "Already? Awards season moves fast.",
+          "E! is doing a live red carpet show too."
+        ],
+        [
+          "Apparently E! has a guide on how to watch the Critics Choice Awards.",
+          "Handy, I always forget the channel.",
+          "New year, new awards season, endless star power."
+        ],
+        [
+          "Do you watch award shows for the speeches or the outfits?",
+          "Outfits, all the way.",
+          "The red carpet is half the fun anyway."
         ]
       ]
     },
@@ -237,166 +321,40 @@
       "source": "cbc.ca",
       "chats": [
         [
-          "Did you see the CBC piece on why Canada was that girl in 2026?",
-          "Ha, I love that headline.",
-          "It is all the Canadian pop culture moments of the year."
+          "Did you see CBC saying Canada was that girl in 2026?",
+          "Ha, love that. We had a year.",
+          "It's about Canadian pop culture moments the world talked about."
         ],
         [
-          "Apparently the world was talking about Canada all year.",
-          "We do not usually get that much spotlight.",
-          "Feels good to be the cool one for once."
+          "Apparently the whole world was talking about Canada this year.",
+          "As it should be.",
+          "CBC rounded up all the defining moments."
         ],
         [
-          "What was your favourite Canadian moment this year?",
-          "Hard to pick, there was so much going on.",
-          "I am just proud we were trending for good reasons."
+          "What do you think was Canada's biggest pop culture moment this year?",
+          "Hard to pick just one.",
+          "Either way, nice to see us called that girl."
         ]
       ]
     },
     {
-      "title": "From Artificial to Wildwood: The Top 26 movies of 2026. And a few more",
-      "source": "cbc.ca",
+      "title": "31 Impressive Sushi Creations By An Artist With A Talent For Recreating Famous Faces",
+      "source": "boredpanda.com",
       "chats": [
         [
-          "Did you see CBC's top 26 movies of 2026?",
-          "Twenty six? That is a long list.",
-          "They even had ties because the year was so packed."
+          "Did you see the guy who makes celebrity faces out of sushi?",
+          "The Maki Master? Yes!",
+          "He made Jack Black out of rice and seaweed."
         ],
         [
-          "Apparently 2026 is the best box office year since 2019.",
-          "People are really back in theatres then.",
-          "CBC says it is thanks to a slew of great stories."
+          "Apparently there's a sushi Jason Momoa out there.",
+          "That's a sentence I never expected.",
+          "Madonna and Michael Jackson too."
         ],
         [
-          "How many movies did you actually see in theatres this year?",
-          "Maybe five. I need to catch up over the break.",
-          "Same, that list is my holiday watch plan now."
-        ]
-      ]
-    },
-    {
-      "title": "Miley & Billy Ray Cyrus Christmas Photos Will Cure Achy Breaky Hearts",
-      "source": "eonline.com",
-      "chats": [
-        [
-          "Did you see the Miley and Billy Ray Christmas photos?",
-          "Aw, no, were they cute?",
-          "E News said they would cure achy breaky hearts."
-        ],
-        [
-          "Still smiling about those Cyrus family holiday pics.",
-          "Father and daughter celebrating together is sweet.",
-          "Matching holiday energy, from what I saw."
-        ],
-        [
-          "What is your favourite family holiday photo tradition?",
-          "Matching pajamas, every single year.",
-          "Love it. Ours is everyone in front of the fireplace."
-        ]
-      ]
-    },
-    {
-      "title": "Apple Martin, Moses Martin Are Their Parents’ Mini-Mes in Holiday Pics",
-      "source": "eonline.com",
-      "chats": [
-        [
-          "Apparently Apple and Moses Martin look just like their parents.",
-          "Chris Martin and Gwyneth's kids?",
-          "Yep, the holiday pics show total mini mes."
-        ],
-        [
-          "Did you catch those Chris Martin family Christmas pics?",
-          "I did, they looked so cozy.",
-          "E News said they would light up the street."
-        ],
-        [
-          "Do people say you look like your mom or your dad?",
-          "Totally my dad, especially when I laugh.",
-          "Ha, I get my mom's laugh and my dad's height."
-        ]
-      ]
-    },
-    {
-      "title": "Clint Eastwood’s Daughter Morgan Details Joys of Having an “Old Dad\"",
-      "source": "eonline.com",
-      "chats": [
-        [
-          "Did you read Morgan Eastwood talking about her dad Clint?",
-          "No, what did she say?",
-          "She shared the joys of having an old dad."
-        ],
-        [
-          "Apparently Clint Eastwood's daughter loves having an older father.",
-          "That is a sweet way to look at it.",
-          "Sounds like she has lots of fun memories with him."
-        ],
-        [
-          "Imagine growing up with Clint Eastwood as your dad.",
-          "Bedtime stories would be legendary.",
-          "Every dinner would feel like a western."
-        ]
-      ]
-    },
-    {
-      "title": "Prince George’s uncanny Princess Diana ‘smirk’ goes viral after Christmas Day walkabout - HELLO!",
-      "source": "google.com",
-      "chats": [
-        [
-          "Did you see Prince George's smirk going viral?",
-          "From the Christmas walkabout?",
-          "Yeah, people say it looks just like Princess Diana."
-        ],
-        [
-          "Still thinking about that Prince George photo from Christmas.",
-          "The resemblance is pretty uncanny.",
-          "HELLO! called it his Diana smirk."
-        ],
-        [
-          "Do you have a family expression everyone says you inherited?",
-          "My grandma's eyebrow raise, apparently.",
-          "That is the best kind of inheritance."
-        ]
-      ]
-    },
-    {
-      "title": "Utah Woman Saw A Neighbor’s 150 Nativity Sets, Ordered 5 By Morning, And Now Has About 2,300 And Is Gunning For The Guinness World Record - NewsBreak: Local News & Alerts",
-      "source": "google.com",
-      "chats": [
-        [
-          "Okay, a Utah woman has about 2,300 nativity sets.",
-          "Two thousand three hundred? Where does she put them?",
-          "She saw a neighbour's 150 and ordered five by morning."
-        ],
-        [
-          "Apparently that nativity collector is going for a Guinness record.",
-          "Honestly she has earned it.",
-          "It all started from one visit to a neighbour's house."
-        ],
-        [
-          "What would you collect if you went all in like that?",
-          "Snow globes, easily.",
-          "I would collect vintage fireplace tools. Obviously."
-        ]
-      ]
-    },
-    {
-      "title": "Australian officer sets pull-up world record with 5,011 reps in 12 hours — without sleeping - 헤럴드경제",
-      "source": "google.com",
-      "chats": [
-        [
-          "Did you hear about the officer who did 5,011 pull ups in 12 hours?",
-          "That is not even humanly possible.",
-          "And he did it without sleeping."
-        ],
-        [
-          "Apparently that Gold Coast officer has two pull up records now.",
-          "My arms hurt just hearing that.",
-          "Second record for him, so he is clearly not done."
-        ],
-        [
-          "How many pull ups do you think you could do right now?",
-          "Maybe two, on a good day.",
-          "I am counting hanging there as one."
+          "Would you eat a sushi portrait of your favourite star?",
+          "I'd feel bad, but I'd eat it.",
+          "Probably take a picture first though."
         ]
       ]
     },
@@ -405,208 +363,250 @@
       "source": "google.com",
       "chats": [
         [
-          "Did you hear the loudest cat in the world is deaf?",
-          "No way. How loud is it?",
-          "Its meow hit 82.7 decibels."
+          "Did you hear about the loudest cat in the world?",
+          "No, how loud?",
+          "An 82.7 decibel meow, and the cat is deaf."
         ],
         [
-          "Apparently a deaf cat just won a Guinness title for loudest meow.",
-          "Makes sense if it cannot hear itself.",
-          "Imagine that at five in the morning wanting breakfast."
+          "Apparently the world's loudest cat can't hear itself.",
+          "Oh, that explains a lot.",
+          "It just snatched the title too."
         ],
         [
-          "Would you want the world's loudest cat as a pet?",
-          "Only with really good earplugs.",
-          "Free alarm clock though, never late again."
+          "Could you live with the world's loudest cat?",
+          "Only with earplugs.",
+          "At least you'd never miss feeding time."
         ]
       ]
     },
     {
-      "title": "Chicken Licken makes Guinness World Records history with 6,045kg rubber band ball - Bona Magazine",
+      "title": "Half a can of spray, no shampoo: Minnesota man shares secret to his record-breaking 42.5-inch mohawk | Trending - Hindustan Times",
       "source": "google.com",
       "chats": [
         [
-          "Did you see the rubber band ball that weighs 6,045 kilos?",
-          "That is like a few cars.",
-          "Chicken Licken set a Guinness record with it."
+          "Did you see the Minnesota guy with the 42.5 inch mohawk?",
+          "That's taller than some kids.",
+          "It's record breaking, apparently."
         ],
         [
-          "Still thinking about that giant rubber band ball record.",
-          "Who even has that many rubber bands?",
-          "Over six thousand kilos of them, apparently."
+          "Apparently the mohawk secret is half a can of spray.",
+          "And no shampoo, I read.",
+          "Not sure I'll try that routine."
         ],
         [
-          "How big could we make a rubber band ball here?",
-          "From the supply drawer? Maybe a golf ball.",
-          "Let us start one and see by spring."
+          "Would you ever try a giant mohawk?",
+          "Not in a Canadian winter with a toque.",
+          "Fair, the hat would never fit."
         ]
       ]
     },
     {
-      "title": "New Year's Day cold plunge into Lake Ontario at Woodbine Beach seeks to set world record for number of participants - Beach Metro Community News",
+      "title": "At 98, he set a world record by doing 25 push-ups - The Washington Post",
       "source": "google.com",
       "chats": [
         [
-          "Apparently there is a world record cold plunge at Woodbine Beach.",
-          "On New Year's Day? In Lake Ontario?",
-          "Yep, going for the most participants ever."
+          "Did you hear a 98 year old set a world record with 25 push ups?",
+          "That's amazing.",
+          "He said the routine was easy."
         ],
         [
-          "Did you hear about that Lake Ontario polar dip in Toronto?",
-          "It is going for a world record, right?",
-          "Right, at Woodbine Beach on New Year's Day."
+          "Apparently that 98 year old does 40 push ups daily.",
+          "Wow, every single day?",
+          "Strength training keeps him going."
         ],
         [
-          "Would you ever do a New Year's cold plunge?",
-          "Only if a fireplace is waiting on the beach.",
-          "Now that is a business idea for us."
+          "Could you do 25 push ups right now?",
+          "Maybe after lunch. Maybe.",
+          "He's my new motivation for the new year."
         ]
       ]
     },
     {
-      "title": "Wollman Rink seeks 600 skaters for free Jan. 9 world-record ice lesson - Bushwick Daily",
+      "title": "Airport Parking Company Uses Man’s Car as Taxi While He’s Traveling - Oddee",
       "source": "google.com",
       "chats": [
         [
-          "Did you hear Wollman Rink wants 600 skaters for a record?",
-          "The one in Central Park?",
-          "Yep, a free world record ice lesson on January 9."
+          "Did you hear an airport parking company used a guy's car as a taxi?",
+          "While he was travelling? No way.",
+          "Yep, his car was out working while he was away."
         ],
         [
-          "Apparently that New York skating lesson is totally free.",
-          "That is a fun way to start the year.",
-          "They need 600 people on the ice at once."
+          "Apparently someone's parked car got a side job as a taxi.",
+          "Busier than he was on vacation.",
+          "Imagine checking the mileage when you get back."
         ],
         [
-          "Are you a confident skater or a wall hugger?",
-          "Wall hugger, all the way.",
-          "Same. I skate best with hot chocolate in hand."
+          "What would you do if your car came back with extra kilometres?",
+          "Ask for a cut of the fares.",
+          "Honestly that's fair compensation."
         ]
       ]
     },
     {
-      "title": "NYE 2027: UAE targets world records with 70-minute fireworks, 4,000 drones - Gulf News",
+      "title": "7-Year-Old Girl Stuns for Being Fluent in Mandarin After Clip of Her Translating with an Uber Driver Goes Viral - People.com",
       "source": "google.com",
       "chats": [
         [
-          "Did you see the UAE plans a 70 minute fireworks show?",
-          "Seventy minutes? That is huge.",
-          "Plus 4,000 drones, all going for world records."
+          "Did you see the 7 year old fluent in Mandarin?",
+          "The Uber video? So impressive.",
+          "She translated with the driver like a pro."
         ],
         [
-          "Apparently the UAE New Year's show is aiming for records.",
-          "Fireworks and drones, that sounds amazing.",
-          "Seventy minutes long. My neighbours do about two."
+          "Apparently the Uber driver was totally surprised by her Mandarin.",
+          "I bet that made his day.",
+          "The clip went viral fast."
         ],
         [
-          "Would you rather watch fireworks or a drone show?",
-          "Fireworks. Nothing beats the boom.",
-          "Drones for me, I love the shapes they make."
+          "Did you ever want to learn another language?",
+          "Yes, maybe that kid can teach me.",
+          "She's seven and already better than my Duolingo."
         ]
       ]
     },
     {
-      "title": "San Franciscos croissant-style samosa for Rs 1,114 goes viral - The Tribune",
+      "title": "Toronto musician hopes to sing for more than 105 consecutive hours in attempt at world record - CP24",
       "source": "google.com",
       "chats": [
         [
-          "Did you see that croissant samosa in San Francisco?",
-          "Croissant and samosa together?",
-          "Yep, and it costs about 1,114 rupees."
+          "Did you hear a Toronto musician wants to sing for 105 hours?",
+          "Straight? That's over four days.",
+          "He's going for a world record."
         ],
         [
-          "Apparently a croissant style samosa is going viral.",
-          "I am intrigued and a little confused.",
-          "The price is what people keep talking about."
+          "Apparently that Toronto singer is aiming for more than 105 hours.",
+          "How does he even rest his voice?",
+          "I'd need a lot of tea and honey."
         ],
         [
-          "Would you try a croissant samosa?",
-          "Absolutely, I love both.",
-          "Same, mash ups always get me."
+          "What song would you sing for 105 hours?",
+          "Something easy to remember.",
+          "Right, no long lyrics after day two."
         ]
       ]
     },
     {
-      "title": "Photo of food delivery worker cycling through Japan blizzard goes viral - VnExpress International",
+      "title": "Pop-Tarts Bowl food menu goes viral with insane offerings - Yahoo Sports",
       "source": "google.com",
       "chats": [
         [
-          "Did you see that photo of a delivery worker biking in a Japan blizzard?",
-          "Wow, in a full snowstorm?",
-          "Yep, the picture went viral."
+          "Did you see the Pop Tarts Bowl food menu?",
+          "I heard it went viral.",
+          "Apparently the offerings are wild."
         ],
         [
-          "Still thinking about that delivery rider in the snow.",
-          "Talk about dedication to the job.",
-          "Someone's dinner arrived no matter what."
+          "Apparently people are amazed by the Pop Tarts Bowl menu.",
+          "Of course it's all Pop Tarts themed.",
+          "Sounds like a sugar rush event."
         ],
         [
-          "Would you order delivery in a blizzard?",
-          "I would feel too guilty.",
-          "Me too. Tip extra if I ever do."
+          "Would you try a Pop Tarts themed dish?",
+          "For sure, toasted with marshmallow.",
+          "Now I'm hungry before lunch."
         ]
       ]
     },
     {
-      "title": "This Hypercar Holds A World Record For Hitting 171 MPH In Reverse - Motor1.com",
+      "title": "Lunchtime Lagniappe: Toasted Marshmallow Hot Cocoa goes viral - WGNO",
       "source": "google.com",
       "chats": [
         [
-          "Did you hear a hypercar hit 171 mph in reverse?",
-          "Backwards? That is terrifying.",
-          "It actually holds a world record for it."
+          "Did you hear toasted marshmallow hot cocoa is going viral?",
+          "That sounds perfect for this weather.",
+          "Ideal for sitting by a fireplace."
         ],
         [
-          "Apparently someone set a record driving a car backwards fast.",
-          "I can barely reverse into a parking spot.",
-          "171 mph though, that is wild."
+          "Apparently everyone is making toasted marshmallow hot cocoa.",
+          "I'm in. Who doesn't love that?",
+          "A little smoky marshmallow on top, yes please."
         ],
         [
-          "Would you ride along in a car going 171 in reverse?",
-          "Absolutely not.",
-          "I would ride along at a calm parking speed."
+          "Would you toast marshmallows for your cocoa at the fireplace?",
+          "Absolutely, that's the best part.",
+          "Our showroom fireplaces would be perfect for it."
         ]
       ]
     },
     {
-      "title": "‘Tiny translator’: Chicago-area girl, 7, goes viral for fluency in Mandarin Chinese - WGN-TV",
+      "title": "Hull comic book fan with most Marvel tattoos features in Guinness World Record book - Hull Live",
       "source": "google.com",
       "chats": [
         [
-          "Did you see the 7 year old in Chicago fluent in Mandarin?",
-          "The tiny translator girl?",
-          "Yep, she went viral for it."
+          "Did you hear a Hull fan has the most Marvel tattoos?",
+          "How many is that?",
+          "Enough to get into the Guinness book."
         ],
         [
-          "Apparently a seven year old near Chicago speaks great Mandarin.",
-          "Kids pick up languages so fast.",
-          "People are calling her the tiny translator."
+          "Apparently a comic book fan is in Guinness for Marvel tattoos.",
+          "Real dedication.",
+          "A walking comic book."
         ],
         [
-          "What language would you learn if you could?",
-          "Probably Italian, for the food.",
-          "I would pick French so I could order better in Quebec."
+          "If you got a superhero tattoo, who would it be?",
+          "Spider-Man, classic.",
+          "Good pick with a new movie coming."
         ]
       ]
     },
     {
-      "title": "Mistletoe's genome is 30 times larger than human DNA, earns Guinness record | Trending - Hindustan Times",
+      "title": "The 19 Best Drone Light Shows of 2026 - UAV Coach",
       "source": "google.com",
       "chats": [
         [
-          "Apparently mistletoe's genome is 30 times bigger than ours.",
-          "Mistletoe? The thing we kiss under?",
-          "Yep, it even got a Guinness record."
+          "Did you see the list of best drone light shows of 2026?",
+          "I love those, way better than fireworks.",
+          "They picked 19 of the best ones."
         ],
         [
-          "Did you hear about the mistletoe DNA record?",
-          "Thirty times larger than human DNA.",
-          "Who knew the holiday plant was that complex?"
+          "Apparently drone shows had a huge year in 2026.",
+          "They keep getting fancier.",
+          "Perfect thing to watch for New Year's."
         ],
         [
-          "Does mistletoe go up at your place for the holidays?",
-          "Not this year, but maybe next.",
-          "After hearing this, it deserves a spot."
+          "Would you rather see drones or fireworks for New Year?",
+          "Drones. Quieter and still amazing.",
+          "Plus you can watch them from a warm spot."
+        ]
+      ]
+    },
+    {
+      "title": "Chinese teen sets Guinness World Record for most English words on a sticky note - Xinhua",
+      "source": "google.com",
+      "chats": [
+        [
+          "Did you hear a teen set a record for words on a sticky note?",
+          "How many words fit on one?",
+          "Enough English words for a Guinness record."
+        ],
+        [
+          "Apparently someone wrote a record amount of words on one sticky note.",
+          "My notes barely fit a phone number.",
+          "Tiny handwriting goals."
+        ],
+        [
+          "Could you write a whole to do list on one sticky note?",
+          "Only if it's very short.",
+          "Clearly I need practice."
+        ]
+      ]
+    },
+    {
+      "title": "New Year's world record plunge attempt at Woodbine Beach - Turkville",
+      "source": "google.com",
+      "chats": [
+        [
+          "Did you hear about the world record plunge at Woodbine Beach?",
+          "In Toronto, on New Year's? Brrr.",
+          "They're attempting a world record."
+        ],
+        [
+          "Apparently people are jumping into Lake Ontario for New Year's.",
+          "Brave crowd.",
+          "For a world record, no less."
+        ],
+        [
+          "Would you do a New Year's polar plunge?",
+          "Only if a fireplace is waiting after.",
+          "Smart, warm up right away."
         ]
       ]
     }
